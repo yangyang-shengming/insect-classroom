@@ -669,7 +669,7 @@ body[data-view="workshop"] .kit .board::after{background:linear-gradient(#9a6332
   <div class="wrap">
     <div class="mast-line"><div class="eyebrow">昆蟲探險課・教師備課專用</div><a href="schools.html">補習班選課</a></div>
     <h1>備課昆蟲架</h1>
-    <p>先選今天的課，打開知識簡報。觀察時點選現場拿到的生物，手作時進工坊選手上的材料包。三段可依現場狀況調整順序。</p>
+    <p>第一次帶課？先看帶課時間表。暖身後進工坊完成作品，再開知識簡報，最後選當天的生物帶觀察。</p>
     <div class="toolbar">
       <button class="uvbtn" id="uvbtn" aria-pressed="false">關燈・打開紫外燈</button>
       <button class="helpbtn" id="helpbtn"><span class="q">?</span>使用說明</button>
@@ -687,7 +687,7 @@ body[data-view="workshop"] .kit .board::after{background:linear-gradient(#9a6332
   </div>
 </header>
 <div class="lessonbar">
-  <div class="lesson-heading"><h2>這堂要上哪一課？</h2><nav class="lesson-links" aria-label="備課教材"><a href="materials.html#knowledge">八堂知識簡報</a><a href="materials.html#c01/station">清道夫知識補給站</a></nav></div>
+  <div class="lesson-heading"><h2>這堂要上哪一課？</h2><nav class="lesson-links" aria-label="備課教材"><a href="lesson-timeline.html">帶課時間表</a><a href="materials.html#knowledge">八堂知識簡報</a><a href="materials.html#c01/station">清道夫知識補給站</a></nav></div>
   <div class="chips" id="lessonChips"></div>
   <div class="lessoninfo" id="lessonInfo"></div>
   <div class="filters" id="filters"><span class="lab">快速篩選：</span></div>
@@ -698,13 +698,13 @@ body[data-view="workshop"] .kit .board::after{background:linear-gradient(#9a6332
 
 <section class="wrap info-sec">
   <div class="box">
-    <h3>這堂課怎麼帶？</h3>
+    <h3>新手老師，這堂課怎麼帶？</h3>
     <ol class="flow">
-      <li><div><b>開場</b>　介紹自己，和孩子約好輪流觀察、輕放教具。想暖身時，從圖鑑挑一題 OX 題。</div></li>
-      <li><div><b>課程主題</b>　投影本堂簡報，先問孩子看到了什麼，再帶出今天要找的線索。</div></li>
-      <li><div><b>昆蟲觀察</b>　點開手上這隻生物的圖鑑，先看安全提醒，再挑一個特徵讓孩子找。沒有合適的活體時，可<a href="materials.html#c01/animals/photo">用圖卡帶觀察</a>。</div></li>
-      <li><div><b>手作教材</b>　依材料包進手作工坊，和孩子清點零件、逐步組裝。可依器材與現場節奏調整活動順序。</div></li>
-      <li><div><b>收尾</b>　請孩子分享一個發現，一起清點教具、洗手。需要再多三到五分鐘，可用《大自然的清道夫》的「觀察還是猜想？」補給題。</div></li>
+      <li><div><b>暖身 5–10 分鐘</b>　第一堂先自我介紹、訂班規。亮出今天要做的成品，有標本就一起展示，問孩子最先看到哪個部位。</div></li>
+      <li><div><b>完成作品</b>　按到班材料包進手作工坊。老師巡桌協助卡住的孩子，確認作品裝好、放穩，再換下一段。</div></li>
+      <li><div><b>知識講解</b>　投影本堂的主題圖，從一個問題帶出關鍵概念。</div></li>
+      <li><div><b>昆蟲互動</b>　依當天的生物選圖鑑，請孩子找一個特徵。也可以看標本或<a href="materials.html#c01/animals/photo">用圖卡帶觀察</a>。</div></li>
+      <li><div><b>洗手收尾</b>　老師收好觀察盒，孩子洗手，再拿回作品、分享一個想說給家人聽的發現。</div></li>
     </ol>
   </div>
   <div class="box">
@@ -1933,7 +1933,7 @@ function ensureModal(tab){
 }
 const TOUR=[
   {center:true, hero:true, title:'歡迎來到備課昆蟲架',
-   text:'跟著走一次，練習選今天的課、找現場的生物，再依手上的材料包開啟手作教學。',
+   text:'首頁的「帶課時間表」可以選課長、年級和人數。這裡帶你認識手作工坊、知識簡報和活體圖鑑。',
    before:()=>{ensureHome();}},
   {sel:'#lessonChips', title:'先選這堂要上的課',
    text:'點一個課名，就能開啟教案或直接投影。木櫃會照亮能搭配的生物，今天拿到其他生物也可以點。',
