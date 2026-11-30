@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}組裝｜國王才藝</title>
+<style>/* WORKSHOP_CSS */</style>
+<body data-kit="{{KIT}}">
+<header class="mast">
+  <nav class="mast-inner" aria-label="課程導覽">
+    <a id="return-link" href="./index.html#bricks"><span aria-hidden="true">‹</span> 回到積木組裝</a>
+    <div class="mast-tools">
+      <button type="button" id="parts-open">零件一覽</button>
+      <button type="button" id="fullscreen">全螢幕</button>
+    </div>
+  </nav>
+</header>
+<main id="player" class="workshop">
+  <header class="page-title">
+    <div><p class="eyeline" id="eyeline"></p><h1 id="heading" tabindex="-1"></h1></div>
+    <label id="jump-label" hidden><span class="sr-only">跳至組裝步驟</span><select id="step-menu"></select></label>
+  </header>
+  <div id="desk" class="desk">
+    <section class="viewer" aria-label="組裝示範">
+      <div class="view-tabs" role="group" aria-label="教材畫面與視角">
+        <button id="model-tab" type="button" aria-pressed="true">立體示意</button>
+        <button id="photo-tab" type="button" aria-pressed="false">實物照片</button>
+        <span id="drag-hint" class="viewport-hint" aria-hidden="true">拖曳旋轉</span>
+        <button type="button" id="look-from" hidden></button>
+      </div>
+      <div id="model-pane">
+        <div class="viewport">
+          <canvas id="orbit" tabindex="0" aria-label="可旋轉的模型。拖曳或用方向鍵轉動，加減鍵縮放，Home 復位。"></canvas>
+        </div>
+        <div class="model-controls">
+          <button type="button" id="explode" aria-pressed="false">分解看</button>
+          <label><span class="sr-only">模型視角</span><select id="angle"><option value="angle">斜側面</option><option value="side">側面</option><option value="top">上方</option><option value="bottom">底面</option><option value="free" hidden>自由視角</option></select></label>
+          <span class="control-space"></span>
+          <button type="button" id="zoom-out" aria-label="縮小模型" title="縮小">−</button>
+          <button type="button" id="zoom-in" aria-label="放大模型" title="放大">＋</button>
+          <button type="button" id="reset">復位</button>
+        </div>
+      </div>
+      <div id="photo-pane" hidden>
+        <button type="button" id="large-photo" class="large-photo" aria-label="放大實物照片"><img id="stage-photo" alt=""><span>放大照片</span></button>
+      </div>
+    </section>
+    <section class="instruction" id="instruction" aria-label="組裝引導"></section>
+  </div>
+  <section id="inventory" hidden aria-label="零件一覽"></section>
+  <footer id="step-nav" class="step-nav" hidden></footer>
+  <noscript>請開啟瀏覽器的 JavaScript，以查看組裝步驟與零件照片。</noscript>
+</main>
+<dialog id="lightbox" aria-labelledby="photo-caption"><div class="dialog-tools"><strong id="photo-caption"></strong><div><button type="button" id="photo-size" aria-pressed="false">放大兩倍</button><button type="button" id="close-dialog">關閉</button></div></div><div id="photo-scroll"><img id="photo-detail" alt=""></div></dialog>
+<!-- WORKSHOP_DATA -->
+<script>/* WORKSHOP_JS */</script>
+</body></html>

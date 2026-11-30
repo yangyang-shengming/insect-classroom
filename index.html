@@ -1,0 +1,2570 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script>
+// Previously shared lesson and projection bookmarks used the root page.
+function openBookmarkedMaterial() {
+  if (/^#(?:c[0-9]{2}|knowledge|animals|bricks|guide|courses)(?:\/|$)/.test(location.hash)) {
+    location.replace('./materials.html' + location.search + location.hash);
+  }
+}
+openBookmarkedMaterial();
+window.addEventListener('hashchange', openBookmarkedMaterial);
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>昆蟲探險課｜備課昆蟲架</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --walnut:#1d120a; --walnut2:#2a1a0f; --cream:#fbe9c4; --sand:#d9c4a0; --muted:#c7ad85;
+  --brass1:#f2d899; --brass2:#c39443; --brassEdge:#7f5a20;
+  --parch:#f4e8cf; --parch2:#fffaf0; --ink:#2a2118; --inkm:#7a6a55;
+  --ok:#3f8f4e; --warn:#c98612; --stop:#c8492f; --radius:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Noto Sans TC",system-ui,sans-serif;color:#f3e7d0;background:var(--walnut);
+  background-image:radial-gradient(ellipse at 50% -5%,rgba(255,206,140,.20),transparent 55%),repeating-linear-gradient(90deg,rgba(255,255,255,.012) 0 3px,transparent 3px 11px);
+  transition:background-color .6s}
+h1,h2,h3,.hand{font-family:"Huninn","Noto Sans TC",sans-serif;font-weight:400}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+
+/* ---------- header ---------- */
+header{padding:48px 0 18px}
+.eyebrow{font-size:13px;letter-spacing:.24em;color:#d6b67c}
+.mast-line,.lesson-heading,.lesson-links,.lesson-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}
+.mast-line,.lesson-heading{justify-content:space-between}
+.mast-line a,.lesson-links a{color:var(--sand);font-size:14px;text-underline-offset:3px}
+.mast-line a:hover,.lesson-links a:hover{color:var(--brass1)}
+header h1{font-size:clamp(36px,5vw,56px);margin:10px 0 10px;line-height:1.1;color:var(--cream);text-shadow:0 3px 0 #5a3412,0 10px 24px rgba(0,0,0,.6)}
+header p{margin:0;color:var(--sand);font-size:16px;max-width:760px;line-height:1.75}
+.toolbar{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px;align-items:center}
+.uvbtn{border:1px solid rgba(159,243,228,.5);border-radius:999px;padding:10px 18px;background:#11241a;color:#9ff3e4;font-weight:700;font-size:14px}
+.uvbtn[aria-pressed="true"]{background:#5b2bd6;color:#fff;border-color:#a98bff;box-shadow:0 0 18px #7d4dff}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--sand)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+
+/* ---------- lesson picker ---------- */
+.lessonbar{margin-top:22px;background:linear-gradient(#2e1d10,#22150b);border-radius:var(--radius);padding:16px 18px;box-shadow:inset 0 0 0 2px #3a2614,0 10px 24px rgba(0,0,0,.35)}
+.lessonbar h2{margin:0 0 12px;font-size:20px;color:var(--cream)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:0;border-radius:999px;padding:9px 15px;font-size:14px;font-weight:700;color:#f3e2c2;
+  background:linear-gradient(#5a3a22,#3e2714);box-shadow:0 3px 0 #1d1209,0 6px 12px rgba(0,0,0,.35);transition:transform .15s}
+.chip:hover{transform:translateY(-1px)}
+.chip:active{transform:translateY(2px);box-shadow:0 1px 0 #1d1209}
+.chip b{opacity:.6;margin-right:4px}
+.chip.on{background:linear-gradient(#ffe6a6,#e4a94a);color:#2b1a08;box-shadow:0 3px 0 #8a5a14,0 0 0 3px rgba(255,214,130,.35),0 6px 12px rgba(0,0,0,.4)}
+.lessoninfo{margin-top:14px;display:none;background:var(--parch);color:var(--ink);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.75;box-shadow:0 2px 0 #c9ad78}
+.lessoninfo.show{display:block}
+.lessoninfo strong{color:#6e4220}
+.lesson-heading{margin-bottom:12px}
+.lesson-heading h2{margin:0}
+.lessoninfo p{margin:0}
+.lessoninfo p a{color:#6e4220;text-underline-offset:3px}
+.lesson-actions{margin:8px 0;gap:8px 10px}
+.lesson-actions a{display:inline-flex;align-items:center;min-height:40px;padding:5px 12px;border:1px solid #a58a59;border-radius:8px;color:#4e3015;text-decoration:none;font-weight:700}
+.lesson-actions a.project{background:linear-gradient(#ffe6a6,#e4ae58);border-color:#a7772a;color:#35230f}
+.lesson-actions a:hover,.lesson-actions a:focus-visible{outline:2px solid #865f28;outline-offset:1px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.filters .lab{font-size:13px;color:var(--muted);margin-right:2px}
+.filters .chip{padding:7px 13px;font-size:13px}
+
+/* ---------- cabinet / shelves ---------- */
+main{padding-bottom:30px}
+.shelf{margin-top:52px}
+.shelf-title{display:flex;align-items:baseline;gap:12px;margin:0 0 14px;flex-wrap:wrap}
+.shelf-title h3{margin:0;font-size:26px;color:#f6e3bd}
+.shelf-title span{font-size:14px;color:var(--muted)}
+.cab{background:linear-gradient(#120b06,#24170d 70%);border-radius:14px 14px 4px 4px;padding-top:10px;box-shadow:inset 0 24px 40px rgba(0,0,0,.6),inset 0 0 0 2px #3a2614}
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:0}
+.card{background:none;border:0;padding:0 10px;margin:0;color:inherit;display:flex;flex-direction:column;align-items:stretch;position:relative;text-align:center}
+.card:focus-visible{outline:3px solid var(--brass1);outline-offset:-3px}
+.tankWrap{position:relative;z-index:2;padding-top:26px;transition:transform .3s, opacity .3s, filter .3s}
+.card:hover .tankWrap{transform:translateY(-8px)}
+.board{position:relative;height:62px;margin:0 -10px}
+.board::before{content:"";position:absolute;left:0;right:0;top:0;height:26px;background:linear-gradient(#d29a5f,#a86d36)}
+.board::after{content:"";position:absolute;left:0;right:0;top:26px;bottom:0;background:linear-gradient(#87511f,#5a3412);box-shadow:0 16px 22px rgba(0,0,0,.45)}
+.plaque{position:absolute;left:50%;top:32px;transform:translateX(-50%);z-index:1;display:flex;gap:6px;align-items:center;white-space:nowrap;
+  background:linear-gradient(var(--brass1),var(--brass2));color:#2b1a08;border-radius:5px;padding:4px 10px;font-size:13px;font-weight:700;
+  box-shadow:0 2px 0 var(--brassEdge),0 4px 8px rgba(0,0,0,.45);transition:opacity .3s, box-shadow .3s}
+.plaque .n{font-size:11px;opacity:.65}
+.plaque .lvd{width:9px;height:9px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.6)}
+.card.dim .tankWrap,.card.dim .plaque{opacity:.22;filter:grayscale(.8)}
+.card.hl .tankbox{box-shadow:0 0 0 3px var(--brass1),0 0 34px rgba(255,214,130,.45)}
+.card.hl .plaque{box-shadow:0 2px 0 var(--brassEdge),0 0 0 3px rgba(255,230,160,.6),0 0 18px rgba(255,214,130,.6)}
+.tap{position:absolute;left:50%;top:6px;transform:translateX(-50%);z-index:5;background:rgba(242,216,153,.95);color:#2b1a08;font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px;opacity:0;transition:.2s;white-space:nowrap}
+.card:hover .tap,.card:focus-visible .tap{opacity:1}
+
+/* glass tank */
+.tank{position:relative}
+.spot{position:absolute;left:12%;right:12%;top:-34px;height:60px;background:radial-gradient(ellipse at 50% 0%,rgba(255,228,170,.32),transparent 70%);pointer-events:none}
+.lid{position:absolute;left:3px;right:3px;top:0;height:15px;background:repeating-linear-gradient(90deg,#4a4f54 0 6px,#2a2d30 6px 9px);clip-path:polygon(4% 0,96% 0,100% 100%,0 100%);border-radius:3px 3px 0 0}
+.tankbox{position:absolute;left:0;right:0;top:15px;bottom:0;border-radius:3px 3px 6px 6px;overflow:hidden;transition:box-shadow .3s}
+.back{position:absolute;inset:0}
+.floor{position:absolute;left:-14%;right:-14%;bottom:18px;transform-origin:50% 100%}
+.floor .decor{position:absolute;inset:0;opacity:.95}
+.floor .decor svg{width:100%;height:100%;display:block}
+.cpos{position:absolute;left:50%;top:50%}
+.critter{width:100%;height:100%;animation:wander var(--dur,9s) ease-in-out infinite alternate;animation-delay:var(--del,0s)}
+.critter svg{width:100%;height:100%;overflow:visible;display:block}
+.critter.still{animation:none}
+.critter.sway{animation:sway var(--dur,6s) ease-in-out infinite alternate;animation-delay:var(--del,0s)}
+.card:hover .critter{animation-duration:calc(var(--dur,9s) * .45)}
+@keyframes wander{
+  0%{transform:translate(-14px,5px) rotate(-12deg)}
+  30%{transform:translate(4px,-7px) rotate(6deg)}
+  60%{transform:translate(14px,2px) rotate(15deg)}
+  100%{transform:translate(-4px,7px) rotate(-4deg)}}
+@keyframes sway{0%{transform:rotate(-5deg) translateX(-3px)}100%{transform:rotate(5deg) translateX(3px)}}
+.waterfill{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(rgba(140,215,235,.28),rgba(40,120,150,.30));border-top:2px solid rgba(220,250,255,.55)}
+.strata{position:absolute;left:0;right:0;bottom:0;height:20px;box-shadow:inset 0 2px 0 rgba(255,255,255,.12)}
+.glass{position:absolute;inset:0;border:2px solid rgba(255,255,255,.32);border-radius:3px 3px 6px 6px;
+  background:linear-gradient(112deg,rgba(255,255,255,.30) 0%,rgba(255,255,255,.07) 20%,transparent 38%,transparent 76%,rgba(255,255,255,.10) 100%);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.35),inset 10px 0 16px rgba(255,255,255,.06);pointer-events:none}
+.hiss{position:absolute;right:12px;top:30px;z-index:5;font-family:Huninn,sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:1px 8px;border-radius:10px;font-size:13px;animation:hiss 7s infinite;opacity:0}
+@keyframes hiss{0%,80%,100%{opacity:0;transform:scale(.8)}84%,94%{opacity:1;transform:scale(1)}}
+
+/* UV mode */
+body.uv{background-color:#0d0820;background-image:radial-gradient(ellipse at 50% -5%,rgba(125,77,255,.25),transparent 55%)}
+body.uv .cab{background:linear-gradient(#0a0618,#150d2c 70%);box-shadow:inset 0 24px 40px rgba(0,0,0,.6),inset 0 0 0 2px #2c1d5a}
+body.uv .spot{background:radial-gradient(ellipse at 50% 0%,rgba(150,110,255,.35),transparent 70%)}
+body.uv .tankbox{filter:brightness(.35) saturate(.6)}
+body.uv .glowable .tankbox{filter:none}
+body.uv .glowable .back,body.uv .glowable .decor,body.uv .glowable .strata{filter:brightness(.25) hue-rotate(200deg)}
+body.uv .sc{fill:#4ff5dc !important;filter:drop-shadow(0 0 4px #4ff5dc)}
+body.uv .board::before{background:linear-gradient(#5a4a7a,#3a2c5a)}
+body.uv .board::after{background:linear-gradient(#2a1d4a,#170f30)}
+body.uv .lessonbar,body.uv .info-sec{opacity:.45}
+.uvtip{display:none;margin-top:16px}
+body.uv .uvtip{display:block}
+.uvtip div{background:#2a1a5e;color:#e9e2ff;border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.7}
+
+/* ---------- info section ---------- */
+.info-sec{margin-top:56px;margin-bottom:70px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.box{background:var(--parch);color:var(--ink);border-radius:var(--radius);padding:20px 22px;box-shadow:0 0 0 2px #5a3a1e,0 20px 40px rgba(0,0,0,.45)}
+.box h3{margin:0 0 10px;font-size:22px;color:#4a2c12}
+.flow{list-style:none;padding:0;margin:0;counter-reset:f}
+.flow li{counter-increment:f;display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed #d8c39a;font-size:14px;line-height:1.65}
+.flow li:last-child{border:0}
+.flow li::before{content:counter(f);flex:0 0 24px;height:24px;border-radius:50%;background:#6e4220;color:#fff;font-weight:900;font-size:12px;display:grid;place-items:center;margin-top:1px}
+.flow li b{color:#6e4220}
+.flow a{color:#70431c;text-underline-offset:2px}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(10,6,3,.7);backdrop-filter:blur(3px)}
+.modal.open{display:flex}
+.sheet{width:min(1100px,100%);max-height:calc(100vh - 36px);border-radius:20px;overflow:hidden;display:grid;grid-template-columns:380px 1fr;
+  box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 2px #5a3a1e;animation:pop .28s ease-out}
+@keyframes pop{from{transform:translateY(16px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+.side{background:linear-gradient(#2e1d10,#1a0f07);color:#f3e7d0;padding:24px;overflow:auto}
+.side .tankWrap{padding:30px 6px 0}
+.side h2{font-size:32px;margin:18px 0 2px;color:var(--cream)}
+.side .en{color:var(--muted);font-size:13px;font-style:italic}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.tags span{background:rgba(242,216,153,.12);border:1px solid rgba(242,216,153,.35);color:var(--brass1);border-radius:999px;padding:4px 10px;font-size:13px}
+.src{font-size:12px;border-radius:10px;padding:8px 10px;line-height:1.6;margin-top:10px}
+.src.g{background:rgba(127,174,90,.18);color:#d9f0c4}
+.src.d{background:rgba(233,162,59,.16);color:#ffe1b0}
+.handbox{margin-top:12px;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.6;border:1px solid}
+.handbox b{display:block;font-size:15px;margin-bottom:2px}
+.handbox.lv1{background:rgba(63,143,78,.18);border-color:rgba(120,200,130,.45);color:#d8f0d4}
+.handbox.lv2{background:rgba(201,134,18,.16);border-color:rgba(240,190,90,.45);color:#ffe7b8}
+.handbox.lv3{background:rgba(200,73,47,.18);border-color:rgba(255,140,110,.45);color:#ffd6cb}
+.nav2{display:flex;gap:8px;margin-top:16px}
+.nav2 button{flex:1;border:0;border-radius:10px;padding:10px;background:linear-gradient(#5a3a22,#3e2714);color:#f3e2c2;font-size:14px;font-weight:700;box-shadow:0 3px 0 #1d1209}
+.main2{display:flex;flex-direction:column;min-height:0;background:var(--parch);background-image:radial-gradient(circle at 80% 0%,rgba(255,255,255,.6),transparent 40%);color:var(--ink)}
+.tabs{display:flex;gap:6px;padding:16px 64px 0 20px;flex-wrap:wrap;border-bottom:2px solid #dcc79e;position:relative}
+.tab{border:0;background:transparent;padding:10px 14px;border-radius:10px 10px 0 0;font-size:15px;color:var(--inkm);font-weight:700}
+.tab.on{background:var(--parch2);color:var(--ink);box-shadow:inset 0 3px 0 var(--brass2)}
+.close{position:absolute;right:14px;top:12px;border:0;width:38px;height:38px;border-radius:50%;background:linear-gradient(var(--brass1),var(--brass2));color:#2b1a08;font-size:22px;line-height:1;box-shadow:0 2px 0 var(--brassEdge)}
+.content{padding:22px 22px 28px;overflow:auto}
+.summary{background:var(--parch2);border-left:5px solid var(--brass2);border-radius:12px;padding:14px 16px;font-size:16px;line-height:1.8;margin-bottom:16px;box-shadow:0 2px 0 #e2cfa8}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.fact{background:var(--parch2);border-radius:12px;padding:10px 12px;box-shadow:0 2px 0 #e2cfa8}
+.fact small{display:block;color:var(--inkm);font-size:12px}
+.fact div{font-weight:700;font-size:15px;margin-top:2px;line-height:1.5}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.item{background:var(--parch2);border-radius:12px;padding:14px 16px;box-shadow:0 2px 0 #e2cfa8}
+.item h4{margin:0 0 6px;font-size:16px;display:flex;gap:8px;align-items:center}
+.item h4 i{font-style:normal;width:24px;height:24px;border-radius:50%;background:#6e4220;color:#fff;display:grid;place-items:center;font-size:12px;flex:0 0 24px}
+.item ul{margin:0;padding-left:18px;font-size:14px;line-height:1.75}
+.item.alert h4 i{background:var(--stop)}
+.sectionlab{font-size:13px;color:var(--inkm);margin:18px 0 8px;letter-spacing:.06em}
+.check{background:var(--parch2);border-radius:12px;padding:12px 16px;box-shadow:0 2px 0 #e2cfa8}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:15px;border-bottom:1px dashed #e6d6b4;cursor:pointer}
+.check label:last-child{border:0}
+.check input{width:18px;height:18px;margin-top:3px;accent-color:#6e4220}
+.check .done{text-decoration:line-through;color:var(--inkm)}
+.resetbtn{margin-top:8px;border:0;background:none;color:var(--inkm);font-size:13px;text-decoration:underline}
+.quiz{display:grid;gap:14px}
+.q{background:var(--parch2);border-radius:14px;padding:16px 18px;box-shadow:0 2px 0 #e2cfa8}
+.q .qn{font-size:12px;color:var(--inkm);font-weight:700}
+.q .qt{font-size:20px;font-weight:900;margin:4px 0 12px;line-height:1.5}
+.q .ox{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.q .rev{border:0;border-radius:10px;padding:9px 16px;font-size:15px;font-weight:700;background:linear-gradient(var(--brass1),var(--brass2));color:#2b1a08;box-shadow:0 3px 0 var(--brassEdge)}
+.q .ans{display:none;margin-top:12px;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.75}
+.q .ans.show{display:flex;gap:12px;align-items:flex-start}
+.q .ans.o{background:#e3efdc}.q .ans.x{background:#f6dfd6}
+.q .big{font-size:40px;font-weight:900;line-height:1;font-family:Huninn,sans-serif}
+.q .ans.o .big{color:var(--ok)}.q .ans.x .big{color:var(--stop)}
+.tipline{font-size:13px;color:#5a4a36;background:#ead9b6;border-radius:12px;padding:10px 12px;margin-bottom:12px;line-height:1.7}
+.lessonlist{display:grid;gap:10px}
+.lesson-card{background:var(--parch2);border-radius:12px;padding:12px 16px;display:flex;gap:12px;align-items:flex-start;box-shadow:0 2px 0 #e2cfa8}
+.lesson-card .no{flex:0 0 44px;height:44px;border-radius:10px;background:linear-gradient(var(--brass1),var(--brass2));color:#2b1a08;display:grid;place-items:center;font-family:Huninn,sans-serif;font-size:18px;box-shadow:0 2px 0 var(--brassEdge)}
+.lesson-card h4{margin:0 0 4px;font-size:16px}
+.lesson-card p{margin:0;font-size:14px;line-height:1.7;color:#4a3e30}
+.draftnote{font-size:12px;color:#8a5a12;background:#fbe9c0;border-radius:10px;padding:8px 10px;margin-top:14px;line-height:1.6}
+
+@media (prefers-reduced-motion:reduce){.critter{animation:none!important}}
+
+/* ================= 圖鑑書本版 彈窗 ================= */
+.modal{padding:18px 18px 18px}
+.sheet{position:relative;width:min(1120px,100%);height:min(760px,calc(100% - 140px));max-height:none;margin-top:120px;
+  grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);overflow:visible;padding:14px;border-radius:16px;
+  background:#5a3216;background-image:radial-gradient(circle at 30% 20%,rgba(255,255,255,.08),transparent 40%),repeating-linear-gradient(35deg,rgba(0,0,0,.05) 0 2px,transparent 2px 6px);
+  box-shadow:0 0 0 2px #3a1f0c,inset 0 0 0 3px rgba(242,216,153,.25),0 40px 80px rgba(0,0,0,.65)}
+.sheet::after{content:"";position:absolute;left:50%;top:6px;bottom:6px;width:16px;margin-left:-8px;border-radius:6px;background:linear-gradient(90deg,#3a1f0c,#6b3c1a 50%,#3a1f0c);z-index:3;pointer-events:none}
+.page-paper{background:#f6ecd4;background-image:radial-gradient(circle at 20% 10%,rgba(255,255,255,.55),transparent 45%),repeating-linear-gradient(0deg,rgba(120,90,40,.035) 0 1px,transparent 1px 28px)}
+.side{background:#f6ecd4;background-image:linear-gradient(90deg,transparent 88%,rgba(90,60,20,.18) 100%),radial-gradient(circle at 20% 10%,rgba(255,255,255,.55),transparent 45%);
+  color:var(--ink);padding:26px 34px 22px 30px;border-radius:8px 2px 2px 8px;overflow:auto;display:flex;flex-direction:column;
+  box-shadow:-3px 3px 0 #e6d6b2,-6px 6px 0 #d8c49a,inset 0 0 30px rgba(120,80,20,.12)}
+.main2{position:relative;background:#f6ecd4;background-image:linear-gradient(270deg,transparent 88%,rgba(90,60,20,.18) 100%),radial-gradient(circle at 80% 0%,rgba(255,255,255,.6),transparent 40%);
+  border-radius:2px 8px 8px 2px;box-shadow:3px 3px 0 #e6d6b2,6px 6px 0 #d8c49a,inset 0 0 30px rgba(120,80,20,.12)}
+.runhead{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.18em;color:#9a7d52;border-bottom:1px solid #d9c49c;padding-bottom:8px;margin-bottom:16px}
+.plate{margin:0;padding:12px 12px 8px;border:1px solid #b99a66;outline:3px double #d8c39a;outline-offset:3px;background:#efe2c4}
+.plate .tankWrap{padding:26px 4px 0}
+.plate figcaption{margin-top:10px;text-align:center;font-size:12px;color:#7a6a55;letter-spacing:.08em}
+.side h2{font-size:34px;margin:18px 0 0;color:#3a220e}
+.side .en{color:#8a7458}
+.tags span{background:transparent;border:1px solid #b99a66;color:#6e4220}
+.handbox{border-style:dashed}
+.handbox.lv1{background:rgba(63,143,78,.08);border-color:#3f8f4e;color:#2c5e36}
+.handbox.lv2{background:rgba(201,134,18,.08);border-color:#c98612;color:#7a520c}
+.handbox.lv3{background:rgba(200,73,47,.07);border-color:#c8492f;color:#8a2c18}
+.src{background:none!important;color:#8a7458!important;padding:6px 0 0;font-style:italic;border-top:1px solid #e0cfa8;border-radius:0}
+.nav2{margin-top:auto;padding-top:14px;align-items:center}
+.nav2 button{flex:0 0 auto;background:none;box-shadow:none;color:#6e4220;padding:8px 6px;font-size:14px}
+.nav2 button:hover{background:none;text-decoration:underline}
+.pgno{flex:1;text-align:center;font-size:12px;color:#9a7d52;letter-spacing:.2em}
+
+/* bookmarks */
+.tabs{position:absolute;left:22px;right:0;top:-134px;height:120px;padding:0;border:0;display:flex;gap:8px;align-items:flex-end;flex-wrap:nowrap;background:none;z-index:0}
+.tab{width:48px;height:100px;padding:16px 0 10px;border-radius:0;writing-mode:vertical-rl;white-space:nowrap;letter-spacing:.04em;font-size:14px;line-height:1;color:rgba(255,255,255,.85);
+  clip-path:polygon(0 0,50% 12px,100% 0,100% 100%,0 100%);box-shadow:none;transition:height .2s, filter .2s;display:flex;align-items:center;justify-content:flex-start}
+.tab:hover{height:106px;filter:brightness(1.1)}
+.tab.on{height:118px;color:#fff6dc;filter:brightness(1.15) saturate(1.1);box-shadow:none;text-shadow:0 1px 0 rgba(0,0,0,.3)}
+.tab[data-k="profile"]{background:linear-gradient(90deg,#7a2a20,#9a3a2c 50%,#7a2a20)}
+.tab[data-k="care"]{background:linear-gradient(90deg,#365e32,#477a42 50%,#365e32)}
+.tab[data-k="observe"]{background:linear-gradient(90deg,#2a5070,#376a90 50%,#2a5070)}
+.tab[data-k="safety"]{background:linear-gradient(90deg,#9a4422,#ba5a30 50%,#9a4422)}
+.tab[data-k="quiz"]{background:linear-gradient(90deg,#5c3678,#77489a 50%,#5c3678)}
+.tab[data-k="lesson"]{background:linear-gradient(90deg,#7a5c18,#9a7622 50%,#7a5c18)}
+.close{top:auto;bottom:16px;right:-6px;width:42px;height:42px;font-size:20px}
+
+/* right page content */
+.content{flex:1;min-height:0;padding:24px 34px 18px 34px;display:flex;flex-direction:column}
+.chap{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid #d9c49c;padding-bottom:10px;margin-bottom:16px}
+.chap span{font-size:12px;letter-spacing:.18em;color:#9a7d52}
+.chap h3{margin:0;font-size:26px;color:#3a220e}
+.pgfoot{margin-top:auto;padding-top:16px;text-align:center;font-size:12px;color:#9a7d52;letter-spacing:.2em}
+.summary{background:none;box-shadow:none;border:0;padding:4px 0 4px 36px;position:relative;font-size:17px;line-height:1.9;color:#3a2a18}
+.summary::before{content:"“";position:absolute;left:0;top:-14px;font-family:Huninn,serif;font-size:60px;color:#c39443;line-height:1}
+.summary b{display:block;font-size:12px;letter-spacing:.18em;color:#9a7d52;font-weight:700;margin-bottom:2px}
+.facts{grid-template-columns:1fr;gap:0;margin-top:8px}
+.fact{background:none;box-shadow:none;border-radius:0;border-bottom:1px dotted #b99a66;padding:9px 0;display:flex;gap:12px;align-items:baseline}
+.fact small{flex:0 0 64px;font-size:13px;letter-spacing:.1em;color:#9a7d52}
+.fact div{margin:0;font-size:15px}
+.grid2{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px}
+.item{background:none;box-shadow:none;border-radius:0;padding:10px 0;border-bottom:1px dotted #cdb68a}
+.item h4{font-size:16px;color:#3a220e}
+.item h4 i{background:none;border:1.5px solid #6e4220;color:#6e4220}
+.item.alert h4 i{border-color:var(--stop);color:var(--stop);background:none}
+.item ul{color:#3a2a18}
+.tipline{background:none;border:1px dashed #c9ad78;color:#6a5638}
+.sectionlab{color:#9a7d52;letter-spacing:.18em}
+.check{position:relative;background:#fffdf3;box-shadow:0 6px 12px rgba(90,60,20,.12);transform:rotate(-.6deg);margin-top:4px}
+.check::before{content:"";position:absolute;left:50%;top:-10px;width:90px;height:20px;margin-left:-45px;background:rgba(233,214,160,.8);transform:rotate(2deg)}
+.stamp{align-self:flex-end;margin-top:18px;display:inline-block;transform:rotate(-8deg);border:3px solid;border-radius:10px;padding:8px 16px;font-family:Huninn,sans-serif;font-size:22px;letter-spacing:.12em;opacity:.85}
+.stamp small{display:block;font-family:"Noto Sans TC",sans-serif;font-size:11px;letter-spacing:.2em;opacity:.8}
+.stamp.lv1{color:#3f8f4e;border-color:#3f8f4e}.stamp.lv2{color:#b07510;border-color:#b07510}.stamp.lv3{color:#c8492f;border-color:#c8492f}
+.quiz{gap:12px}
+.q{background:none;box-shadow:none;border-radius:0;border-bottom:1px dotted #cdb68a;padding:6px 0 14px}
+.q .qt{font-size:19px;color:#2a1a0c}
+.q .ans{background:none!important;border-left:0;padding:6px 0 0}
+.q .big{flex:0 0 52px;height:52px;border:3px solid;border-radius:50%;display:grid;place-items:center;font-size:30px;transform:rotate(-8deg)}
+.toc{display:flex;flex-direction:column;gap:2px}
+.toc-row{display:flex;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px dotted #cdb68a}
+.toc-row .no{font-family:Huninn,sans-serif;font-size:22px;color:#c39443;flex:0 0 40px}
+.toc-row .t{font-weight:900;font-size:17px;color:#2a1a0c}
+.toc-row .lead{flex:1;border-bottom:2px dotted #c9ad78;transform:translateY(-4px)}
+.toc-row .pg{font-size:13px;color:#9a7d52}
+.toc-row p{margin:4px 0 0 50px;font-size:14px;color:#5a4a36;line-height:1.7;flex-basis:100%}
+.toc-row{flex-wrap:wrap}
+.draftnote{background:none;border-top:1px solid #e0cfa8;border-radius:0;color:#8a7458;font-style:italic;padding:8px 0 0}
+
+
+/* ================= 手機・平板優化 ================= */
+.tab .ls{display:none}
+.pgno .pg-m{display:none}
+.lessonbar{max-width:1144px;margin:22px auto 0}
+@media (max-width:860px){
+  .lessonbar{margin:22px 28px 0}
+}
+
+/* ---- 首頁（手機） ---- */
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  header{padding:26px 0 6px}
+  .eyebrow{font-size:11px;letter-spacing:.18em}
+  header h1{font-size:34px;margin:6px 0 8px}
+  header p{font-size:14px;line-height:1.7}
+  .toolbar{gap:10px;margin-top:14px}
+  .uvbtn{padding:9px 14px;font-size:13px;min-height:40px}
+  .legend{gap:8px 12px;font-size:12px}
+  .uvtip{margin-top:12px}
+  .uvtip div{font-size:13px}
+
+  /* 課名可左右滑動；選課後的教案連結會和頁面一起捲動。 */
+  .lessonbar{margin:18px 0 0;border-radius:0;padding:10px 0;background:#22150b;box-shadow:0 1px 0 #3a2614,0 10px 20px rgba(0,0,0,.35)}
+  .chips,.filters{flex-wrap:nowrap;overflow-x:auto;padding:0 16px;gap:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding:0 16px}
+  .chips::-webkit-scrollbar,.filters::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;white-space:nowrap;min-height:40px;padding:9px 14px}
+  .filters{margin-top:8px}
+  .filters .lab{display:none}
+  .filters .chip{min-height:34px;padding:6px 12px}
+  .lessoninfo{margin:10px 16px 0;font-size:14px;line-height:1.65;padding:10px 12px}
+  .lesson-heading{padding:0 16px;gap:4px 12px}
+  .lesson-heading h2{display:block;font-size:17px}
+  .lesson-links{gap:4px 12px}
+
+  /* 一排兩隻 */
+  .shelf{margin-top:34px}
+  .shelf-title{margin-bottom:10px;gap:2px}
+  .shelf-title h3{font-size:21px;width:100%}
+  .shelf-title span{font-size:12px}
+  .cab{border-radius:12px 12px 4px 4px;padding-top:4px}
+  .row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card{padding:0 7px}
+  .tankWrap{padding-top:20px}
+  .card:hover .tankWrap{transform:none}
+  .card:active .tankWrap{transform:translateY(-4px)}
+  .board{height:54px;margin:0 -7px}
+  .board::before{height:22px}
+  .board::after{top:22px}
+  .plaque{top:27px;font-size:12px;padding:3px 8px;gap:4px;max-width:calc(100% - 8px)}
+  .plaque .n{display:none}
+  .tap{display:none}
+  .info-sec{margin-top:40px;gap:14px}
+  .box{padding:16px 18px}
+  .box h3{font-size:20px}
+}
+
+/* ---- 點開後：手機與平板改成全螢幕圖鑑頁 ---- */
+@media (max-width:860px){
+  .modal{padding:0;align-items:stretch;justify-content:stretch;overflow:hidden;background:#1a0f07}
+  .sheet{width:100%;height:100%;max-height:none;margin:0;padding:0;border-radius:0;display:flex;flex-direction:column;overflow:hidden;
+    box-shadow:none;animation:slideup .28s ease-out;background:#f6ecd4}
+  @keyframes slideup{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+  .sheet::after{display:none}
+
+  /* 上方：小插圖＋名字 */
+  .side{flex:0 0 auto;display:grid;grid-template-columns:118px minmax(0,1fr);column-gap:14px;row-gap:2px;align-content:start;
+    padding:14px 60px 10px 16px;border-radius:0;box-shadow:none;overflow:visible;
+    background:#f6ecd4;background-image:radial-gradient(circle at 20% 10%,rgba(255,255,255,.55),transparent 45%)}
+  .side .runhead{display:none}
+  .side .plate{grid-column:1;grid-row:1 / span 4;padding:4px;outline-offset:2px;align-self:start}
+  .plate figcaption{display:none}
+  .plate .tankWrap{padding:20px 0 0}
+  .side h2{grid-column:2;grid-row:1;font-size:24px;margin:0;line-height:1.25}
+  .side .en{grid-column:2;grid-row:2;font-size:12px;line-height:1.4}
+  .side .handbox{grid-column:2;grid-row:3;margin:8px 0 0;padding:5px 8px;font-size:0;border-radius:8px;align-self:start}
+  .side .handbox b{font-size:13px;margin:0}
+  .side .tags{grid-column:1 / -1;grid-row:5;flex-wrap:nowrap;overflow-x:auto;margin:12px -60px 0 -16px;padding:0 16px;scrollbar-width:none}
+  .side .tags::-webkit-scrollbar{display:none}
+  .side .tags span{flex:0 0 auto;font-size:12px;white-space:nowrap}
+  .side .src{grid-column:1 / -1;grid-row:6;font-size:11px;line-height:1.5;margin-top:8px;padding-top:6px}
+
+  /* 底部固定：上一隻 / 下一隻 */
+  .nav2{position:fixed;left:0;right:0;bottom:0;z-index:60;margin:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+    background:linear-gradient(#5a3216,#4a2a12);display:flex;align-items:center;justify-content:space-between;box-shadow:0 -6px 16px rgba(0,0,0,.25)}
+  .nav2 button{color:#f2d899;font-size:15px;font-weight:700;padding:10px 14px;min-height:44px;border-radius:10px}
+  .nav2 button:active{background:rgba(255,255,255,.08)}
+  .pgno{color:#d9c49c;font-size:13px;letter-spacing:.1em}
+  .pgno .pg-d{display:none}.pgno .pg-m{display:inline}
+
+  /* 書籤：橫排、黏在內容上方 */
+  .main2{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;border-radius:0;box-shadow:none;position:static;
+    background:#f6ecd4;background-image:none}
+  .tabs{position:static;height:auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:0 10px;align-items:start;
+    background:linear-gradient(#5a3216 0 7px,transparent 7px);flex:0 0 auto}
+  .tab{width:auto;height:46px;writing-mode:horizontal-tb;padding:7px 0 14px;font-size:14px;letter-spacing:.02em;justify-content:center;align-items:center;
+    clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 8px),0 100%);min-width:0}
+  .tab:hover{height:46px}
+  .tab.on{height:56px}
+  .tab .lf{display:none}.tab .ls{display:inline}
+  .close{position:fixed;top:12px;right:12px;bottom:auto;z-index:61;width:40px;height:40px;font-size:20px}
+
+  /* 內容：自己捲動，底部留給翻頁列 */
+  .content{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px 18px calc(84px + env(safe-area-inset-bottom))}
+  .chap{margin-bottom:12px;padding-bottom:8px}
+  .chap h3{font-size:21px}
+  .pgfoot{display:none}
+  .summary{font-size:16px;line-height:1.85;padding-left:30px}
+  .summary::before{font-size:48px;top:-10px}
+  .grid2{grid-template-columns:1fr;gap:0}
+  .fact small{flex-basis:56px}
+  .q .qt{font-size:18px}
+  .q .rev{min-height:44px}
+  .check label{min-height:44px;align-items:center}
+  .stamp{align-self:center;font-size:19px}
+  .toc-row p{margin-left:50px}
+  .swipehint{display:block}
+}
+.swipehint{display:none;text-align:center;font-size:12px;color:#9a7d52;margin-top:18px}
+
+
+/* ================= 新手導覽 ================= */
+.helpbtn{border:1px solid rgba(242,216,153,.6);border-radius:999px;padding:10px 18px;background:transparent;color:var(--brass1);font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.helpbtn:hover{background:rgba(242,216,153,.1)}
+.helpbtn .q{width:20px;height:20px;border-radius:50%;background:var(--brass1);color:#2b1a08;display:grid;place-items:center;font-size:13px;font-weight:900}
+.tour-catch{position:fixed;inset:0;z-index:100;background:transparent}
+.tour-spot{position:fixed;z-index:101;border-radius:14px;pointer-events:none;
+  box-shadow:0 0 0 3px var(--brass1),0 0 0 9999px rgba(10,6,3,.74),0 0 30px 6px rgba(255,214,130,.45);
+  transition:top .35s ease,left .35s ease,width .35s ease,height .35s ease,opacity .25s}
+.tour-spot::after{content:"";position:absolute;inset:-3px;border-radius:16px;border:3px solid var(--brass1);animation:tourpulse 1.6s ease-out infinite}
+@keyframes tourpulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.06)}}
+.tour-spot.center{width:0!important;height:0!important;top:50%!important;left:50%!important;box-shadow:0 0 0 9999px rgba(10,6,3,.74)}
+.tour-spot.center::after{display:none}
+.tour-tip{position:fixed;z-index:102;width:min(360px,calc(100vw - 24px));background:#f6ecd4;color:var(--ink);border-radius:16px;padding:18px 20px 14px;
+  background-image:radial-gradient(circle at 20% 0%,rgba(255,255,255,.6),transparent 45%);
+  box-shadow:0 0 0 2px #5a3a1e,0 24px 50px rgba(0,0,0,.55);transition:top .35s ease,left .35s ease,opacity .2s}
+.tour-tip.big{width:min(440px,calc(100vw - 24px));text-align:center;padding:28px 26px 18px}
+.tt-step{font-size:12px;letter-spacing:.16em;color:#9a7d52;font-weight:700}
+.tour-tip h4{margin:4px 0 8px;font-family:Huninn,"Noto Sans TC",sans-serif;font-weight:400;font-size:21px;color:#3a220e;line-height:1.35}
+.tour-tip.big h4{font-size:28px;margin-top:8px}
+.tour-tip p{margin:0;font-size:15px;line-height:1.75;color:#3a2a18}
+.tour-tip .lvdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 3px 0 2px;vertical-align:0;box-shadow:0 0 0 2px rgba(0,0,0,.08)}
+.tt-actions{display:flex;align-items:center;gap:8px;margin-top:16px}
+.tour-tip.big .tt-actions{justify-content:center}
+.tt-actions .sp{flex:1}
+.tour-tip.big .tt-actions .sp{display:none}
+.tt-skip{border:0;background:none;color:#8a7458;font-size:14px;padding:10px 4px;text-decoration:underline;min-height:44px}
+.tt-prev{border:1px solid #c9ad78;background:transparent;color:#6e4220;border-radius:10px;padding:10px 14px;font-size:14px;font-weight:700;min-height:44px}
+.tt-next{border:0;background:linear-gradient(var(--brass1),var(--brass2));color:#2b1a08;border-radius:10px;padding:10px 18px;font-size:15px;font-weight:900;box-shadow:0 3px 0 var(--brassEdge);min-height:44px}
+.tt-next:active{transform:translateY(2px);box-shadow:0 1px 0 var(--brassEdge)}
+.tt-dots{display:flex;gap:5px;justify-content:center;margin-top:12px}
+.tt-dots i{width:6px;height:6px;border-radius:50%;background:#d9c49c}
+.tt-dots i.on{width:18px;border-radius:3px;background:#c39443}
+.tt-dots i.done{background:#b99a66}
+.tour-hero{width:76px;height:76px;margin:0 auto 4px}
+.tour-hero svg{width:100%;height:100%;overflow:visible}
+@media (max-width:640px){
+  .helpbtn{padding:9px 14px;font-size:13px;min-height:40px}
+  .tour-tip{padding:16px 16px 12px}
+  .tour-tip h4{font-size:19px}
+  .tour-tip p{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){.tour-spot,.tour-tip{transition:none}.tour-spot::after{animation:none}}
+
+
+/* ================= 手作工坊 ================= */
+.viewtabs{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.vtab{border:0;border-radius:14px;padding:11px 20px;font-size:16px;font-weight:900;background:linear-gradient(#5a3a22,#3e2714);color:#e9d7b4;
+  box-shadow:0 3px 0 #1d1209,0 8px 16px rgba(0,0,0,.3);display:inline-flex;align-items:center;gap:8px;min-height:46px}
+.vtab svg{width:20px;height:20px;flex:0 0 20px}
+.vtab.on{background:linear-gradient(#ffe6a6,#e4a94a);color:#2b1a08;box-shadow:0 3px 0 #8a5a14,0 0 0 3px rgba(255,214,130,.3)}
+.vtab .newtag{font-size:11px;background:#c8492f;color:#fff;border-radius:999px;padding:1px 7px;font-weight:700}
+body[data-view="workshop"] .lessonbar,body[data-view="workshop"] #shelves,body[data-view="workshop"] .info-sec,
+body[data-view="workshop"] #uvbtn,body[data-view="workshop"] .uvtip,body[data-view="workshop"] .legend{display:none!important}
+#workshop{display:none;padding-bottom:70px}
+body[data-view="workshop"] #workshop{display:block}
+.ws-intro{margin-top:26px;background:linear-gradient(#2e1d10,#22150b);border-radius:16px;padding:18px 20px;box-shadow:inset 0 0 0 2px #3a2614,0 10px 24px rgba(0,0,0,.35)}
+.ws-intro h2{margin:0 0 6px;font-size:28px;color:var(--cream)}
+.ws-intro p{margin:0;color:var(--sand);font-size:15px;line-height:1.75}
+.ws-legend{display:flex;gap:10px 16px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--sand);align-items:center}
+.ws-src{margin-top:10px;font-size:12px;color:var(--muted);line-height:1.6}
+.stat{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.stat.ready{background:#3f8f4e;color:#fff}.stat.partial{background:#c98612;color:#fff}.stat.todo{background:#5a4a3a;color:#ecdcbc}
+.ws-group{margin-top:46px}
+.bench{border-radius:14px 14px 4px 4px;padding-top:6px;
+  background:radial-gradient(circle,rgba(40,22,8,.35) 2px,transparent 2.6px) 0 0/22px 22px,linear-gradient(#9c7448,#835c35);
+  box-shadow:inset 0 0 0 2px #5a3a1e,inset 0 24px 36px rgba(0,0,0,.35)}
+.kits{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:0}
+.kit{background:none;border:0;padding:0 10px;margin:0;color:inherit;display:flex;flex-direction:column;align-items:stretch;text-align:center;position:relative}
+.kit:focus-visible{outline:3px solid var(--brass1);outline-offset:-3px}
+.kitbox{position:relative;height:186px;margin:24px 6px 0 2px;transition:transform .25s}
+.kit:hover .kitbox{transform:translateY(-6px) rotate(-1.2deg)}
+.kitbox .top{position:absolute;left:0;right:0;top:0;height:14px;background:#e9cb95;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%)}
+.kitbox .side{position:absolute;right:0;top:0;bottom:0;width:14px;background:#9d743e;clip-path:polygon(0 14px,100% 0,100% calc(100% - 14px),0 100%)}
+.kitbox .front{position:absolute;left:0;right:14px;top:14px;bottom:0;background:linear-gradient(#dcb980,#c79e62);border-radius:3px 3px 5px 5px;
+  box-shadow:inset 0 0 0 2px rgba(90,60,20,.3),0 14px 20px rgba(0,0,0,.4);display:flex;flex-direction:column;overflow:hidden}
+.kitbox .art{flex:1;margin:8px 8px 0;border-radius:4px;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#fff8e6,#efdbb0)}
+.kitbox .art svg{width:104px;height:104px;overflow:visible}
+.kitbox .art img{width:100%;height:100%;object-fit:cover;display:block}
+.kitbox .lbl{padding:6px 6px 8px;font-weight:900;font-size:14px;color:#3a220e;line-height:1.25}
+.kitbox .tape{position:absolute;left:50%;top:6px;width:64px;height:14px;margin-left:-38px;background:rgba(240,226,190,.75);transform:rotate(-3deg);z-index:2}
+.kit.todo .art{filter:saturate(.35) opacity(.8)}
+.kit .board{margin:0 -10px}
+.kit .plaque{gap:6px}
+body[data-view="workshop"] .kit .board::before{background:linear-gradient(#e2b47a,#c08a50)}
+body[data-view="workshop"] .kit .board::after{background:linear-gradient(#9a6332,#6e4220)}
+
+/* 組裝教學視窗 */
+.kmodal{position:fixed;inset:0;z-index:55;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(10,6,3,.78);backdrop-filter:blur(3px)}
+.kmodal.open{display:flex}
+.ksheet{width:min(1180px,100%);height:min(820px,calc(100vh - 36px));display:grid;grid-template-columns:250px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);
+  border-radius:18px;overflow:hidden;background:#1a0f07;box-shadow:0 0 0 2px #5a3a1e,0 30px 80px rgba(0,0,0,.6);animation:pop .28s ease-out}
+.khead{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:12px 16px;background:linear-gradient(#3a2614,#2a1a0f);flex-wrap:wrap}
+.khead h2{margin:0;font-size:24px;color:var(--cream)}
+.khead .meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.khead .meta span.m{font-size:12px;border:1px solid rgba(242,216,153,.4);color:var(--brass1);border-radius:999px;padding:3px 9px}
+.khead .sp{flex:1}
+.kbtn{border:0;border-radius:10px;padding:9px 14px;font-weight:700;font-size:14px;background:linear-gradient(#5a3a22,#3e2714);color:#f3e2c2;box-shadow:0 3px 0 #1d1209;min-height:42px}
+.kbtn.brass{background:linear-gradient(var(--brass1),var(--brass2));color:#2b1a08;box-shadow:0 3px 0 var(--brassEdge)}
+.kbtn:disabled{opacity:.35;cursor:default}
+.kclose{width:42px;height:42px;border-radius:50%;padding:0;font-size:22px;line-height:1}
+.klist{overflow:auto;background:#22150b;padding:10px;display:flex;flex-direction:column;gap:3px}
+.kstep{border:0;text-align:left;background:transparent;color:#d9c4a0;border-radius:10px;padding:8px 10px;font-size:14px;display:flex;gap:10px;align-items:center;min-height:42px}
+.kstep:hover{background:rgba(255,255,255,.05)}
+.kstep .n{flex:0 0 28px;height:28px;border-radius:50%;background:#3a2614;color:var(--brass1);display:grid;place-items:center;font-size:12px;font-weight:900}
+.kstep .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kstep .w{color:#ffb38a;font-size:11px;font-weight:700;flex:0 0 auto}
+.kstep.on{background:#f4e8cf;color:#2a2118}
+.kstep.on .n{background:var(--brass2);color:#2b1a08}
+.kstep.on .w{color:#b23a1c}
+.kstage{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;background:#0d0805}
+.kimg{position:relative;display:grid;place-items:center;overflow:hidden;min-height:0;padding:10px}
+.kimg img{max-width:100%;max-height:100%;object-fit:contain;display:block;border-radius:6px;animation:kfade .25s ease}
+@keyframes kfade{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+.kph{width:min(560px,90%);aspect-ratio:16/9;border:2px dashed #6e5236;border-radius:14px;display:grid;place-items:center;text-align:center;color:#c7ad85;padding:20px}
+.kph b{display:block;font-family:Huninn,sans-serif;font-weight:400;font-size:64px;color:#e3b867;line-height:1}
+.kph small{display:block;margin-top:8px;font-size:13px;line-height:1.6}
+.kcap{background:var(--parch);color:var(--ink);padding:14px 20px 14px;display:flex;flex-direction:column;gap:8px}
+.kcap .st{font-size:12px;letter-spacing:.16em;color:#9a7d52;font-weight:700}
+.kcap h3{margin:0;font-size:24px;color:#3a220e}
+.kcap p{margin:0;font-size:17px;line-height:1.7}
+.kwarn{align-self:flex-start;display:inline-flex;gap:8px;align-items:center;background:#fbe1d3;color:#8a2c18;border-radius:10px;padding:7px 12px;font-size:15px;font-weight:700}
+.kwarn svg{width:18px;height:18px;flex:0 0 18px}
+.kctrl{display:flex;align-items:center;gap:12px;margin-top:2px}
+.kprog{flex:1;height:6px;border-radius:3px;background:#e2cfa8;overflow:hidden}
+.kprog i{display:block;height:100%;background:var(--brass2);transition:width .25s}
+.kover{grid-row:1 / -1;overflow:auto;background:var(--parch);color:var(--ink);padding:24px 28px}
+.kover .hero{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.kover .hero .pic{flex:0 0 180px;height:180px;border-radius:12px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#fff8e6,#efdbb0);display:grid;place-items:center;box-shadow:0 2px 0 #d8c39a}
+.kover .hero .pic img{width:100%;height:100%;object-fit:cover}
+.kover .hero .pic svg{width:130px;height:130px;overflow:visible}
+.kover h3{margin:0 0 6px;font-size:30px;color:#3a220e}
+.kover .lead{margin:0;font-size:16px;line-height:1.75;color:#4a3a28}
+.kover .sec{margin-top:22px}
+.kover .sec h4{margin:0 0 8px;font-size:13px;letter-spacing:.16em;color:#9a7d52}
+.kover ul{margin:0;padding-left:20px;font-size:15px;line-height:1.85}
+.kover .lessonchip{display:inline-block;background:#fffaf0;border:1px solid #d8c39a;border-radius:999px;padding:5px 12px;font-size:14px;font-weight:700;margin:0 6px 6px 0}
+.kover .note{font-size:12px;color:#8a7458;font-style:italic;margin-top:6px}
+.kover .start{margin-top:24px}
+.kstage:fullscreen{background:#000}
+.kstage:fullscreen .kimg{padding:20px}
+.kstage:fullscreen .kcap{padding:18px 40px}
+.kstage:fullscreen .kcap h3{font-size:38px}
+.kstage:fullscreen .kcap p{font-size:26px}
+.kstage:fullscreen .kwarn{font-size:22px}
+@media (max-width:860px){
+  .kmodal{padding:0;align-items:stretch}
+  .ksheet{width:100%;height:100%;border-radius:0;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr)}
+  .khead{padding:12px 14px;padding-right:64px;position:relative}
+  .khead h2{font-size:20px;width:100%}
+  .khead .sp{display:none}
+  .khead .kclose{position:absolute;right:12px;top:10px}
+  .khead #kProj{display:none}
+  .klist{flex-direction:row;overflow-x:auto;padding:8px 10px;gap:6px;scrollbar-width:none}
+  .klist::-webkit-scrollbar{display:none}
+  .kstep{flex:0 0 auto;padding:6px 8px;min-height:40px}
+  .kstep .t{display:none}
+  .kstep.special .t{display:inline}
+  .kstep .w{display:none}
+  .kimg{min-height:36vh;padding:6px}
+  .kcap{padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+  .kcap h3{font-size:20px}.kcap p{font-size:16px}
+  .kover{padding:18px 16px}
+  .kover .hero .pic{flex-basis:120px;height:120px}
+  .kover h3{font-size:24px}
+}
+@media (max-width:640px){
+  .viewtabs{margin-top:18px;gap:8px}
+  .vtab{flex:1;justify-content:center;padding:10px 12px;font-size:15px}
+  .ws-intro{margin-top:18px;padding:14px 16px}
+  .ws-intro h2{font-size:23px}
+  .ws-intro p{font-size:14px}
+  .ws-group{margin-top:34px}
+  .kits{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kit{padding:0 7px}
+  .kit .board{margin:0 -7px;height:54px}
+  .kitbox{height:160px;margin-top:20px}
+  .kitbox .art svg{width:84px;height:84px}
+  .kitbox .lbl{font-size:13px}
+}
+/* ---- 3D 積木組裝 ---- */
+.kitbox .b3{position:absolute;right:6px;top:4px;z-index:3;background:#2b1a08;color:var(--brass1);font-size:11px;font-weight:900;letter-spacing:.06em;border-radius:6px;padding:1px 6px;box-shadow:0 1px 0 rgba(255,255,255,.2)}
+.k3d{display:block;padding:0;background:radial-gradient(ellipse at 50% 35%,#3a2614,#120a05 72%)}
+.k3v{position:absolute;inset:0}
+.k3v canvas{display:block;width:100%!important;height:100%!important;cursor:grab;outline:none}
+.k3v canvas:active{cursor:grabbing}
+.k3load{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#e3c48d;font-size:15px;line-height:1.8;padding:24px;z-index:1}
+.k3load.err{color:#ffc2a3;background:rgba(13,8,5,.85)}
+.k3load .spin{display:inline-block;width:18px;height:18px;border:3px solid #6e5236;border-top-color:#e3b867;border-radius:50%;animation:k3s 1s linear infinite;margin-right:8px;vertical-align:-3px}
+@keyframes k3s{to{transform:rotate(360deg)}}
+.k3tools{position:absolute;right:10px;top:10px;z-index:2;display:flex;gap:6px}
+.kbtn.sm{padding:6px 11px;font-size:13px;min-height:36px;background:rgba(58,38,20,.88)}
+.k3hint{position:absolute;left:12px;bottom:10px;z-index:2;font-size:12px;color:rgba(243,226,194,.55);pointer-events:none}
+.kcap .sn{display:inline-block;margin-right:10px;padding:0 9px;border-radius:8px;background:#6e4220;color:#fff3d0;font-size:.8em;vertical-align:2px;font-family:"Noto Sans TC",sans-serif;font-weight:900}
+.kparts{display:flex;flex-wrap:wrap;gap:6px}
+.kpart{display:inline-flex;align-items:center;gap:6px;background:#fffaf0;border:1px solid #d8c39a;border-radius:999px;padding:3px 11px 3px 4px;font-size:14px;line-height:1.4}
+.kpart b{min-width:24px;height:24px;border-radius:50%;background:var(--brass2);color:#2b1a08;display:grid;place-items:center;font-size:12px;padding:0 4px}
+.kpart i,.kpile i{flex:0 0 14px;width:14px;height:14px;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.28);display:inline-block}
+.kpart i.eye,.kpile i.eye{border-radius:50%;background:radial-gradient(circle at 58% 45%,#1b1714 0 32%,#fbfbf6 36%)}
+.kpiles{display:flex;flex-wrap:wrap;gap:8px}
+.kpile{display:inline-flex;align-items:center;gap:7px;background:#fffaf0;border-radius:10px;padding:6px 11px;font-size:14px;box-shadow:0 1px 0 #e2cfa8}
+.kpile b{font-size:17px;color:#6e4220}
+.kcap .kid{font-size:19px;font-weight:700;color:#2a1a0c;line-height:1.6}
+.kcap .ktip{font-size:14px;color:#5e4a2e;background:#ecdcb8;border-radius:10px;padding:7px 11px;line-height:1.65}
+.ktip b{margin-right:8px;color:#8a5a12;font-size:12px;letter-spacing:.1em}
+.chant{margin:0;font-family:Huninn,sans-serif;font-size:20px;line-height:1.7;color:#6e4220}
+.kmeta2{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.kmeta2 span{background:#fffaf0;border:1px solid #d8c39a;border-radius:999px;padding:3px 10px;font-size:13px;color:#6e4220;font-weight:700}
+.kmanual{display:flex;flex-wrap:wrap;gap:10px}
+.kmanual a{flex:1 1 220px;max-width:340px;border-radius:8px;overflow:hidden;background:#fffaf0;box-shadow:0 2px 0 #c9ad78;text-decoration:none;color:#6e4220}
+.kmanual img{width:100%;height:170px;object-fit:cover;display:block}
+.kmanual span{display:block;padding:5px 8px;font-size:12px;font-weight:700}
+.kmanual.sm a{flex-basis:120px;max-width:150px}
+.kmanual.sm img{height:96px}
+.kover ul.small{font-size:13px;color:#6a5638}
+.kstep.k3s .n{font-size:11px;letter-spacing:-.02em}
+.kstage:fullscreen .ktip{display:none}
+.kstage:fullscreen .kcap .kid{font-size:28px}
+.kstage:fullscreen .kpart{font-size:20px}
+.kstage:fullscreen .kpart b{min-width:32px;height:32px;font-size:16px}
+@media (max-width:860px){
+  .k3d{min-height:50vh}
+  .kstage{grid-template-rows:minmax(50vh,1fr) auto}
+  .kstage>.kcap{max-height:46vh;overflow:auto;gap:7px}
+  .kcap .kid{font-size:17px}
+  .kpart{font-size:13px}
+  .k3tools{right:8px;top:8px}
+  .kmanual img{height:130px}
+  .chant{font-size:17px}
+}
+@media (max-width:640px){
+  .k3hint{font-size:11px}
+  .kcap .ktip{font-size:13px}
+}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="mast-line"><div class="eyebrow">昆蟲探險課・教師備課專用</div><a href="schools.html">補習班選課</a></div>
+    <h1>備課昆蟲架</h1>
+    <p>先選今天的課，打開知識簡報。觀察時點選現場拿到的生物，手作時進工坊選手上的材料包。三段可依現場狀況調整順序。</p>
+    <div class="toolbar">
+      <button class="uvbtn" id="uvbtn" aria-pressed="false">關燈・打開紫外燈</button>
+      <button class="helpbtn" id="helpbtn"><span class="q">?</span>使用說明</button>
+      <div class="legend">
+        <span><i class="dot" style="background:var(--ok)"></i>可在老師協助下上手</span>
+        <span><i class="dot" style="background:var(--warn)"></i>老師拿，學生看</span>
+        <span><i class="dot" style="background:var(--stop)"></i>只做盒內觀察</span>
+      </div>
+    </div>
+    <div class="uvtip"><div>紫外燈模式：兩隻蠍子會發出藍綠色螢光，這是課堂上很棒的驚喜時刻。實際操作時只短時間照射，紫外燈不要照人的眼睛。再按一次按鈕就能開燈。</div></div>
+    <nav class="viewtabs" aria-label="切換區域">
+      <button class="vtab on" data-view="shelf" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18"/></svg>活體昆蟲架</button>
+      <button class="vtab" data-view="workshop" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>手作工坊<span class="newtag">新</span></button>
+    </nav>
+  </div>
+</header>
+<div class="lessonbar">
+  <div class="lesson-heading"><h2>這堂要上哪一課？</h2><nav class="lesson-links" aria-label="備課教材"><a href="materials.html#knowledge">八堂知識簡報</a><a href="materials.html#c01/station">清道夫知識補給站</a></nav></div>
+  <div class="chips" id="lessonChips"></div>
+  <div class="lessoninfo" id="lessonInfo"></div>
+  <div class="filters" id="filters"><span class="lab">快速篩選：</span></div>
+</div>
+
+<main class="wrap" id="shelves"></main>
+<section class="wrap" id="workshop" aria-label="手作工坊"></section>
+
+<section class="wrap info-sec">
+  <div class="box">
+    <h3>這堂課怎麼帶？</h3>
+    <ol class="flow">
+      <li><div><b>開場</b>　介紹自己，和孩子約好輪流觀察、輕放教具。想暖身時，從圖鑑挑一題 OX 題。</div></li>
+      <li><div><b>課程主題</b>　投影本堂簡報，先問孩子看到了什麼，再帶出今天要找的線索。</div></li>
+      <li><div><b>昆蟲觀察</b>　點開手上這隻生物的圖鑑，先看安全提醒，再挑一個特徵讓孩子找。沒有合適的活體時，可<a href="materials.html#c01/animals/photo">用圖卡帶觀察</a>。</div></li>
+      <li><div><b>手作教材</b>　依材料包進手作工坊，和孩子清點零件、逐步組裝。可依器材與現場節奏調整活動順序。</div></li>
+      <li><div><b>收尾</b>　請孩子分享一個發現，一起清點教具、洗手。需要再多三到五分鐘，可用《大自然的清道夫》的「觀察還是猜想？」補給題。</div></li>
+    </ol>
+  </div>
+  <div class="box">
+    <h3>活體課堂五守則</h3>
+    <ol class="flow">
+      <li><div><b>老師拿，學生看</b>：這是所有活體最安全的展示方式</div></li>
+      <li><div><b>手放低</b>：真的要上手，只在桌面高度進行，避免摔落</div></li>
+      <li><div><b>不捏、不拉、不戳</b>：不抓角、不拉腳、不敲盒子、不大叫嚇牠</div></li>
+      <li><div><b>一次一隻</b>：一次只拿出一隻，看完就放回盒中蓋好</div></li>
+      <li><div><b>觀察完一定洗手</b>：洗手前不揉眼睛、不摸嘴巴</div></li>
+    </ol>
+  </div>
+</section>
+
+<div class="kmodal" id="kitModal" role="dialog" aria-modal="true" aria-labelledby="kName"><div class="ksheet" id="kSheet"></div></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mName">
+  <div class="sheet">
+    <aside class="side" id="mSide"></aside>
+    <div class="main2">
+      <div class="tabs" id="mTabs"></div>
+      <div class="content" id="mContent"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   SVG 小生物產生器（俯視角，頭朝上，viewBox -60..60）
+   ========================================================= */
+let UID = 0;
+function sw(x,y,a,d,rev,begin){const s=rev?-a:a;return `<animateTransform attributeName="transform" type="rotate" values="${-s} ${x} ${y};${s} ${x} ${y};${-s} ${x} ${y}" dur="${d}s" begin="${begin||0}s" repeatCount="indefinite"/>`;}
+function seg(pts,c,w){return `<path d="M${pts.map(p=>p.join(' ')).join(' L')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;}
+function legs(spec,c,w,a,d){
+  let o='';
+  spec.forEach((L,i)=>{
+    const R=L.map(([x,y])=>[-x,y]);
+    o+=`<g>${seg(L,c,w)}${sw(L[0][0],L[0][1],a,d,i%2===1)}</g><g>${seg(R,c,w)}${sw(R[0][0],R[0][1],a,d,i%2===0)}</g>`;
+  });
+  return o;
+}
+function antennae(L,c,w,a,d){
+  const R=L.map(([x,y])=>[-x,y]);
+  return `<g>${seg(L,c,w)}${sw(L[0][0],L[0][1],a,d,false)}</g><g>${seg(R,c,w)}${sw(R[0][0],R[0][1],a,d,true,.4)}</g>`;
+}
+const mirror = s => `${s}<g transform="scale(-1 1)">${s}</g>`;
+const svgWrap = inner => `<svg viewBox="-60 -60 120 120" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+
+/* ---------- 甲蟲 ---------- */
+function beetle(o){
+  const u=++UID, legC=o.leg||'#1a120c';
+  let defs='', ely=o.ely, pro=o.pro;
+  if(o.rainbow){
+    defs=`<linearGradient id="rb${u}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22c97a"/><stop offset=".3" stop-color="#f2cf3b"/><stop offset=".55" stop-color="#ff5f6d"/><stop offset=".8" stop-color="#8a5cff"/><stop offset="1" stop-color="#21b3e6"/>
+      <animateTransform attributeName="gradientTransform" type="rotate" values="0 .5 .5;360 .5 .5" dur="7s" repeatCount="indefinite"/></linearGradient>`;
+    ely=pro=`url(#rb${u})`;
+  }
+  if(o.hercules){
+    defs=`<radialGradient id="hc${u}" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#e3d37a"/><stop offset="1" stop-color="#9e8a35"/></radialGradient>`;
+    ely=`url(#hc${u})`;
+  }
+  const sx=o.sx||1, sy=o.sy||1;
+  let s=`<defs>${defs}</defs>`;
+  s+=`<g transform="scale(${sx} ${sy})">`;
+  s+=legs([[[-9,-8],[-20,-16],[-24,-30]],[[-11,3],[-25,0],[-32,9]],[[-11,14],[-23,23],[-27,37]]],legC,2.6,10,o.speed||.9);
+  s+=antennae([[-4,-26],[-9,-31],[-12,-30]],legC,1.3,8,2.4);
+  s+=`<path d="M0 -4 C-20 -4 -21 18 -17 30 C-13 40 -4 42 0 42 C4 42 13 40 17 30 C21 18 20 -4 0 -4Z" fill="${ely}" stroke="${o.edge||'#000'}" stroke-width="1"/>`;
+  if(o.hercules){ s+=[[-9,14,2.4],[-6,26,1.8],[-11,24,1.4],[8,10,2],[10,22,2.6],[5,32,1.6],[-4,6,1.3]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#2a2208" opacity=".8"/>`).join(''); }
+  s+=`<path d="M0 -3 L0 41" stroke="${o.edge||'#000'}" stroke-width="1" opacity=".7"/>`;
+  s+=`<ellipse cx="-8" cy="10" rx="4" ry="11" fill="#fff" opacity=".18"/>`;
+  s+=`<path d="M-15 -6 C-16 -16 -10 -20 0 -20 C10 -20 16 -16 15 -6 C10 -2 -10 -2 -15 -6Z" fill="${pro}" stroke="${o.edge||'#000'}" stroke-width="1"/>`;
+  s+=`<ellipse cx="-6" cy="-13" rx="4" ry="2.5" fill="#fff" opacity=".2"/>`;
+  s+=`<ellipse cx="0" cy="-23" rx="7" ry="5" fill="${o.head||pro}"/>`;
+  s+=`</g>`;
+  const hc=o.hornC||'#111';
+  switch(o.horn){
+    case 'hercules':
+      s+=`<path d="M-3 -26 C-3 -34 -2 -40 0 -47 C2 -40 3 -34 3 -26Z" fill="${hc}"/>`;
+      s+=`<path d="M-4.5 -18 C-5.5 -34 -3 -48 0 -58 C3 -48 5.5 -34 4.5 -18Z" fill="${hc}"/><path d="M-1.5 -22 L-1 -50" stroke="#a8813a" stroke-width="1.2" opacity=".8"/>`;
+      s+=`<path d="M-4.6 -36 L-7 -38 L-4.3 -40Z M4.6 -36 L7 -38 L4.3 -40Z" fill="${hc}"/>`; break;
+    case 'atlas':
+      s+=mirror(`<path d="M-11 -14 C-17 -26 -17 -38 -11 -49 C-12 -38 -10 -26 -6 -16Z" fill="${hc}"/>`);
+      s+=`<path d="M-3 -25 C-3 -32 -1 -38 0 -43 C1 -38 3 -32 3 -25Z" fill="${hc}"/>`; break;
+    case 'rhino':
+      s+=`<path d="M-2 -18 L0 -25 L2 -18Z" fill="${hc}"/>`;
+      s+=`<path d="M-3 -26 L-2.2 -42 L-7 -50 L-1 -46.5 L0 -44 L1 -46.5 L7 -50 L2.2 -42 L3 -26Z" fill="${hc}"/>`; break;
+    case 'giraffa':
+      s+=mirror(`<path d="M-3.5 -26 C-10 -36 -12 -50 -6 -61 C-8 -50 -6 -38 -0.5 -28Z" fill="${hc}"/><path d="M-6.5 -40 L-4 -41 L-6.8 -43Z M-7.4 -48 L-5 -49 L-7.6 -51Z M-5.5 -33 L-3 -34 L-5.8 -36Z" fill="${hc}"/>`); break;
+    case 'rainbow':
+      s+=mirror(`<path d="M-4 -26 C-13 -30 -15 -39 -9 -46 C-10 -39 -7 -33 -1 -28Z" fill="${o.mand||hc}"/>`); break;
+    case 'titanus':
+      s+=mirror(`<path d="M-5 -26 C-12 -34 -12 -46 -4 -53 C-7 -47 -7.5 -42 -6 -37 L-11 -39 L-5.5 -33 C-4 -30 -2 -28 -1 -27Z" fill="${hc}"/>`); break;
+  }
+  return svgWrap(s);
+}
+
+/* ---------- 馬島蟑螂 ---------- */
+function roach(){
+  const c='#3a2214';
+  let s=legs([[[-12,-12],[-24,-18],[-29,-31]],[[-14,0],[-28,-2],[-35,8]],[[-14,10],[-26,21],[-31,37]]],c,2.8,9,1.6);
+  s+=antennae([[-3,-27],[-13,-46],[-22,-57]],'#2c170c',1.2,10,3);
+  s+=`<ellipse cx="0" cy="12" rx="17" ry="27" fill="#4b2a16" stroke="#a8662f" stroke-width="1.6"/>`;
+  for(let y=-2;y<=32;y+=7){s+=`<path d="M-16 ${y} Q0 ${y+5} 16 ${y}" fill="none" stroke="#2a150a" stroke-width="1.4"/>`;}
+  s+=`<path d="M-17 -10 C-17 -24 -8 -28 0 -28 C8 -28 17 -24 17 -10 C10 -6 -10 -6 -17 -10Z" fill="#3b2112" stroke="#b97a3a" stroke-width="1.6"/>`;
+  s+=`<ellipse cx="-5" cy="-19" rx="3.2" ry="2.6" fill="#2a160a"/><ellipse cx="5" cy="-19" rx="3.2" ry="2.6" fill="#2a160a"/>`;
+  s+=`<ellipse cx="-7" cy="6" rx="4" ry="12" fill="#fff" opacity=".1"/>`;
+  return svgWrap(s);
+}
+
+/* ---------- 螳螂 ---------- */
+function mantis(o){
+  const leaf=o.leaf;
+  const G=leaf?{b:'#8b6a43',d:'#5e4529',l:'#b8925f',e:'#d8c08f'}:{b:'#5aa83a',d:'#3a7a25',l:'#8fcf63',e:'#c8ec9a'};
+  let s='';
+  if(leaf){
+    s+=legs([[[-4,-8],[-18,-13],[-26,-1]],[[-4,2],[-20,8],[-28,27]]],G.d,1.7,7,1.4);
+    s+=`<path d="M0 -10 C-17 -2 -19 30 0 50 C19 30 17 -2 0 -10Z" fill="${G.b}" stroke="${G.d}" stroke-width="1"/>`;
+    s+=`<path d="M0 -8 L0 48 M0 6 L-10 0 M0 16 L-12 10 M0 26 L-11 22 M0 6 L10 0 M0 16 L12 10 M0 26 L11 22" stroke="${G.d}" stroke-width=".9" fill="none" opacity=".8"/>`;
+    s+=`<path d="M0 -42 L-14 -26 L0 -10 L14 -26Z" fill="${G.l}" stroke="${G.d}" stroke-width="1"/><path d="M0 -40 L0 -12 M-10 -26 L10 -26" stroke="${G.d}" stroke-width=".8" opacity=".7"/>`;
+    s+=mirror(`<g><path d="M-3 -34 L-9 -46 L-5 -56" fill="none" stroke="${G.d}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><animateTransform attributeName="transform" type="rotate" values="0 -3 -34;0 -3 -34;-18 -3 -34;0 -3 -34" keyTimes="0;.86;.9;1" dur="5.5s" repeatCount="indefinite"/></g>`);
+    s+=`<g><path d="M-8 -44 Q0 -41 8 -44 L2 -52 L-2 -52Z" fill="${G.b}"/><circle cx="-7" cy="-45" r="2.8" fill="${G.e}"/><circle cx="7" cy="-45" r="2.8" fill="${G.e}"/>${antennae([[-2,-51],[-9,-57],[-15,-60]],G.d,1,6,3)}${sw(0,-44,10,4.5)}</g>`;
+  } else {
+    s+=legs([[[-3,-2],[-18,-7],[-26,8]],[[-3,6],[-20,12],[-28,34]]],G.d,1.7,7,1.4);
+    s+=`<path d="M0 0 C-11 6 -12 30 0 47 C12 30 11 6 0 0Z" fill="${G.b}" stroke="${G.d}" stroke-width="1"/>`;
+    s+=`<path d="M0 2 C-7 8 -8 30 -1 43 L0 2Z" fill="${G.l}" opacity=".8"/><path d="M0 2 L0 45" stroke="${G.d}" stroke-width=".8"/>`;
+    s+=`<rect x="-3.2" y="-28" width="6.4" height="31" rx="3" fill="${G.b}" stroke="${G.d}" stroke-width=".8"/>`;
+    s+=mirror(`<g><path d="M-3 -23 L-10 -35 L-6 -46" fill="none" stroke="${G.d}" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M-9 -36 L-7.5 -43" stroke="${G.l}" stroke-width="1.5"/><animateTransform attributeName="transform" type="rotate" values="0 -3 -23;0 -3 -23;-20 -3 -23;0 -3 -23" keyTimes="0;.86;.9;1" dur="5s" repeatCount="indefinite"/></g>`);
+    s+=`<g><path d="M-10 -31 Q0 -27 10 -31 L2 -40 L-2 -40Z" fill="${G.b}" stroke="${G.d}" stroke-width=".8"/><circle cx="-8.5" cy="-32" r="3.3" fill="${G.e}"/><circle cx="8.5" cy="-32" r="3.3" fill="${G.e}"/>${antennae([[-2,-39],[-10,-52],[-16,-58]],G.d,1,6,3)}${sw(0,-30,12,4)}</g>`;
+  }
+  return svgWrap(s);
+}
+
+/* ---------- 紅娘華 ---------- */
+function waterbug(){
+  const b='#6b4a2b', d='#432c18';
+  let s=legs([[[-7,0],[-24,-4],[-35,6]],[[-7,10],[-22,22],[-31,40]]],d,1.6,8,2.2);
+  s+=`<path d="M-1 31 L-1.5 58 M1 31 L1.5 58" stroke="${d}" stroke-width="1.5"/>`;
+  s+=`<circle cx="0" cy="58" r="2" fill="#e8f8ff" opacity=".8"><animate attributeName="r" values="1;3;1" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;.2;.9" dur="2.4s" repeatCount="indefinite"/></circle>`;
+  s+=`<path d="M0 -20 C-13 -18 -14 20 -6 32 L6 32 C14 20 13 -18 0 -20Z" fill="${b}" stroke="${d}" stroke-width="1.2"/>`;
+  s+=`<path d="M0 -14 L0 30 M-8 4 L8 4 M-7 16 L7 16" stroke="${d}" stroke-width=".8" opacity=".7"/>`;
+  s+=mirror(`<g><path d="M-4 -16 L-13 -28 L-9 -40" fill="none" stroke="${d}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><animateTransform attributeName="transform" type="rotate" values="0 -4 -16;0 -4 -16;-22 -4 -16;0 -4 -16" keyTimes="0;.88;.92;1" dur="6s" repeatCount="indefinite"/></g>`);
+  s+=`<ellipse cx="0" cy="-22" rx="5" ry="4" fill="${b}"/><circle cx="-4" cy="-23" r="2" fill="#1d120a"/><circle cx="4" cy="-23" r="2" fill="#1d120a"/>`;
+  return svgWrap(s);
+}
+
+/* ---------- 蠍子 ---------- */
+function scorpion(o){
+  const c=o.c, l=o.l, legC=o.leg;
+  let s='';
+  s+=legs([[[-8,-8],[-20,-16],[-26,-23]],[[-9,-3],[-23,-6],[-31,-2]],[[-10,2],[-23,7],[-31,13]],[[-9,7],[-20,16],[-26,29]]],legC,2.2,8,1.5);
+  s+=`<g>`;
+  [[0,28,4.4],[1,34,4.2],[3,40,4.1],[7,45,4],[12,48.5,3.8]].forEach(([x,y,r])=>{s+=`<ellipse class="sc" cx="${x}" cy="${y}" rx="${r}" ry="${r*0.95}" fill="${c}" stroke="#000" stroke-width=".6"/>`;});
+  s+=`<ellipse class="sc" cx="18.5" cy="48.5" rx="4" ry="3.4" fill="${l}"/><path d="M21.5 48 Q27 46 25.5 41" fill="none" stroke="#111" stroke-width="1.6" stroke-linecap="round"/>`;
+  s+=`<animateTransform attributeName="transform" type="rotate" values="-8 0 26;10 0 26;-8 0 26" dur="4.5s" repeatCount="indefinite"/></g>`;
+  for(let i=0;i<7;i++){const y=-1+i*3.8,w=22-i*.9;s+=`<rect class="sc" x="${-w/2}" y="${y}" width="${w}" height="4.4" rx="2" fill="${c}" stroke="#000" stroke-width=".5"/>`;}
+  const claw=o.bigclaw?1.15:1;
+  s+=mirror(`<path d="M-5 -14 L-14 -22 L-16 -30" fill="none" stroke="${c}" class="sc" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(-17 -38) scale(${claw})"><ellipse class="sc" cx="0" cy="0" rx="6.2" ry="8.5" fill="${c}" stroke="#000" stroke-width=".6" transform="rotate(-8)"/>
+    <path d="M-2 -7 L-3 -15" stroke="${c}" class="sc" stroke-width="2.6" stroke-linecap="round"/>
+    <g><path d="M2 -7 L3 -15" stroke="${c}" class="sc" stroke-width="2.6" stroke-linecap="round"/><animateTransform attributeName="transform" type="rotate" values="0 2 -7;22 2 -7;0 2 -7" dur="3.2s" repeatCount="indefinite"/></g></g>`);
+  s+=`<path class="sc" d="M-10 -16 C-11 -6 -11 -2 -9 0 L9 0 C11 -2 11 -6 10 -16 C6 -19 -6 -19 -10 -16Z" fill="${c}" stroke="#000" stroke-width=".6"/>`;
+  s+=`<circle cx="-1.4" cy="-12" r="1.1" fill="#ccc"/><circle cx="1.4" cy="-12" r="1.1" fill="#ccc"/>`;
+  return svgWrap(s);
+}
+
+/* ---------- 小隊伍（螞蟻、鼠婦）---------- */
+function ant(major){
+  const d='#24140b', r='#7a3a1d';
+  let s=legs([[[-3,-5],[-11,-10],[-15,-17]],[[-3,-2],[-13,-1],[-17,5]],[[-3,1],[-11,7],[-15,16]]],d,1.4,14,.5);
+  s+=antennae([[-2,-17],[-4,-24],[-10,-28]],d,1.2,12,1.1);
+  s+=`<ellipse cx="0" cy="13" rx="6.5" ry="8.5" fill="${d}"/><path d="M-6 11 Q0 13 6 11 M-6 16 Q0 18 6 16" stroke="#5a3a26" stroke-width=".8" fill="none"/>`;
+  s+=`<circle cx="0" cy="5" r="1.8" fill="${d}"/><ellipse cx="0" cy="-3" rx="3" ry="6" fill="${r}"/>`;
+  s+=`<ellipse cx="0" cy="-13" rx="${major?6.8:5.4}" ry="${major?6.4:5.4}" fill="${d}"/><path d="M-2 -18 L-1 -21 M2 -18 L1 -21" stroke="${d}" stroke-width="1.6"/>`;
+  return s;
+}
+function isopod(){
+  let s='';
+  for(let i=0;i<7;i++){const y=-8+i*2.7;s+=`<g><path d="M-8 ${y} L-11 ${y+1}" stroke="#4b433b" stroke-width="1" stroke-linecap="round"/>${sw(-8,y,25,.35,i%2)}</g><g><path d="M8 ${y} L11 ${y+1}" stroke="#4b433b" stroke-width="1" stroke-linecap="round"/>${sw(8,y,25,.35,i%2===0)}</g>`;}
+  s+=antennae([[-3,-13],[-8,-20],[-10,-25]],'#4b433b',1,12,.9);
+  s+=`<path d="M-3 12 L-5 18 M3 12 L5 18" stroke="#4b433b" stroke-width="1.2"/>`;
+  s+=`<ellipse cx="0" cy="0" rx="9" ry="13" fill="#6d6459" stroke="#3e3730" stroke-width=".8"/>`;
+  for(let y=-7;y<=10;y+=2.7){s+=`<path d="M-8.5 ${y} Q0 ${y+1.8} 8.5 ${y}" stroke="#3e3730" stroke-width=".7" fill="none"/>`;
+    [-6,-2.4,2.4,6].forEach(x=>{s+=`<circle cx="${x}" cy="${y+1.4}" r=".75" fill="#e2d4b4"/>`;});}
+  s+=`<path d="M-6 -10 Q0 -14 6 -10" stroke="#3e3730" stroke-width=".8" fill="#5c544a"/>`;
+  return s;
+}
+function troop(kind){
+  const path='M-30,0 a30,22 0 1,0 60,0 a30,22 0 1,0 -60,0';
+  const members = kind==='ant' ? [[ant(true),.62,0],[ant(false),.5,-2.6],[ant(false),.5,-5.2],[ant(false),.5,-7.8]] : [[isopod(),.85,0],[isopod(),.7,-4],[isopod(),.75,-8.5]];
+  const dur = kind==='ant'?10.4:13;
+  let s=`<path d="${path}" fill="none" stroke="rgba(0,0,0,.08)" stroke-width="10"/>`;
+  members.forEach(([g,sc,b])=>{s+=`<g><g transform="rotate(90) scale(${sc})">${g}</g><animateMotion dur="${dur}s" begin="${b}s" repeatCount="indefinite" rotate="auto" path="${path}"/></g>`;});
+  return svgWrap(s);
+}
+
+/* ---------- 螯蝦 ---------- */
+function crayfish(){
+  const c='#b8321f', d='#7a1f12';
+  let s=antennae([[-3,-22],[-11,-40],[-28,-58]],d,1.1,9,2.6);
+  s+=antennae([[-2,-23],[-5,-31],[-8,-34]],d,1,14,1.4);
+  s+=legs([[[-7,-10],[-16,-14],[-23,-8]],[[-8,-6],[-18,-6],[-25,2]],[[-8,-2],[-18,2],[-24,10]],[[-7,2],[-16,8],[-21,16]]],d,1.6,9,1.3);
+  s+=mirror(`<path d="M-6 -16 L-12 -24 L-14 -32" fill="none" stroke="${c}" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M-14 -30 C-23 -34 -23 -50 -16 -57 C-15 -49 -13 -41 -10 -34Z" fill="${c}" stroke="${d}" stroke-width=".8"/>
+   <g><path d="M-13 -33 C-8 -40 -9 -50 -13 -56" fill="none" stroke="${c}" stroke-width="3.2" stroke-linecap="round"/><animateTransform attributeName="transform" type="rotate" values="0 -13 -33;18 -13 -33;0 -13 -33" dur="2.8s" repeatCount="indefinite"/></g>
+   <circle cx="-18" cy="-44" r=".8" fill="${d}"/><circle cx="-17" cy="-49" r=".8" fill="${d}"/>`);
+  for(let i=5;i>=0;i--){const y=8+i*4.6,w=16-i*1.5;s+=`<rect x="${-w/2}" y="${y}" width="${w}" height="5.4" rx="2.4" fill="${c}" stroke="${d}" stroke-width=".7"/>`;}
+  s+=`<path d="M-3 36 L3 36 L4.5 45 L-4.5 45Z" fill="${c}" stroke="${d}" stroke-width=".7"/>`;
+  s+=mirror(`<ellipse cx="-6.5" cy="41" rx="3" ry="5" fill="${c}" stroke="${d}" stroke-width=".7" transform="rotate(25 -6.5 41)"/>`);
+  s+=`<path d="M0 -27 L-4 -20 C-11 -16 -11 4 -8 9 L8 9 C11 4 11 -16 4 -20Z" fill="${c}" stroke="${d}" stroke-width=".9"/>`;
+  s+=`<path d="M-7 -6 Q0 -2 7 -6" stroke="${d}" stroke-width=".8" fill="none"/><circle cx="-3.4" cy="-21" r="1.7" fill="#111"/><circle cx="3.4" cy="-21" r="1.7" fill="#111"/>`;
+  s+=`<ellipse cx="-4" cy="-6" rx="2.4" ry="7" fill="#fff" opacity=".18"/>`;
+  return svgWrap(s);
+}
+
+/* ---------- 飼養盒造景 ---------- */
+function decor(h){
+  const W='<svg viewBox="0 0 200 140" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">';
+  const bark=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-26" y="-9" width="52" height="18" rx="7" fill="#4a3020"/><path d="M-22 -3 L20 -4 M-20 3 L22 2" stroke="#2f1d12" stroke-width="1.4"/></g>`;
+  const jelly=(x,y)=>`<g transform="translate(${x} ${y})"><circle r="11" fill="#e9e1cf"/><circle r="8.5" fill="#f2a83a"/><ellipse cx="-3" cy="-3" rx="3" ry="2" fill="#fff" opacity=".6"/></g>`;
+  const leaf=(x,y,r,c)=>`<ellipse cx="${x}" cy="${y}" rx="11" ry="5" fill="${c}" transform="rotate(${r} ${x} ${y})" opacity=".85"/>`;
+  const ripple=(x,y,b)=>`<ellipse cx="${x}" cy="${y}" rx="6" ry="3" fill="none" stroke="#fff" stroke-width="1" opacity=".5"><animate attributeName="rx" values="4;22" dur="4s" begin="${b}s" repeatCount="indefinite"/><animate attributeName="ry" values="2;9" dur="4s" begin="${b}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".6;0" dur="4s" begin="${b}s" repeatCount="indefinite"/></ellipse>`;
+  let s='';
+  switch(h){
+    case 'beetle': s=bark(40,112,-12)+jelly(172,26)+leaf(165,118,30,'#7a5a2a')+leaf(18,30,-40,'#6d4f23'); break;
+    case 'roach': s=[0,1,2].map(i=>[0,1].map(j=>`<ellipse cx="${18+i*16}" cy="${102+j*14}" rx="7" ry="6" fill="#a59e91" stroke="#857e72"/>`).join('')).join('')+jelly(172,28); break;
+    case 'mantis': s=`<path d="M-10 128 L210 18" stroke="#6b4a26" stroke-width="5" stroke-linecap="round"/>`+leaf(40,104,-25,'#5f9a3a')+leaf(150,48,-25,'#6fae44')+leaf(175,30,20,'#5f9a3a'); break;
+    case 'leafmantis': s=`<path d="M-10 120 L210 26" stroke="#5a3d1e" stroke-width="5" stroke-linecap="round"/>`+leaf(36,104,-30,'#9c7546')+leaf(160,40,-10,'#8a6236')+leaf(178,108,40,'#a57d4b'); break;
+    case 'water': s=`<ellipse cx="30" cy="120" rx="16" ry="8" fill="#6d8c84" opacity=".7"/><ellipse cx="176" cy="22" rx="12" ry="6" fill="#6d8c84" opacity=".6"/>`+`<path d="M170 140 Q166 110 176 90 M180 140 Q182 112 190 98" stroke="#3f8a4e" stroke-width="3" fill="none"/>`+ripple(60,40,0)+ripple(150,96,1.7)+ripple(110,24,3); break;
+    case 'cray': s=`<path d="M150 140 C150 110 196 106 200 126 L200 140Z" fill="#5c5a55"/><ellipse cx="170" cy="134" rx="14" ry="7" fill="#2b2a28"/>`+[[24,118],[40,126],[16,30]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="7" ry="5" fill="#8fa3a0"/>`).join('')+ripple(70,40,0)+ripple(130,90,2); break;
+    case 'scorp': s=bark(160,30,8)+`<ellipse cx="34" cy="112" rx="20" ry="11" fill="#1d130c"/><ellipse cx="34" cy="108" rx="24" ry="8" fill="none" stroke="#5a3e28" stroke-width="3"/>`+`<ellipse cx="175" cy="118" rx="18" ry="9" fill="#4f6b2f" opacity=".85"/>`; break;
+    case 'iso': s=bark(162,108,10)+leaf(30,30,-30,'#7a5428')+leaf(48,120,20,'#6d4a20')+leaf(176,26,50,'#8b6533')+`<circle cx="100" cy="128" r="7" fill="#f08a2c"/><circle cx="100" cy="128" r="3.5" fill="#f6b46a"/>`; break;
+    case 'nest': s=`<path d="M0 20 C40 30 50 10 90 22 S150 40 200 18 M10 120 C50 100 70 130 110 112 S170 96 200 118 M30 20 C34 60 20 90 30 120 M170 18 C160 60 182 90 168 118" stroke="#b89a64" stroke-width="9" fill="none" stroke-linecap="round"/><ellipse cx="176" cy="64" rx="7" ry="5" fill="#f1b53c" opacity=".9"/>`; break;
+  }
+  return W+s+'</svg>';
+}
+
+/* =========================================================
+   資料
+   ========================================================= */
+const LESSONS = [
+  {no:'01', t:'大自然的清道夫', theme:'分解者如何把落葉、朽木、腐植質變回土壤養分', ids:['isopod','roach','rhino','titanus']},
+  {no:'02', t:'昆蟲音樂家', theme:'昆蟲怎麼「發出聲音」溝通或警告', ids:['roach'], note:'架上能「出聲」的是馬島蟑螂的嘶嘶聲；鳴叫型的蟋蟀不在本架上。'},
+  {no:'03', t:'社會性昆蟲', theme:'蟻后、工蟻的分工合作與群體生活', ids:['ant']},
+  {no:'04', t:'甲蟲知多少', theme:'甲蟲是種類最多的昆蟲家族：角、大顎、鞘翅與完全變態', ids:['hercules','atlas','giraffa','rainbow','titanus','rhino']},
+  {no:'05', t:'節肢動物大家族', theme:'昆蟲 6 腳、蛛形綱 8 腳、甲殼類 10 腳或 14 腳的比較', ids:['scorpvn','scorpasia','isopod','crayfish','rhino']},
+  {no:'06', t:'標本的故事', theme:'活體與標本對照：顏色、構造與保存', ids:['hercules','rainbow','giraffa','atlas']},
+  {no:'07', t:'小昆蟲大未來', theme:'昆蟲對人類與環境的影響：分解、社會合作、外來種議題', ids:['roach','ant','isopod','crayfish']},
+  {no:'08', t:'隱身高手', theme:'擬態與保護色：看起來像葉子、枯葉、樹縫', ids:['leafmantis','giantmantis','waterbug','titanus']}
+];
+
+const BEETLE_CARE = (o={}) => [
+  {t:'飼養盒', d:['透明飼養盒，有蓋、防逃、通風佳', o.box||'盒子要比牠的身體大上好幾倍，讓牠能轉身']},
+  {t:'底材與攀爬', d:['盒內鋪腐植土或甲蟲土', '放樹皮、木片或枝條，讓牠抓得住、翻倒時容易翻回來']},
+  {t:'食物', d:['公司會提供甲蟲果凍，餵果凍就好', '吃完、變乾、發霉或沾滿土時更換', '不必另外準備水果']},
+  {t:'溫濕度', d:['底材保持微濕，不積水、不發霉', o.temp||'放在陰涼、通風處', '避免太陽直曬、車內悶熱']},
+  {t:'分開飼養', d:[o.solo||'雄蟲之間可能打架，建議一盒一隻']}
+];
+
+const SPECIES = [
+ /* ===== 甲蟲層 ===== */
+ {id:'hercules', name:'長戟大兜蟲', en:'Hercules beetle', sci:'Dynastes hercules', shelf:0, group:['beetle','insect'],
+  draw:()=>beetle({hercules:1,horn:'hercules',pro:'#141414',head:'#141414',hornC:'#141414',edge:'#3a3010'}), hab:'beetle', dur:11,
+  tags:['是昆蟲','世界最長的甲蟲之一','翅鞘會變色','以甲蟲果凍為食'], level:1,
+  facts:{分類:'昆蟲綱・鞘翅目（兜蟲）',腳:'6 隻',老家:'中南美洲熱帶雨林',成長:'完全變態（卵→幼蟲→蛹→成蟲）',食物:'甲蟲果凍',活躍:'傍晚到夜晚'},
+  summary:'長戟大兜蟲是世界上最長的甲蟲之一，雄蟲連角可達約 17 公分，大約一支鉛筆長。最神奇的是翅鞘會隨濕度變色，是課堂上「活體 vs. 標本」對照的好主角。',
+  care:BEETLE_CARE({box:'牠很長很大，盒子要選大尺寸，角才不會一直撞盒壁', temp:'牠來自高地雨林，喜歡比台灣夏天涼一點的環境，夏天放在有冷氣的室內（不要對著冷氣直吹）'}),
+  observe:[
+    {t:'牠是昆蟲', d:['頭、胸、腹三部分','6 隻腳，找找看在哪裡']},
+    {t:'兩支角怎麼長？', d:['上面最長的是「胸角」，從前胸長出來','下面那支短的才是「頭角」','兩支合起來像夾子，可以夾起對手']},
+    {t:'翅鞘會變色', d:['乾燥時偏黃綠、橄欖色','潮濕時會變深、變黑','可以問孩子：牠為什麼要變色？']},
+    {t:'公母差異', d:['雄蟲有超長的角','雌蟲沒有長角，翅鞘較粗糙']},
+    {t:'腳與鉤爪', d:['腳端有鉤爪，能牢牢抓住樹皮','力氣很大，放在手上會抓緊']},
+    {t:'完全變態', d:['幼蟲期很長，大約要一年多以上','幼蟲是又白又胖的大型雞母蟲']}
+  ],
+  safety:['最安全：老師拿，學生看','要上手時讓牠站在手掌上，手放低、不要捏身體','不要抓角、不要硬拉腳；抓太緊時用木片引導牠移動','觀察完要洗手，不揉眼睛、不摸嘴巴'],
+  prep:'確認盒子夠大，角沒有卡住或撞傷',
+  quiz:[
+   {q:'長戟大兜蟲是世界上最長的甲蟲之一？',a:true,e:'雄蟲連角可以長到約 17 公分，大概是一支鉛筆的長度！'},
+   {q:'長戟大兜蟲的翅鞘顏色永遠不會變？',a:false,e:'會變！環境乾燥時偏黃綠色，潮濕時會變深變黑。'},
+   {q:'牠最長的那支角是長在頭上的？',a:false,e:'最長的是「胸角」，從胸部長出來；下面那支短的才是頭角。'}],
+  src:'draft'},
+ {id:'atlas', name:'南洋大兜蟲', en:'Atlas beetle', sci:'Chalcosoma atlas', shelf:0, group:['beetle','insect'],
+  draw:()=>beetle({horn:'atlas',ely:'#26332a',pro:'#1d2820',head:'#1d2820',hornC:'#141c16',edge:'#0b100c',speed:.8}), hab:'beetle', dur:8,
+  tags:['是昆蟲','雄蟲有三支角','金屬光澤','個性比較兇'], level:2,
+  facts:{分類:'昆蟲綱・鞘翅目（兜蟲）',腳:'6 隻',老家:'東南亞熱帶森林',成長:'完全變態',食物:'甲蟲果凍',活躍:'傍晚到夜晚'},
+  summary:'南洋大兜蟲的雄蟲有三支角，身體帶著墨綠色金屬光澤，是東南亞的甲蟲戰士。牠個性比較兇、腳鉤很有力，課堂上以老師拿、學生看為主。',
+  care:BEETLE_CARE({solo:'雄蟲非常好鬥，一定要一盒一隻，不可混養'}),
+  observe:[
+    {t:'數數看幾支角', d:['胸部兩側各一支長角','頭上還有一支往上翹的角','總共三支，像三叉戟']},
+    {t:'金屬光澤', d:['在光線下看，身體會閃墨綠色的光','換個角度看看顏色有沒有變']},
+    {t:'牠是昆蟲', d:['頭、胸、腹三部分','6 隻腳，腳端有尖尖的鉤爪']},
+    {t:'公母差異', d:['雄蟲有三支角','雌蟲沒有角，體型較小']},
+    {t:'防禦反應', d:['受到打擾時會把角抬高、腳張開','可以讓孩子說說看：牠是不是在說「別靠近」？']}
+  ],
+  safety:['最安全：老師拿，學生看','不建議讓小朋友上手：腳鉤很有力，抓到皮膚會痛','老師拿的時候握住身體兩側，不要抓角','觀察完要洗手'],
+  prep:'確認盒內只有一隻雄蟲',
+  quiz:[
+   {q:'南洋大兜蟲的雄蟲有三支角？',a:true,e:'胸部兩支、頭上一支，一共三支！'},
+   {q:'南洋大兜蟲很溫和，最適合讓小朋友拿在手上？',a:false,e:'牠的個性比較兇，腳鉤也很有力，老師拿、大家看最安全。'},
+   {q:'南洋大兜蟲的老家在東南亞？',a:true,e:'牠住在東南亞的熱帶森林，所以叫「南洋」大兜蟲。'}],
+  src:'draft'},
+ {id:'giraffa', name:'長頸鹿鋸鍬形蟲', en:'Giraffe stag beetle', sci:'Prosopocoilus giraffa', shelf:0, group:['beetle','insect'],
+  draw:()=>beetle({horn:'giraffa',ely:'#2b1b12',pro:'#22150e',head:'#22150e',hornC:'#1a0f09',edge:'#000',sx:.92,sy:1}), hab:'beetle', dur:10,
+  tags:['是昆蟲','世界最長的鍬形蟲之一','大顎超長','會夾人'], level:3,
+  facts:{分類:'昆蟲綱・鞘翅目（鍬形蟲）',腳:'6 隻',老家:'南亞與東南亞',成長:'完全變態',食物:'甲蟲果凍',活躍:'夜晚'},
+  summary:'長頸鹿鋸鍬形蟲的大顎又長又細、內側像鋸子，就像長頸鹿的長脖子。牠是世界上最長的鍬形蟲之一，但夾力很強，只適合盒內觀察。',
+  care:BEETLE_CARE({temp:'放在陰涼通風處，避免超過 30 度的悶熱環境',solo:'雄蟲好鬥，大顎可能夾傷同伴，一盒一隻'}),
+  observe:[
+    {t:'為什麼叫長頸鹿？', d:['大顎又長又細，看起來像長頸鹿的脖子','雄蟲的大顎幾乎佔身體的一半長']},
+    {t:'觀察「鋸齒」', d:['大顎內側有一排小鋸齒','可以用放大鏡隔著盒子找找看']},
+    {t:'大顎不是用來吃的', d:['大顎主要用來打架、爭地盤','吃東西靠嘴巴裡毛刷狀的口器「舔」果凍']},
+    {t:'牠是昆蟲', d:['頭、胸、腹三部分、6 隻腳','鞘翅硬硬的，下面藏著真正飛行的翅膀']},
+    {t:'公母差異', d:['雄蟲大顎超長','雌蟲大顎短小，但咬力仍不小']}
+  ],
+  safety:['只做盒內觀察：老師拿盒子，學生看','大顎夾力很強，可能夾到流血，絕對不可以伸手指進去','要移動時，用木片或枝條讓牠自己爬上去','觀察完要洗手'],
+  prep:'確認盒蓋扣緊、旁邊準備移動用的木片',
+  quiz:[
+   {q:'牠叫「長頸鹿」，是因為大顎又長又細像長頸鹿的脖子？',a:true,e:'對！長長的大顎就是牠名字的由來。'},
+   {q:'鍬形蟲的大顎是用來咀嚼食物的？',a:false,e:'大顎主要用來打架、爭地盤；吃東西是用毛刷狀的口器舔食。'},
+   {q:'可以把手指伸到大顎中間給牠夾夾看？',a:false,e:'千萬不行！牠的夾力很強，會受傷的。'}],
+  src:'draft'},
+ {id:'rainbow', name:'彩虹鍬形蟲', en:'Rainbow stag beetle', sci:'Phalacrognathus muelleri', shelf:0, group:['beetle','insect'],
+  draw:()=>beetle({horn:'rainbow',rainbow:1,head:'#1d6b4a',mand:'#3b2a6b',edge:'#1b2c24',sx:.9,sy:.92}), hab:'beetle', dur:9,
+  tags:['是昆蟲','彩虹結構色','雄蟲大顎上翹','喜歡涼爽'], level:2,
+  facts:{分類:'昆蟲綱・鞘翅目（鍬形蟲）',腳:'6 隻',老家:'澳洲東北部與新幾內亞',成長:'完全變態',食物:'甲蟲果凍',活躍:'夜晚'},
+  summary:'彩虹鍬形蟲的身體閃著綠、金、紅、紫的彩虹光，這不是顏料，而是外殼細微構造反射光線產生的「結構色」。很適合用來帶「顏色從哪裡來」的觀察。',
+  care:BEETLE_CARE({temp:'喜歡涼爽，夏天放在有冷氣的室內（不要直吹），避免悶熱'}),
+  observe:[
+    {t:'換角度看顏色', d:['用手電筒從不同角度照','顏色會從綠變金、變紅，像肥皂泡泡']},
+    {t:'結構色', d:['顏色來自外殼表面很細很細的構造','標本放很久也比較不會褪色，可以跟標本對照']},
+    {t:'雄蟲的大顎', d:['雄蟲大顎往上翹','雌蟲大顎小、體型較小']},
+    {t:'牠是昆蟲', d:['頭、胸、腹三部分、6 隻腳','找找看觸角末端像小梳子']}
+  ],
+  safety:['最安全：老師拿，學生看','個性比較溫和，但大顎仍會夾人，不讓學生上手','移動時用木片引導','觀察完要洗手'],
+  prep:'確認放置處不悶熱',
+  quiz:[
+   {q:'彩虹鍬形蟲的顏色是像顏料一樣塗上去的？',a:false,e:'不是！是外殼細微構造反射光線產生的「結構色」，換角度顏色會變。'},
+   {q:'彩虹鍬形蟲的老家在澳洲和新幾內亞？',a:true,e:'對，牠來自澳洲東北部和新幾內亞的森林。'},
+   {q:'彩虹鍬形蟲喜歡很熱很熱的環境？',a:false,e:'牠比較喜歡涼爽的環境，太悶熱反而不舒服。'}],
+  src:'draft'},
+ {id:'titanus', name:'台灣扁鍬形蟲', en:'Taiwanese giant stag beetle', sci:'Dorcus titanus sika', shelf:0, group:['beetle','insect','native'],
+  draw:()=>beetle({horn:'titanus',ely:'#1a1714',pro:'#14110e',head:'#14110e',hornC:'#0f0c0a',edge:'#000',sx:1.18,sy:.92}), hab:'beetle', dur:12,
+  tags:['是昆蟲','台灣本土種','身體扁扁的','夜行性'], level:2,
+  facts:{分類:'昆蟲綱・鞘翅目（鍬形蟲）',腳:'6 隻',老家:'台灣（中低海拔樹林）',成長:'完全變態',食物:'甲蟲果凍',活躍:'夜晚'},
+  summary:'台灣扁鍬形蟲是台灣本土的大型鍬形蟲，身體又扁又寬，方便鑽進樹縫裡躲藏。成蟲壽命比較長，有機會活過冬天。',
+  care:BEETLE_CARE({solo:'雄蟲好鬥，夾力強，建議一盒一隻'}),
+  observe:[
+    {t:'扁扁的身體', d:['從側面看特別扁','可以問孩子：扁扁的身體有什麼好處？（鑽樹縫、躲敵人）']},
+    {t:'大顎的內齒', d:['雄蟲大顎內側有一顆明顯的大齒','用來夾住對手']},
+    {t:'台灣本土種', d:['在台灣的樹林裡就找得到','夏天晚上常出現在樹液附近']},
+    {t:'夜行性', d:['白天喜歡躲在樹皮下','可以觀察牠躲在哪裡']},
+    {t:'公母差異', d:['雄蟲大顎大、身體寬','雌蟲大顎短小']}
+  ],
+  safety:['最安全：老師拿，學生看','夾力強，不讓學生上手','老師拿時握住胸部兩側，手指遠離大顎','觀察完要洗手'],
+  prep:'盒內放好樹皮讓牠有地方躲',
+  quiz:[
+   {q:'台灣扁鍬形蟲是台灣本土的鍬形蟲？',a:true,e:'對，牠就住在台灣中低海拔的樹林裡。'},
+   {q:'牠身體扁扁的，是為了方便鑽進樹縫裡？',a:true,e:'扁扁的身體可以躲進樹皮和樹縫，比較不容易被敵人抓到。'},
+   {q:'扁鍬形蟲的成蟲都只能活一個夏天？',a:false,e:'牠的成蟲壽命比較長，有機會活過冬天。'}],
+  src:'draft'},
+ {id:'rhino', name:'獨角仙', en:'Japanese rhinoceros beetle', sci:'Trypoxylus dichotomus', shelf:0, group:['beetle','insect','native'],
+  draw:()=>beetle({horn:'rhino',ely:'#5a2e1b',pro:'#4a2516',head:'#4a2516',hornC:'#3a1c10',edge:'#2a140a'}), hab:'beetle', dur:9,
+  tags:['是昆蟲','雄蟲有大角','以甲蟲果凍為食','完全變態'], level:1,
+  facts:{分類:'昆蟲綱・鞘翅目（兜蟲）',腳:'6 隻',老家:'台灣與東亞',成長:'完全變態（幼蟲就是雞母蟲）',食物:'甲蟲果凍',活躍:'傍晚到夜晚'},
+  summary:'獨角仙是有硬殼、大角和強壯鉤爪的甲蟲。成蟲以甲蟲果凍餵食最方便乾淨，很適合觀察昆蟲構造、公母差異、鞘翅與完全變態，但上手時要避免抓角或拉腳。',
+  care:BEETLE_CARE(),
+  observe:[
+    {t:'牠是昆蟲', d:['有頭、胸、腹三部分','有 6 隻腳']},
+    {t:'觀察雄蟲的大角', d:['雄蟲頭上有明顯的大角，末端分叉','可以用角和其他雄蟲較量']},
+    {t:'觀察公母差異', d:['雄蟲有大角','雌蟲沒有明顯長角']},
+    {t:'腳與鉤爪', d:['腳很有力，腳端有鉤爪','能抓住樹皮和木頭']},
+    {t:'甲蟲也會飛', d:['外面硬硬的是鞘翅','真正飛行的翅膀藏在下面']},
+    {t:'完全變態', d:['會經過卵、幼蟲、蛹、成蟲','幼蟲就是白白胖胖的雞母蟲']}
+  ],
+  safety:['最安全：老師拿，學生看','上手方式：讓牠站在手掌上，不要捏身體，手放低避免摔落','不要抓角、不要硬拉腳；若牠抓很緊，用木片引導牠移動','接觸後要洗手，不要揉眼睛、摸嘴巴'],
+  prep:'雄蟲一盒一隻',
+  quiz:[
+   {q:'獨角仙的雌蟲也有大大的角？',a:false,e:'只有雄蟲才有大角，雌蟲沒有。'},
+   {q:'白白胖胖的雞母蟲長大會變成獨角仙？',a:true,e:'對！獨角仙是完全變態：卵→幼蟲（雞母蟲）→蛹→成蟲。'},
+   {q:'獨角仙最好每天餵西瓜？',a:false,e:'餵公司提供的甲蟲果凍就好，乾淨又方便，不必另外準備水果。'}],
+  src:'guide'},
+
+ /* ===== 捕食者層 ===== */
+ {id:'leafmantis', name:'菱背枯葉螳螂', en:'Dead leaf mantis', sci:'Deroplatys 屬', shelf:1, group:['predator','insect','camo'],
+  draw:()=>mantis({leaf:1}), hab:'leafmantis', dur:7, sway:1,
+  tags:['是昆蟲','偽裝成枯葉','前腳像鐮刀','會裝死'], level:3,
+  facts:{分類:'昆蟲綱・螳螂目',腳:'6 隻（前腳是捕捉足）',老家:'東南亞熱帶森林',成長:'不完全變態（沒有蛹）',食物:'公司提供的小蟑螂',活躍:'白天靜靜埋伏'},
+  summary:'菱背枯葉螳螂的胸部擴大成菱形、身體像一片乾枯的葉子，是「隱身高手」課的最佳主角。牠靠偽裝躲敵人、也靠偽裝等獵物，受驚嚇時還可能裝死。',
+  care:[
+    {t:'飼養盒', d:['透明飼養盒，有蓋、防逃、通風佳','要有足夠高度，方便倒掛脫皮']},
+    {t:'環境', d:['盒內放枝條或攀爬物','放在陰涼通風處，避免直曬、車內悶熱、冷氣直吹','建議單獨飼養，不要混養']},
+    {t:'食物', d:['餵公司提供的小蟑螂即可','一次放 1 隻，吃完再補','沒吃掉的小蟑螂要取出']},
+    {t:'水分', d:['每天或隔天輕噴水一次','讓盒壁或枝葉有小水珠即可，不要積水']},
+    {t:'清潔檢查', d:['每天快速看一次，清掉糞便與殘餌','檢查蓋子是否蓋好','若準備脫皮，請不要打擾']}
+  ],
+  observe:[
+    {t:'找找看牠在哪', d:['把牠放在枯葉旁，請孩子找出來','說說看：為什麼這麼難找？']},
+    {t:'菱形的胸部', d:['胸部擴大成菱形，像葉片的一部分','身體邊緣還有像葉脈的紋路']},
+    {t:'捕捉足', d:['前腳像折起來的鐮刀，上面有刺','可以快速夾住獵物']},
+    {t:'裝死與威嚇', d:['受驚嚇時可能縮起來掉下去裝死','有時會張開前腳和翅膀嚇敵人']},
+    {t:'不完全變態', d:['小時候像迷你版成蟲','一次一次脫皮長大，沒有蛹期']}
+  ],
+  safety:['最安全：老師拿盒子，學生看','不建議讓小朋友上手；前足有刺，受驚嚇可能揮動','若要移動，讓牠自己爬上枝條或小盒子，不要捏身體、翅膀或腳','觀察時不要拍打盒子、大叫；接觸後要洗手'],
+  prep:'確認盒內有枝條、高度夠牠倒掛',
+  quiz:[
+   {q:'枯葉螳螂長得像枯葉，可以躲敵人、也可以偷偷等獵物？',a:true,e:'對！偽裝讓敵人找不到牠，獵物也不會發現牠。'},
+   {q:'螳螂長大的過程會經過「蛹」？',a:false,e:'螳螂是不完全變態，小時候就像迷你版成蟲，一次次脫皮長大，沒有蛹。'},
+   {q:'枯葉螳螂受到驚嚇時，有可能會裝死？',a:true,e:'牠可能縮起身體掉下去裝死，讓敵人以為只是一片落葉。'}],
+  src:'adapted'},
+ {id:'giantmantis', name:'台灣巨斧螳螂', en:'Taiwanese giant mantis', sci:'Hierodula formosana', shelf:1, group:['predator','insect','native','camo'],
+  draw:()=>mantis({}), hab:'mantis', dur:6, sway:1,
+  tags:['是昆蟲','台灣本土種','前腳像大斧頭','伏擊獵人'], level:3,
+  facts:{分類:'昆蟲綱・螳螂目',腳:'6 隻（前腳是捕捉足）',老家:'台灣（平地到低海拔）',成長:'不完全變態（沒有蛹）',食物:'公司提供的小蟑螂',活躍:'白天'},
+  summary:'台灣巨斧螳螂是台灣常見的大型螳螂，前腳又寬又有力，像兩把大斧頭。三角形的頭會轉來轉去，是很適合觀察捕食行為與偽裝的肉食性昆蟲。',
+  care:[
+    {t:'飼養盒', d:['透明飼養盒，有蓋、防逃、通風佳','要有足夠高度，方便倒掛脫皮']},
+    {t:'環境', d:['盒內放枝條或攀爬物','放在陰涼通風處，避免直曬、悶熱、冷氣直吹','建議單獨飼養，螳螂會互相捕食']},
+    {t:'食物', d:['餵公司提供的小蟑螂即可','一次放 1 隻，吃完再補，不要一次放太多','沒吃掉的小蟑螂要取出']},
+    {t:'水分', d:['每天或隔天輕噴水一次','有小水珠即可，不要整盒濕答答']},
+    {t:'清潔檢查', d:['每天快速看一次','清掉糞便、蟑螂屍體與殘餌','若準備脫皮，請不要打擾']}
+  ],
+  observe:[
+    {t:'三角形的頭與大眼睛', d:['頭像小三角形','眼睛大，還會轉頭看四周——試試看在盒外慢慢移動手指']},
+    {t:'捕捉足', d:['前腳像折起來的鐮刀，上面有刺','可以快速夾住獵物']},
+    {t:'觀察捕食', d:['牠會等待時機，再快速出手','一次只放 1 隻小蟑螂']},
+    {t:'偽裝與等待', d:['綠色身體藏在葉子間','常停在枝條附近不動']},
+    {t:'卵鞘', d:['螳螂媽媽把卵產在泡沫狀的卵鞘裡','乾掉後硬硬的，保護裡面的卵']}
+  ],
+  safety:['最安全：老師拿盒子，學生看','不建議讓小朋友直接上手，前足有刺','若要移動，讓牠自己爬上枝條或小盒子','觀察時不要拍打盒子、大叫；接觸後要洗手'],
+  prep:'確認盒內只有一隻螳螂',
+  quiz:[
+   {q:'台灣巨斧螳螂是台灣本土的大型螳螂？',a:true,e:'對，在台灣的平地到低海拔都看得到牠。'},
+   {q:'螳螂的前腳是用來走路的？',a:false,e:'前腳是「捕捉足」，像鐮刀一樣用來抓獵物；走路靠後面四隻腳。'},
+   {q:'螳螂媽媽會把卵產在泡沫狀的卵鞘裡？',a:true,e:'卵鞘乾掉後變硬，可以保護裡面的卵。'}],
+  src:'adapted'},
+ {id:'waterbug', name:'大紅娘華', en:'Water scorpion', sci:'紅娘華科', shelf:1, group:['predator','insect','water','native','camo'],
+  draw:()=>waterbug(), hab:'water', dur:14,
+  tags:['是昆蟲','住在水裡','尾巴是呼吸管','前腳抓獵物'], level:3,
+  facts:{分類:'昆蟲綱・半翅目（紅娘華科）',腳:'6 隻（前腳是捕捉足）',老家:'台灣的池塘、水田、溝渠',成長:'不完全變態（沒有蛹）',食物:'小型活餌（請依公司提供）',活躍:'在水中靜靜埋伏'},
+  summary:'大紅娘華是住在水裡的昆蟲，扁扁的褐色身體像一片泡在水裡的枯葉。尾巴長長的不是毒針，而是「呼吸管」，就像潛水的人用的呼吸管一樣。',
+  care:[
+    {t:'飼養盒', d:['透明水族盒，有蓋（有些成蟲會飛）','放幾根枝條或水草，從水底伸出水面']},
+    {t:'水深', d:['水不要太深：牠抓著枝條時，呼吸管要碰得到水面','使用靜置過、去除氯的水']},
+    {t:'食物', d:['以小型活餌為主（如小魚、小蝦、蝌蚪）','一次放少量，沒吃完的要撈掉','實際餌料請依公司提供為準']},
+    {t:'溫度與位置', d:['放在陰涼處，避免太陽直曬讓水變熱','不要放在冷氣出風口下']},
+    {t:'清潔檢查', d:['水變混濁或有臭味就部分換水','撈掉食物殘渣與死掉的餌']}
+  ],
+  observe:[
+    {t:'牠是昆蟲', d:['6 隻腳：前面 2 隻抓、後面 4 隻划','身體分頭、胸、腹']},
+    {t:'呼吸管', d:['尾巴兩根細管合在一起變成呼吸管','把管子伸到水面就能換氣——找找看水面上的小管子']},
+    {t:'像枯葉一樣', d:['扁扁的褐色身體，在水底像落葉','跟「隱身高手」課一起觀察']},
+    {t:'捕捉足', d:['前腳像小鐮刀，等獵物游過去就夾住','嘴巴是尖尖的刺吸式口器']},
+    {t:'安靜的埋伏者', d:['常常抓著枝條一動也不動','請孩子比賽誰最先看到牠動']}
+  ],
+  safety:['只做盒內觀察：老師拿盒子，學生看','尖尖的口器會刺人，被刺到很痛，絕對不要用手抓','不要把手伸進水裡','碰過水或器材後一定要洗手'],
+  prep:'確認水深、枝條伸出水面、水沒有變臭',
+  quiz:[
+   {q:'大紅娘華是住在水裡的昆蟲？',a:true,e:'對！牠住在池塘、水田等安靜的水中。'},
+   {q:'大紅娘華尾巴長長的那根是毒針？',a:false,e:'那是呼吸管！伸到水面就能呼吸，就像潛水用的呼吸管。'},
+   {q:'大紅娘華用前腳抓獵物？',a:true,e:'牠的前腳像小鐮刀，等獵物靠近就一把夾住。'}],
+  src:'draft'},
+ {id:'scorpvn', name:'越南叢林蠍', en:'Vietnamese forest scorpion', sci:'Heterometrus 屬', shelf:1, group:['predator','arachnid','notinsect','uv'],
+  draw:()=>scorpion({c:'#25211c',l:'#5a4a36',leg:'#1a1712',bigclaw:1}), hab:'scorp', dur:13, glow:1,
+  tags:['不是昆蟲','8 隻腳','以蟋蟀為食','紫外燈下會發光'], level:3,
+  facts:{分類:'節肢動物・蛛形綱・蠍目',腳:'8 隻（前面的大鉗子不算腳）',老家:'越南一帶的熱帶森林',成長:'一次次脫皮長大',食物:'蟋蟀',活躍:'夜晚'},
+  summary:'越南叢林蠍不是昆蟲，而是有 8 隻腳的蛛形綱動物。大大的螯鉗、肚子下的「梳子」、蛻下來的皮，還有紫外燈下的藍綠色螢光，都是很棒的觀察點；但絕對不建議上手。',
+  care:[
+    {t:'飼養盒', d:['透明飼養盒，有蓋、防逃、通風佳','建議單獨飼養，不要混養']},
+    {t:'環境與濕度', d:['喜歡潮濕陰暗；鋪椰纖土或腐植土','放樹皮或躲避洞','底材保持微濕，但不要積水、不要發霉']},
+    {t:'食物', d:['以蟋蟀為食，一次放 1 隻即可','沒吃掉的蟋蟀隔天取出']},
+    {t:'水分', d:['放淺水盤或固定輕噴水','保持底材微濕即可']},
+    {t:'清潔檢查', d:['每天快速看一次，確認盒蓋蓋好','清掉食物殘渣與死掉的蟋蟀','準備脫皮時不要打擾']}
+  ],
+  observe:[
+    {t:'牠不是昆蟲', d:['有 8 隻腳，和昆蟲的 6 隻腳比一比','身體分成「頭胸部」和「腹部」+尾巴']},
+    {t:'大螯鉗', d:['前面一對大鉗子用來抓獵物','不是用來走路的腳']},
+    {t:'肚子下的梳子', d:['腹部下面有一對像梳子的「櫛狀器」','可以感覺地面的震動和味道（隔著透明盒從下面看）']},
+    {t:'蛻下來的皮', d:['蠍子長大要脫皮','盒子裡如果有蛻皮殼，是超棒的教具']},
+    {t:'紫外燈亮點', d:['紫外燈下身體會發藍綠色螢光','只短時間照射，紫外燈不要照人眼']}
+  ],
+  safety:['最安全：老師拿盒子，學生看','不建議上手：有螯鉗也有毒針，不適合直接觸摸','要移動時用透明小盒或工具引導，不要用手抓','不要敲打或驚嚇牠；觀察後要洗手'],
+  prep:'準備紫外燈，確認盒蓋扣緊',
+  quiz:[
+   {q:'蠍子是昆蟲？',a:false,e:'不是！蠍子有 8 隻腳，是蛛形綱動物，和蜘蛛是親戚。'},
+   {q:'蠍子肚子下面有像梳子一樣的感覺器官？',a:true,e:'叫做「櫛狀器」，可以感覺地面的震動和味道。'},
+   {q:'蠍子媽媽會把小蠍子背在背上？',a:true,e:'剛出生的小蠍子會爬到媽媽背上，讓媽媽保護一陣子。'}],
+  src:'adapted'},
+ {id:'scorpasia', name:'亞洲雨林蠍', en:'Asian forest scorpion', sci:'Heterometrus 屬', shelf:1, group:['predator','arachnid','notinsect','uv'],
+  draw:()=>scorpion({c:'#1b2421',l:'#4a5a50',leg:'#121916'}), hab:'scorp', dur:11, glow:1,
+  tags:['不是昆蟲','8 隻腳','以蟋蟀為食','紫外燈下會發螢光'], level:3,
+  facts:{分類:'節肢動物・蛛形綱・蠍目',腳:'8 隻',老家:'東南亞熱帶雨林',成長:'一次次脫皮長大',食物:'蟋蟀',活躍:'夜晚'},
+  summary:'雨林蠍不是昆蟲，而是有 8 隻腳的蛛形綱動物。牠會用螯鉗與毒針捕食蟋蟀，適合盒內觀察；紫外燈下的藍綠色螢光是很棒的課堂亮點，但絕對不建議上手。',
+  care:[
+    {t:'飼養盒', d:['使用透明飼養盒，有蓋、防逃、通風佳','建議單獨飼養，不要混養']},
+    {t:'環境與濕度', d:['喜歡潮濕、陰暗的環境','盒內放椰纖土／腐植土、樹皮或躲避洞','底材保持微濕，但不要積水；放在陰涼通風處，避免直曬與車內悶熱']},
+    {t:'食物', d:['以蟋蟀為食，一次放 1 隻即可，不要一次放太多','沒吃掉的蟋蟀隔天取出，不要一直留在盒中']},
+    {t:'水分', d:['可放淺水盤或固定輕噴水','保持底材微濕即可，不可積水、不可發霉']},
+    {t:'清潔檢查', d:['每天快速看一次，檢查盒蓋是否蓋好','清掉食物殘渣與死亡蟋蟀','若準備脫皮，請不要打擾']}
+  ],
+  observe:[
+    {t:'牠不是昆蟲', d:['雨林蠍屬於蛛形綱，有 8 隻腳','可和昆蟲 6 隻腳做比較']},
+    {t:'觀察螯鉗', d:['前方有一對大螯鉗，可用來抓住獵物','不是用來走路的腳']},
+    {t:'尾巴與毒針', d:['尾部末端有毒針','用來防禦與制服獵物；只觀察，不觸摸']},
+    {t:'夜行性與躲藏', d:['晚上比較活躍','白天常躲在洞裡或樹皮下']},
+    {t:'捕食行為', d:['會用螯鉗抓住蟋蟀，是等待機會的伏擊獵人','一次只展示 1 隻蟋蟀即可']},
+    {t:'紫外燈觀察亮點', d:['紫外燈下身體會發出藍綠色螢光','只短時間照射，紫外燈不要照人眼']}
+  ],
+  safety:['最安全：老師拿盒子，學生看','不建議上手：有螯鉗也有毒針，不要讓小朋友拿在手上','若要移動牠，使用透明小盒或工具引導，不要用手抓','不要敲打或驚嚇牠；觀察後要洗手，不要揉眼睛、摸嘴巴'],
+  prep:'準備紫外燈，確認盒蓋扣緊',
+  quiz:[
+   {q:'雨林蠍在紫外燈下會發出藍綠色的光？',a:true,e:'對！這是蠍子外殼的特殊螢光，是課堂上的驚喜時刻。'},
+   {q:'雨林蠍白天最活躍？',a:false,e:'牠是夜行性動物，白天喜歡躲在洞裡或樹皮下。'},
+   {q:'前面那對大鉗子也是腳，用來走路？',a:false,e:'大鉗子叫螯鉗，用來抓獵物；走路靠後面 8 隻腳。'}],
+  src:'guide'},
+
+ /* ===== 分解者與小社會 ===== */
+ {id:'ant', name:'台北巨山蟻', en:'Carpenter ant colony', sci:'Camponotus 屬（巨山蟻屬）', shelf:2, group:['social','insect','native'],
+  draw:()=>troop('ant'), hab:'nest', still:1,
+  tags:['是昆蟲','社會性昆蟲','有蟻后與工蟻','用觸角溝通'], level:3,
+  facts:{分類:'昆蟲綱・膜翅目（螞蟻）',腳:'6 隻',老家:'台灣',成長:'完全變態（卵→幼蟲→蛹→成蟲）',食物:'糖水／蜂蜜水＋少量昆蟲（請依公司提供）',活躍:'多在傍晚到夜晚覓食'},
+  summary:'台北巨山蟻是一整個「螞蟻王國」：蟻后負責產卵，工蟻分工照顧寶寶、找食物、守門。牠是帶「社會性昆蟲」最好的活教材，觀察重點在合作，而不是拿起來摸。',
+  care:[
+    {t:'蟻巢', d:['使用人工蟻巢（石膏巢或試管巢）＋活動區','不要常常打開巢室，也不要搖晃']},
+    {t:'防逃', d:['活動區上緣塗防逃液或滑石粉','盒蓋扣緊，檢查有沒有縫隙']},
+    {t:'濕度', d:['巢室保持微濕（依巢的種類加水）','活動區保持乾爽，不積水']},
+    {t:'食物', d:['少量糖水或蜂蜜水','少量昆蟲（如蟋蟀碎塊）補充蛋白質','吃剩的食物要清掉，避免發霉；實際餌料依公司提供']},
+    {t:'放置位置', d:['放在陰暗、安靜、溫度穩定的地方','避免陽光直射和震動']}
+  ],
+  observe:[
+    {t:'找蟻后', d:['蟻后體型最大、腹部最大','整個王國的寶寶都是她生的']},
+    {t:'工蟻分工', d:['有的照顧卵和幼蟲，有的出門找食物','巨山蟻的工蟻有大有小，大頭的負責保護']},
+    {t:'觸角溝通', d:['兩隻螞蟻碰面會用觸角互相碰碰','也會嘴對嘴分享食物（交哺）']},
+    {t:'完全變態', d:['找找看白色的卵、幼蟲和蛹（繭）','螞蟻也會經過蛹的階段']},
+    {t:'牠是昆蟲', d:['頭、胸、腹三部分、6 隻腳','腰的地方細細的']}
+  ],
+  safety:['只做盒內觀察：學生只看不碰','巨山蟻沒有螫針，但會咬人、會噴蟻酸','觀察時不要搖晃、敲打蟻巢','不可以把螞蟻帶出教室或放到戶外'],
+  prep:'檢查防逃液還有效、活動區沒有螞蟻跑出來',
+  quiz:[
+   {q:'螞蟻王國裡每一隻螞蟻做的工作都一樣？',a:false,e:'蟻后負責產卵，工蟻分工照顧寶寶、找食物、守護巢穴。'},
+   {q:'螞蟻會用觸角互相溝通？',a:true,e:'碰碰觸角就能分辨是不是自己人，還能交換訊息。'},
+   {q:'巨山蟻屁股有毒針，會螫人？',a:false,e:'巨山蟻沒有螫針，但牠會咬人、還會噴蟻酸，所以只看不摸。'}],
+  src:'draft'},
+ {id:'isopod', name:'法國四紋鼠婦', en:'Isopod', sci:'陸生等足目', shelf:2, group:['decomposer','crustacean','notinsect'],
+  draw:()=>troop('iso'), hab:'iso', still:1,
+  tags:['不是昆蟲','14 隻腳','喜歡潮濕','分解落葉'], level:1,
+  facts:{分類:'節肢動物・甲殼綱・等足目',腳:'14 隻（7 對）',老家:'歐洲（寵物品系）',成長:'一次次脫皮長大',食物:'腐葉、腐木，少量蔬菜',活躍:'陰暗潮濕時'},
+  summary:'鼠婦不是昆蟲，而是住在陸地上的小型甲殼動物。牠喜歡陰暗潮濕，會吃落葉和腐木，是幫助大自然回收養分的小小清道夫。',
+  care:[
+    {t:'飼養盒', d:['透明塑膠盒，有蓋、通風孔要小','盒內要有躲藏處，例如樹皮、小木塊','避免太陽直曬、避免悶熱']},
+    {t:'底材與濕度', d:['底材：腐植土＋椰纖土＋落葉＋腐木＋水苔','保持微濕不積水，最好做「一邊乾一邊濕」讓牠自己選','每天檢查濕度，必要時噴水']},
+    {t:'食物', d:['主食是腐葉、腐木、腐植質','可補充少量胡蘿蔔、小黃瓜、地瓜','少量餵食，發霉或變爛要拿掉']},
+    {t:'鈣質補充', d:['可放墨魚骨、蛋殼粉或鈣粉','幫助外殼與脫皮，少量提供即可']},
+    {t:'清潔檢查', d:['每 2～3 天檢查一次','留意食物是否發霉、底材是否太乾或積水','留意是否有死亡個體或螞蟻入侵']}
+  ],
+  observe:[
+    {t:'牠不是昆蟲', d:['鼠婦是甲殼動物，和蝦子、螃蟹是親戚','身體一節一節，像穿了小盔甲']},
+    {t:'數數 14 隻腳', d:['昆蟲 6 隻腳；鼠婦有 7 對，共 14 隻','腳藏在身體下方，走路時快速移動']},
+    {t:'背上的花紋', d:['找找看背上淡色的小斑點排成幾條','每隻的花紋都有點不一樣']},
+    {t:'會不會捲成球？', d:['不是所有鼠婦都會捲成球','有些遇到危險會直接跑走——一起觀察看看牠會怎麼做']},
+    {t:'喜歡潮濕陰暗', d:['在乾濕兩區之間，看看牠選哪一邊','常躲在石頭、樹皮、落葉下']},
+    {t:'生態角色', d:['鼠婦是分解者、清道夫','吃落葉和腐木，幫助養分回到土壤']}
+  ],
+  safety:['最安全：老師拿，學生看','若要觸摸：手要放低，輕輕平放，不要捏','不要用手指戳牠，也不要強迫牠捲成球','接觸後要洗手，避免摸眼睛和嘴巴'],
+  prep:'確認底材一邊乾、一邊濕',
+  quiz:[
+   {q:'鼠婦是昆蟲？',a:false,e:'鼠婦是甲殼動物，有 14 隻腳，和蝦子、螃蟹是親戚！'},
+   {q:'每一種鼠婦遇到危險都會捲成球？',a:false,e:'不一定！有些會捲起來，有些會直接跑走。'},
+   {q:'鼠婦會吃落葉，幫大自然回收養分？',a:true,e:'牠是分解者，把落葉、腐木變回土壤的養分。'}],
+  src:'adapted'},
+ {id:'crayfish', name:'克氏螯蝦', en:'Red swamp crayfish', sci:'Procambarus clarkii', shelf:2, group:['crustacean','notinsect','water'],
+  draw:()=>crayfish(), hab:'cray', dur:12,
+  tags:['不是昆蟲','10 隻腳','用鰓呼吸','外來入侵種'], level:2,
+  facts:{分類:'節肢動物・甲殼綱・十足目',腳:'10 隻（第一對變成大螯）',老家:'美國東南部到墨西哥北部',成長:'一次次脫皮長大',食物:'蝦飼料，少量蔬菜（請依公司提供）',活躍:'傍晚到夜晚'},
+  summary:'克氏螯蝦是有 10 隻腳的甲殼動物，用鰓在水中呼吸。牠在台灣是「外來入侵種」，會影響本土生物，所以養了就要負責到底，絕對不能放生——這也是很好的生命教育題材。',
+  care:[
+    {t:'飼養盒', d:['透明水族盒，蓋子一定要蓋緊（牠很會爬、會逃）','一盒一隻，螯蝦會互相攻擊，脫皮時特別危險']},
+    {t:'水質', d:['使用靜置過、去除氯的水','水不必很深，放石頭或小洞穴讓牠躲','水變混濁或有臭味就部分換水']},
+    {t:'食物', d:['餵蝦飼料，可少量補充蔬菜','少量餵食，吃不完的撈掉，避免弄髒水','實際餌料依公司提供為準']},
+    {t:'溫度與位置', d:['放在陰涼處，避免太陽直曬讓水變熱','避免冷氣直吹']},
+    {t:'脫皮期', d:['脫皮後身體軟軟的，不要去碰牠','蛻下的殼可以留下來當教具（牠也可能吃掉補鈣）']}
+  ],
+  observe:[
+    {t:'牠不是昆蟲', d:['數數看：5 對腳，共 10 隻','和昆蟲 6 腳、蠍子 8 腳、鼠婦 14 腳比一比']},
+    {t:'大螯', d:['第一對腳變成大螯，用來夾食物和保護自己','看看牠怎麼一開一合']},
+    {t:'用鰓呼吸', d:['鰓藏在頭胸甲兩側','跟魚一樣在水裡呼吸']},
+    {t:'往後逃跑', d:['受驚嚇時尾巴一彎，咻地往後退','可以觀察尾扇的樣子']},
+    {t:'外來種議題', d:['牠原本不住在台灣','被放生後在野外大量繁殖，影響本土生物']}
+  ],
+  safety:['最安全：老師拿，學生看','大螯會夾人；老師拿時從背後捏住頭胸甲，避開大螯','不要把手伸進水裡','碰過水或器材後一定要洗手；絕對不可以放生'],
+  prep:'確認蓋子扣緊、水沒有變臭',
+  quiz:[
+   {q:'螯蝦和螃蟹、蝦子是同一個大家族？',a:true,e:'牠們都是甲殼動物，身上都有硬硬的殼。'},
+   {q:'養不下去的螯蝦，可以放到河裡讓牠自由？',a:false,e:'絕對不行！克氏螯蝦是外來入侵種，放生會傷害本土生物。'},
+   {q:'螯蝦是用鰓呼吸？',a:true,e:'對，鰓藏在頭胸甲的兩側，跟魚一樣在水裡呼吸。'}],
+  src:'draft'},
+ {id:'roach', name:'馬達加斯加蟑螂', en:'Madagascar hissing cockroach', sci:'Gromphadorhina portentosa', shelf:2, group:['decomposer','insect'],
+  draw:()=>roach(), hab:'roach', dur:16, hiss:1,
+  tags:['是昆蟲','大隻無翅','會嘶嘶叫','喜歡陰暗'], level:1,
+  facts:{分類:'昆蟲綱・蜚蠊目',腳:'6 隻',老家:'馬達加斯加',成長:'不完全變態（沒有蛹）',食物:'甲蟲果凍',活躍:'陰暗處、夜晚'},
+  summary:'馬島蟑螂不是會飛亂竄的害蟲代表，而是大型、無翅、溫和的分解者。牠會用嘶嘶聲保護自己，也會幫助大自然回收養分。',
+  care:[
+    {t:'飼養箱', d:['透明塑膠箱或玻璃箱，要有通風孔與足夠面積','牠會爬光滑表面，飼養箱一定要防逃','裡面要有躲藏處，讓牠比較有安全感']},
+    {t:'底材與躲藏', d:['可用椰纖土、木屑、水苔、樹皮、紙蛋盒','喜歡陰暗、微濕、有躲藏空間的環境']},
+    {t:'溫濕度', d:['微濕、通風；溫度約 22～27℃','避免太陽直曬、密閉悶熱、冷氣直吹']},
+    {t:'食物', d:['公司會提供甲蟲果凍，餵果凍即可','吃完或變髒時再更換，保持乾淨']},
+    {t:'水分與清潔', d:['請老師每天固定噴水 1 次','以噴水維持微濕即可']}
+  ],
+  observe:[
+    {t:'牠是昆蟲', d:['有頭、胸、腹和 6 隻腳','屬於蜚蠊目，但不是一般家中害蟲的形象']},
+    {t:'嘶嘶聲', d:['受驚嚇時會從腹部的氣孔擠出空氣，發出「嘶嘶聲」','可用來警戒或溝通；觀察時不要故意刺激牠發聲']},
+    {t:'公母差異', d:['雄蟲前胸背板上有較明顯的凸起（小角）','雌蟲通常較平滑——找找看誰有「小角」']},
+    {t:'側身攀爬', d:['腳有刺和抓握構造','很會抓住表面，也能攀爬']},
+    {t:'觀察習性', d:['喜歡陰暗，常躲在樹皮、蛋盒下方','可以觀察牠比較喜歡哪一邊']},
+    {t:'生態角色', d:['是分解者、森林回收員','吃腐爛植物與有機物，幫助養分回到土壤']}
+  ],
+  safety:['最安全：老師拿，學生看','若要觸摸，手放低，讓牠自己爬過手掌','不要硬抓、不要拉腳、不要故意刺激牠發聲','接觸後要洗手，避免摸眼睛和嘴巴'],
+  prep:'今天噴水了嗎？',
+  quiz:[
+   {q:'馬島蟑螂會飛？',a:false,e:'牠沒有翅膀，不會飛，只會慢慢爬。'},
+   {q:'馬島蟑螂的嘶嘶聲是用嘴巴叫出來的？',a:false,e:'是從腹部的氣孔把空氣用力擠出來，才發出嘶嘶聲！'},
+   {q:'馬島蟑螂是大自然的分解者？',a:true,e:'牠會吃腐爛的植物和有機物，幫助養分回到土壤。'}],
+  src:'guide'}
+];
+
+const SHELVES = [
+  {t:'第一層｜甲蟲王者', s:'兜蟲、鍬形蟲：角、大顎、鞘翅與完全變態'},
+  {t:'第二層｜隱身獵人與夜行武士', s:'螳螂、水中埋伏者、蠍子：捕食、偽裝、紫外燈'},
+  {t:'第三層｜大地回收員與小社會', s:'分解者、甲殼動物與螞蟻王國'}
+];
+const FILTERS = [
+  {k:'all',t:'全部'},{k:'insect',t:'是昆蟲'},{k:'notinsect',t:'不是昆蟲'},{k:'native',t:'台灣本土'},
+  {k:'camo',t:'隱身高手'},{k:'water',t:'水生'},{k:'lv1',t:'可上手'}
+];
+const LEVEL = {
+  1:{t:'可在老師協助下上手',d:'手放低、讓牠自己爬過手掌；不捏、不拉腳。',c:'lv1',e:'<span style="color:var(--ok)">●</span>'},
+  2:{t:'老師拿，學生看',d:'不讓學生上手。老師握住身體兩側展示，避開角、大顎或大螯。',c:'lv2',e:'<span style="color:var(--warn)">●</span>'},
+  3:{t:'只做盒內觀察',d:'有夾力、刺、毒針或容易受傷，牠留在盒中，學生隔著盒子看。',c:'lv3',e:'<span style="color:var(--stop)">●</span>'}
+};
+const SRC = {
+  guide:{c:'g',t:'內容來自公司既有的「飼養與觀察指南」。'},
+  adapted:{c:'g',t:'依公司既有的同類指南改寫，並補上這個物種的特色。'},
+  draft:{c:'d',t:'新撰草稿：公司還沒有這個物種的指南。飼養數字與餌料請依公司實際提供的為準，上線前請審閱。'}
+};
+
+/* =========================================================
+   畫面
+   ========================================================= */
+const $ = s => document.querySelector(s);
+const byId = id => SPECIES.find(x=>x.id===id);
+function store(k,v){try{ if(v===undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k,JSON.stringify(v)); }catch(e){return null;}}
+
+const A_HAB = {
+  beetle:{floor:'#6b4a2f',strata:'linear-gradient(#5a3b24 0 35%,#3d2716 35% 70%,#7a6447 70%)',back:'linear-gradient(#2a3a31,#17221d)'},
+  roach:{floor:'#6b4a2f',strata:'linear-gradient(#6b4a2f 0 40%,#4a3220 40% 75%,#8a7656 75%)',back:'linear-gradient(#2a3a31,#17221d)'},
+  mantis:{floor:'#8a7350',strata:'linear-gradient(#5d7a3a 0 25%,#6b5638 25% 70%,#8a7656 70%)',back:'linear-gradient(#35553a,#1d3324)'},
+  leafmantis:{floor:'#8a7350',strata:'linear-gradient(#7a5a32 0 30%,#5e4529 30% 70%,#8a7656 70%)',back:'linear-gradient(#3a3a2a,#1f2116)'},
+  water:{floor:'#c9b48a',strata:'linear-gradient(#d8c79f 0 40%,#a89268 40% 75%,#7d8a84 75%)',back:'linear-gradient(#2c6f82,#143c48)',water:1},
+  cray:{floor:'#b9a77f',strata:'linear-gradient(#cdbb92 0 40%,#9a8a66 40% 75%,#6f7f7a 75%)',back:'linear-gradient(#2c6f82,#143c48)',water:1},
+  scorp:{floor:'#3e2c1f',strata:'linear-gradient(#3e2c1f 0 40%,#2a1d13 40% 75%,#57452f 75%)',back:'linear-gradient(#1c2420,#0d1310)'},
+  iso:{floor:'#3e2c1f',strata:'linear-gradient(#4a5a2a 0 25%,#3e2c1f 25% 70%,#57452f 70%)',back:'linear-gradient(#1c2420,#0d1310)'},
+  nest:{floor:'#e2cfa3',strata:'linear-gradient(#e2cfa3 0 30%,#cdb07a 30% 70%,#b89a64 70%)',back:'linear-gradient(#3a3226,#1f1a12)'}
+};
+const DOTS='radial-gradient(circle at 30% 40%,rgba(255,255,255,.08) 1.5px,transparent 2px) 0 0/14px 14px';
+function tankHTML(sp,big,hh){
+  const H = hh || (big?220:170), h=A_HAB[sp.hab];
+  const cls = sp.still?'still':(sp.sway?'sway':'');
+  const del = -(Math.random()*8).toFixed(1);
+  const C = Math.round(H*0.9);
+  return `<div class="tank ${sp.glow?'glowable':''}" style="height:${H}px">
+    <div class="spot" aria-hidden="true"></div>
+    <div class="lid" aria-hidden="true"></div>
+    <div class="tankbox">
+      <div class="back" style="background:${h.back}"></div>
+      <div class="floor" style="height:${Math.round(H*1.05)}px;transform:perspective(${Math.round(H*2.1)}px) rotateX(58deg);background:${DOTS},${h.floor}">
+        <div class="decor">${decor(sp.hab)}</div>
+        <div class="cpos" style="width:${C}px;height:${C}px;margin:-${C/2}px 0 0 -${C/2}px">
+          <div class="critter ${cls}" style="--dur:${sp.dur||9}s;--del:${del}s">${sp.draw()}</div>
+        </div>
+      </div>
+      ${h.water?`<div class="waterfill" style="top:${Math.round(H*0.1)}px"></div>`:''}
+      <div class="strata" style="background:${h.strata}"></div>
+      <div class="glass"></div>
+    </div>
+    ${sp.hiss?'<span class="hiss">嘶～</span>':''}
+  </div>`;
+}
+
+function renderShelves(){
+  const m=$('#shelves'); m.innerHTML='';
+  SHELVES.forEach((sh,i)=>{
+    const sec=document.createElement('section'); sec.className='shelf';
+    sec.innerHTML=`<div class="shelf-title"><h3>${sh.t}</h3><span>${sh.s}</span></div><div class="cab"><div class="row"></div></div>`;
+    const row=sec.querySelector('.row');
+    SPECIES.filter(s=>s.shelf===i).forEach(sp=>{
+      const n=SPECIES.indexOf(sp)+1, L=LEVEL[sp.level];
+      const b=document.createElement('button'); b.className='card'; b.dataset.id=sp.id;
+      b.setAttribute('aria-label',`${sp.name}，${L.t}，打開照顧指南`);
+      b.innerHTML=`<div class="tankWrap">${tankHTML(sp,false,isPhone()?128:0)}<span class="tap">點我備課</span></div>
+        <div class="board"><div class="plaque"><span class="n">${String(n).padStart(2,'0')}</span>${sp.name}<span class="lvd" title="${L.t}" style="background:var(--${['','ok','warn','stop'][sp.level]})"></span></div></div>`;
+      b.onclick=()=>openModal(sp.id);
+      row.appendChild(b);
+    });
+    m.appendChild(sec);
+  });
+}
+
+/* ----- 課程與篩選 ----- */
+let curLesson=null, curFilter='all';
+function renderLessonChips(){
+  const c=$('#lessonChips');
+  c.innerHTML=LESSONS.map(l=>`<button class="chip" data-l="${l.no}"><b>${l.no}</b>${l.t}</button>`).join('');
+  c.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{
+    curLesson = curLesson===b.dataset.l?null:b.dataset.l; curFilter='all'; applyHighlight();
+  });
+  const f=$('#filters');
+  FILTERS.forEach(x=>{const b=document.createElement('button');b.className='chip'+(x.k==='all'?' on':'');b.dataset.f=x.k;b.textContent=x.t;
+    b.onclick=()=>{curFilter=x.k;curLesson=null;applyHighlight();};f.appendChild(b);});
+}
+function applyHighlight(){
+  document.querySelectorAll('#lessonChips .chip, #filters .chip').forEach(b=>{
+    const selected=b.dataset.l ? b.dataset.l===curLesson : !curLesson && b.dataset.f===curFilter;
+    b.classList.toggle('on',selected); b.setAttribute('aria-pressed',String(selected));
+  });
+  const info=$('#lessonInfo');
+  let ok;
+  if(curLesson){
+    const L=LESSONS.find(l=>l.no===curLesson);
+    const course='c'+L.no;
+    const slides=course==='c01' ? 'c01/knowledge' : 'knowledge/'+course;
+    ok=sp=>L.ids.includes(sp.id);
+    info.classList.add('show');
+    info.innerHTML=`<p><strong>${L.no}｜${L.t}</strong>　${L.theme}</p>
+      <div class="lesson-actions"><a href="materials.html#${course==='c01' ? 'c01/reference' : course}">本堂教案</a><a class="project" href="materials.html#${slides}/project/1">投影知識簡報</a></div>
+      <p>可搭配觀察的生物有${L.ids.map(id=>byId(id).name).join('、')}。點選今天拿到的生物。架上找不到時，可用<a href="materials.html#animals">其他活體與圖卡教材</a>。</p>
+      ${L.note?`<p>${L.note}</p>`:''}`;
+  } else {
+    info.classList.remove('show');
+    ok = curFilter==='all'?()=>true: curFilter==='lv1'? sp=>sp.level===1 : sp=>sp.group.includes(curFilter);
+  }
+  document.querySelectorAll('.card').forEach(c=>{
+    const sp=byId(c.dataset.id), y=ok(sp);
+    c.classList.toggle('dim',!y);
+    c.classList.toggle('hl',!!curLesson && y);
+  });
+}
+
+/* ----- 彈窗 ----- */
+const SHORT={profile:'檔案',care:'飼養',observe:'觀察',safety:'安全',quiz:'挑戰',lesson:'課程'};
+const isPhone=()=>window.matchMedia('(max-width:640px)').matches;
+const isNarrow=()=>window.matchMedia('(max-width:860px)').matches;
+const TABS=[['profile','小檔案'],['care','飼養重點'],['observe','觀察重點'],['safety','安全提醒'],['quiz','知識大挑戰'],['lesson','搭配課程']];
+let cur=null, curTab='profile';
+function openModal(id,keep){
+  cur=byId(id); if(!keep) curTab='profile';
+  const sp=cur, L=LEVEL[sp.level], S=SRC[sp.src];
+  const no=String(SPECIES.indexOf(sp)+1).padStart(2,'0');
+  $('#mSide').innerHTML=`<div class="runhead"><span>昆蟲探險課・備課圖鑑</span><span>No.${no}</span></div><figure class="plate"><div class="tankWrap">${isNarrow()?tankHTML(sp,false,104):tankHTML(sp,true)}</div><figcaption>圖 ${no}　${sp.name}・活體飼養盒</figcaption></figure>
+    <h2 id="mName">${sp.name}</h2><div class="en">${sp.en}${sp.sci?'｜'+sp.sci:''}</div>
+    <div class="tags">${sp.tags.map(t=>`<span>${t}</span>`).join('')}</div>
+    <div class="handbox ${L.c}"><b>${L.e} ${L.t}</b>${L.d}</div>
+    <div class="src ${S.c}">註：${S.t}</div>
+    <div class="nav2"><button id="prevB">‹ 上一隻</button><span class="pgno"><span class="pg-d">— ${SPECIES.indexOf(sp)*2+1} —</span><span class="pg-m">${SPECIES.indexOf(sp)+1} / ${SPECIES.length}</span></span><button id="nextB">下一隻 ›</button></div>`;
+  $('#prevB').onclick=()=>step(-1); $('#nextB').onclick=()=>step(1);
+  renderTabs(); renderContent();
+  $('#modal').classList.add('open'); document.body.style.overflow='hidden';
+}
+function step(d){const i=SPECIES.indexOf(cur);openModal(SPECIES[(i+d+SPECIES.length)%SPECIES.length].id,true);}
+function closeModal(){$('#modal').classList.remove('open');document.body.style.overflow='';}
+function renderTabs(){
+  $('#mTabs').innerHTML=TABS.map(([k,t])=>`<button class="tab ${k===curTab?'on':''}" data-k="${k}" aria-label="${t}"><span class="lf">${t}</span><span class="ls">${SHORT[k]}</span></button>`).join('')+`<button class="close" aria-label="關閉">×</button>`;
+  $('#mTabs').querySelectorAll('.tab').forEach(b=>b.onclick=()=>{curTab=b.dataset.k;renderTabs();renderContent();});
+  $('#mTabs .close').onclick=closeModal;
+}
+const itemGrid=(arr,alert)=>`<div class="grid2">${arr.map((x,i)=>`<div class="item ${alert?'alert':''}"><h4><i>${i+1}</i>${x.t}</h4><ul>${x.d.map(d=>`<li>${d}</li>`).join('')}</ul></div>`).join('')}</div>`;
+function renderContent(){
+  const sp=cur, c=$('#mContent'); let h='';
+  if(curTab==='profile'){
+    h=`<div class="summary"><b>一句話總結</b><br>${sp.summary}</div><div class="facts">${Object.entries(sp.facts).map(([k,v])=>`<div class="fact"><small>${k}</small><div>${v}</div></div>`).join('')}</div>`;
+  } else if(curTab==='care'){
+    const key='insectprep-'+sp.id, saved=store(key)||{};
+    const items=['食物足夠，該換的已更換',sp.water?'水質確認':'濕度確認（不積水、不發霉）','盒蓋扣緊、沒有縫隙','準備好洗手用品',sp.prep];
+    h=itemGrid(sp.care)+`<div class="sectionlab">上課前檢查（會記在這台裝置上）</div><div class="check" id="chk">${items.map((t,i)=>`<label><input type="checkbox" data-i="${i}" ${saved[i]?'checked':''}><span class="${saved[i]?'done':''}">${t}</span></label>`).join('')}</div><button class="resetbtn" id="rst">清除勾選</button>`;
+  } else if(curTab==='observe'){
+    h=`<div class="tipline">課堂上可以照順序一個一個帶，每個重點先問孩子「你看到什麼？」，再揭曉說明。</div>`+itemGrid(sp.observe);
+  } else if(curTab==='safety'){
+    h=`<div class="grid2">${sp.safety.map((t,i)=>`<div class="item alert"><h4><i>${i+1}</i>${['最安全的方式','上手方式','不要做的事','結束後'][i]||'提醒'}</h4><ul><li>${t}</li></ul></div>`).join('')}</div>
+      <div class="stamp ${LEVEL[sp.level].c}"><small>上手等級</small>${LEVEL[sp.level].t}</div>`;
+  } else if(curTab==='quiz'){
+    h=`<div class="tipline">玩法：老師唸題目、倒數三秒，大家手放頭上比 O 或 X。先點同學說說為什麼這樣想，不論對錯都先肯定，再按「揭曉答案」。</div><div class="quiz">${sp.quiz.map((q,i)=>`
+      <div class="q"><div class="qn">第 ${i+1} 題</div><div class="qt">${q.q}</div>
+      <div class="ox"><button class="rev" data-i="${i}">揭曉答案</button></div>
+      <div class="ans ${q.a?'o':'x'}" id="ans${i}"><div class="big">${q.a?'O':'X'}</div><div>${q.e}</div></div></div>`).join('')}</div>`;
+  } else if(curTab==='lesson'){
+    const ls=LESSONS.filter(l=>l.ids.includes(sp.id));
+    h=ls.length?`<div class="toc">${ls.map(l=>`<div class="toc-row"><span class="no">${l.no}</span><span class="t">${l.t}</span><span class="lead"></span><span class="pg">第 ${+l.no} 課</span><p>${l.theme}</p></div>`).join('')}</div>`:'<p>這隻目前沒有特別對應的課程，可以當作任何一堂的活體觀察嘉賓。</p>';
+    h+=`<div class="draftnote">課程對應是依各課主題建議的搭配，老師可以依手邊的活體自由調整。</div>`;
+  }
+  const tabName=TABS.find(t=>t[0]===curTab)[1], ti=TABS.findIndex(t=>t[0]===curTab)+1;
+  h=`<div class="chap"><span>第 ${ti} 章</span><h3>${tabName}</h3></div>`+h+`<div class="pgfoot">— ${SPECIES.indexOf(sp)*2+2} —</div><div class="swipehint">左右滑動可以切換書籤</div>`;
+  c.innerHTML=h; c.scrollTop=0;
+  if(curTab==='quiz') c.querySelectorAll('.rev').forEach(b=>b.onclick=()=>{const a=$('#ans'+b.dataset.i);const on=a.classList.toggle('show');b.textContent=on?'收起答案':'揭曉答案';});
+  if(curTab==='care'){
+    const key='insectprep-'+sp.id;
+    c.querySelectorAll('#chk input').forEach(inp=>inp.onchange=()=>{const s=store(key)||{};s[inp.dataset.i]=inp.checked;store(key,s);inp.nextElementSibling.classList.toggle('done',inp.checked);});
+    $('#rst').onclick=()=>{store(key,{});renderContent();};
+  }
+}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});
+document.addEventListener('keydown',e=>{if(!$('#modal').classList.contains('open'))return;if(e.key==='Escape')closeModal();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);});
+
+$('#uvbtn').onclick=e=>{const on=document.body.classList.toggle('uv');e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?'開燈':'關燈・打開紫外燈';};
+
+SPECIES.forEach(s=>{if(['waterbug','crayfish'].includes(s.id))s.water=1;});
+renderShelves(); renderLessonChips(); applyHighlight();
+/* 換螢幕大小時重畫（例如手機轉橫） */
+['(max-width:640px)','(max-width:860px)'].forEach(q=>{const mq=window.matchMedia(q);const f=()=>{renderShelves();applyHighlight();if($('#modal').classList.contains('open'))openModal(cur.id,true);};mq.addEventListener?mq.addEventListener('change',f):mq.addListener(f);});
+/* 手機：在內容上左右滑動切換書籤 */
+(function(){let x0=null,y0=null;const el=$('#mContent');
+  el.addEventListener('touchstart',e=>{const t=e.touches[0];x0=t.clientX;y0=t.clientY;},{passive:true});
+  el.addEventListener('touchend',e=>{if(x0===null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
+    if(Math.abs(dx)>70&&Math.abs(dy)<45){const i=TABS.findIndex(t=>t[0]===curTab),n=i+(dx<0?1:-1);if(n>=0&&n<TABS.length){curTab=TABS[n][0];renderTabs();renderContent();}}},{passive:true});
+})();
+
+
+/* =========================================================
+   手作工坊：資料、圖示、組裝教學
+   ========================================================= */
+const IC = {
+  snail:()=>svgWrap(`<path d="M-52 30 C-52 20 -30 16 8 16 L44 16 C54 16 55 31 44 33 L-44 35 C-51 35 -52 33 -52 30Z" fill="#ecc96e" stroke="#a8802a" stroke-width="2.5"/>
+    <path d="M-42 17 C-46 5 -47 -6 -45 -16" stroke="#a8802a" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="-45" cy="-19" r="4.5" fill="#3a2614"/>
+    <path d="M-33 17 C-35 7 -33 -2 -29 -9" stroke="#a8802a" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="-28" cy="-12" r="4.5" fill="#3a2614"/>
+    <circle cx="10" cy="-6" r="29" fill="#9a5a2a" stroke="#5e3418" stroke-width="3"/>
+    <path d="M12 -6 a3 3 0 1 1 -3 -3 a7 7 0 1 1 -6 9 a12 12 0 1 1 18 -14 a18 18 0 1 1 -24 22" fill="none" stroke="#e7b06a" stroke-width="3.2" stroke-linecap="round"/>`),
+  butterfly:()=>{const w=`<g><ellipse cx="-24" cy="-14" rx="25" ry="18" fill="#f29a2e" stroke="#3a2614" stroke-width="3" transform="rotate(-22 -24 -14)"/>
+      <ellipse cx="-17" cy="17" rx="16" ry="13" fill="#f6bd52" stroke="#3a2614" stroke-width="3" transform="rotate(22 -17 17)"/>
+      <circle cx="-34" cy="-21" r="4.5" fill="#fff"/><circle cx="-20" cy="-8" r="3" fill="#fff"/><circle cx="-20" cy="20" r="3.5" fill="#3a2614"/>
+      <animateTransform attributeName="transform" type="scale" values="1 1;0.5 1;1 1" dur="1.3s" repeatCount="indefinite"/></g>`;
+    return svgWrap(w+`<g transform="scale(-1 1)">${w}</g><ellipse cx="0" cy="2" rx="4.5" ry="25" fill="#3a2614"/><path d="M-2 -22 Q-8 -36 -16 -42 M2 -22 Q8 -36 16 -42" stroke="#3a2614" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="-16" cy="-42" r="3" fill="#3a2614"/><circle cx="16" cy="-42" r="3" fill="#3a2614"/>`);},
+  moth:()=>{const w=`<g><path d="M-3 -8 L-50 -26 L-44 8 Z" fill="#b59a74" stroke="#5e4529" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M-3 6 L-38 14 L-16 30 Z" fill="#9c8260" stroke="#5e4529" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle cx="-30" cy="-10" r="6" fill="none" stroke="#5e4529" stroke-width="2.5"/><circle cx="-30" cy="-10" r="2" fill="#5e4529"/>
+      <animateTransform attributeName="transform" type="scale" values="1 1;0.7 1;1 1" dur="1.8s" repeatCount="indefinite"/></g>`;
+    return svgWrap(w+`<g transform="scale(-1 1)">${w}</g><ellipse cx="0" cy="4" rx="7" ry="24" fill="#7a6040"/><path d="M-4 -20 L-16 -40 M4 -20 L16 -40" stroke="#5e4529" stroke-width="2.5"/>
+      <path d="M-8 -26 l-6 2 M-11 -31 l-6 2 M-14 -36 l-6 2 M8 -26 l6 2 M11 -31 l6 2 M14 -36 l6 2" stroke="#5e4529" stroke-width="2"/>`);},
+  ladybug:()=>svgWrap(`<path d="M-26 -6 L-42 -14 M-28 8 L-44 8 M-24 22 L-40 32 M26 -6 L42 -14 M28 8 L44 8 M24 22 L40 32" stroke="#2a1a10" stroke-width="3.5" stroke-linecap="round"/>
+    <ellipse cx="0" cy="-30" rx="16" ry="11" fill="#2a1a10"/><circle cx="-7" cy="-33" r="3.5" fill="#fff"/><circle cx="7" cy="-33" r="3.5" fill="#fff"/>
+    <ellipse cx="0" cy="6" rx="31" ry="34" fill="#d8332a" stroke="#2a1a10" stroke-width="3"/><path d="M0 -28 L0 40" stroke="#2a1a10" stroke-width="3"/>
+    ${[[-14,-10,6],[14,-10,6],[-18,12,6.5],[18,12,6.5],[-9,28,5],[9,28,5]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#2a1a10"/>`).join('')}
+    <ellipse cx="-13" cy="-12" rx="6" ry="9" fill="#fff" opacity=".22"/>`),
+  dragonfly:()=>svgWrap(`<g><g fill="rgba(150,205,235,.55)" stroke="#3d7a9a" stroke-width="2">
+      <ellipse cx="-30" cy="-16" rx="30" ry="8" transform="rotate(-8 -30 -16)"/><ellipse cx="30" cy="-16" rx="30" ry="8" transform="rotate(8 30 -16)"/>
+      <ellipse cx="-27" cy="-2" rx="27" ry="7" transform="rotate(10 -27 -2)"/><ellipse cx="27" cy="-2" rx="27" ry="7" transform="rotate(-10 27 -2)"/></g>
+      <animateTransform attributeName="transform" type="scale" values="1 1;1 0.6;1 1" dur="0.5s" repeatCount="indefinite"/></g>
+    <rect x="-4" y="-18" width="8" height="66" rx="4" fill="#2f8a6a"/><path d="M-4 8 H4 M-4 18 H4 M-4 28 H4 M-4 38 H4" stroke="#1d5a44" stroke-width="2"/>
+    <circle cx="-7" cy="-26" r="8" fill="#2f8a6a"/><circle cx="7" cy="-26" r="8" fill="#2f8a6a"/><circle cx="-8" cy="-28" r="3" fill="#fff"/><circle cx="8" cy="-28" r="3" fill="#fff"/>`),
+  bee:()=>svgWrap(`<g fill="rgba(220,240,255,.75)" stroke="#6a8aa0" stroke-width="2"><ellipse cx="-16" cy="-24" rx="16" ry="11" transform="rotate(-30 -16 -24)"/><ellipse cx="16" cy="-24" rx="16" ry="11" transform="rotate(30 16 -24)"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="0.25s" repeatCount="indefinite"/></g>
+    <ellipse cx="0" cy="8" rx="24" ry="30" fill="#f5c22e" stroke="#2a1a10" stroke-width="3"/>
+    <path d="M-23 -2 Q0 4 23 -2 L22 8 Q0 14 -22 8Z M-20 18 Q0 24 20 18 L16 28 Q0 33 -16 28Z" fill="#2a1a10"/>
+    <path d="M0 38 L0 48" stroke="#2a1a10" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="0" cy="-26" r="12" fill="#2a1a10"/><path d="M-5 -36 L-12 -48 M5 -36 L12 -48" stroke="#2a1a10" stroke-width="2.5" stroke-linecap="round"/>`),
+  grasshopper:()=>svgWrap(`<path d="M-30 -10 C-42 -30 -50 -40 -56 -46 M-30 -10 C-40 -28 -40 -42 -44 -52" stroke="#4f7a2a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <path d="M-18 6 L-26 26 M-6 8 L-10 28" stroke="#4f7a2a" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="4" cy="0" rx="36" ry="11" fill="#7db14a" stroke="#4f7a2a" stroke-width="2.5"/><path d="M-6 -6 L38 -2" stroke="#4f7a2a" stroke-width="2"/>
+    <ellipse cx="-34" cy="-4" rx="10" ry="11" fill="#7db14a" stroke="#4f7a2a" stroke-width="2.5"/><circle cx="-37" cy="-7" r="3" fill="#2a1a10"/>
+    <path d="M8 -4 L34 -28 L50 20" stroke="#5e8f33" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`),
+  mantis:()=>mantis({}),
+  mosquito:()=>svgWrap(`<g stroke="#2a1a10" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">${[-1,1].map(s=>`<path d="M${s*6} -12 L${s*24} -26 L${s*38} -20"/><path d="M${s*8} -6 L${s*30} -4 L${s*50} 10"/><path d="M${s*6} 0 L${s*22} 18 L${s*34} 46"/>`).join('')}</g>
+    <g fill="rgba(200,225,240,.6)" stroke="#5a7a90" stroke-width="1.8"><ellipse cx="-17" cy="4" rx="8" ry="24" transform="rotate(28 -17 4)"/><ellipse cx="17" cy="4" rx="8" ry="24" transform="rotate(-28 17 4)"/>
+      <animateTransform attributeName="transform" type="scale" values="1 1;0.55 1;1 1" dur="0.22s" repeatCount="indefinite"/></g>
+    <ellipse cx="0" cy="22" rx="7" ry="20" fill="#2a2522" stroke="#141010" stroke-width="2"/>
+    <path d="M-6.5 12 H6.5 M-7 20 H7 M-6.5 28 H6.5 M-5 35 H5" stroke="#f4f1e8" stroke-width="2.2" stroke-linecap="round"/>
+    <ellipse cx="0" cy="-6" rx="10" ry="11" fill="#3a3430" stroke="#141010" stroke-width="2"/><path d="M-3 -12 L0 -2 L3 -12" stroke="#f4f1e8" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <path d="M0 -30 L0 -52" stroke="#2a1a10" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M-3 -28 L-11 -44 M3 -28 L11 -44 M-6 -34 l-4 1 M-8 -38 l-4 1 M6 -34 l4 1 M8 -38 l4 1" stroke="#2a1a10" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="0" cy="-22" r="8" fill="#2a2522" stroke="#141010" stroke-width="2"/>
+    <circle cx="-4.5" cy="-24" r="4.2" fill="#fff"/><circle cx="4.5" cy="-24" r="4.2" fill="#fff"/><circle cx="-3.8" cy="-23.5" r="2" fill="#141010"/><circle cx="5.2" cy="-23.5" r="2" fill="#141010"/>`),
+  spider:()=>svgWrap(`<g stroke="#2a1a10" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round">${[-1,1].map(s=>`<path d="M${s*10} -6 L${s*30} -30 L${s*44} -16"/><path d="M${s*13} 0 L${s*38} -12 L${s*52} 6"/><path d="M${s*13} 8 L${s*38} 14 L${s*48} 34"/><path d="M${s*10} 14 L${s*28} 30 L${s*32} 48"/>`).join('')}</g>
+    <ellipse cx="0" cy="22" rx="20" ry="22" fill="#6e1f1c" stroke="#2a1a10" stroke-width="3"/><path d="M-9 14 Q0 6 9 14 M-11 26 Q0 18 11 26" stroke="#c9a04a" stroke-width="3" fill="none"/>
+    <circle cx="0" cy="-10" r="14" fill="#6e1f1c" stroke="#2a1a10" stroke-width="3"/><circle cx="-5" cy="-14" r="4.5" fill="#fff"/><circle cx="5" cy="-14" r="4.5" fill="#fff"/><circle cx="-4.5" cy="-13" r="2.2" fill="#2a1a10"/><circle cx="5.5" cy="-13" r="2.2" fill="#2a1a10"/>`),
+  scorpion:()=>scorpion({c:'#25211c',l:'#5a4a36',leg:'#1a1712'}),
+  rhino:()=>beetle({horn:'rhino',ely:'#5a2e1b',pro:'#4a2516',head:'#4a2516',hornC:'#3a1c10',edge:'#2a140a'}),
+  jar:()=>svgWrap(`<rect x="-24" y="-46" width="48" height="12" rx="3" fill="#8a5a2a"/><rect x="-30" y="-36" width="60" height="80" rx="14" fill="#1d2a5a" stroke="#c9d8ff" stroke-width="3" opacity=".95"/>
+    ${[[-14,-18],[10,-22],[16,6],[-18,14],[2,26],[-6,-4],[18,30]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%2?2:2.8}" fill="#ffe27a"><animate attributeName="opacity" values="1;.2;1" dur="${1.4+i*.3}s" repeatCount="indefinite"/></circle>`).join('')}
+    <ellipse cx="0" cy="8" rx="7" ry="10" fill="#0c1022"/><path d="M-6 4 L-12 0 M6 4 L12 0 M-6 12 L-12 16 M6 12 L12 16" stroke="#0c1022" stroke-width="2"/>
+    <rect x="-24" y="-30" width="8" height="60" rx="4" fill="#fff" opacity=".18"/>`),
+  resin:()=>svgWrap(`<rect x="-42" y="-36" width="84" height="72" rx="12" fill="rgba(255,196,90,.55)" stroke="#c98a2a" stroke-width="3"/>
+    <g transform="scale(.6)"><ellipse cx="-24" cy="-14" rx="25" ry="18" fill="#2f6fb8" stroke="#1a2a4a" stroke-width="3" transform="rotate(-22 -24 -14)"/><ellipse cx="24" cy="-14" rx="25" ry="18" fill="#2f6fb8" stroke="#1a2a4a" stroke-width="3" transform="rotate(22 24 -14)"/>
+      <ellipse cx="-17" cy="17" rx="16" ry="13" fill="#4f8fd8" stroke="#1a2a4a" stroke-width="3"/><ellipse cx="17" cy="17" rx="16" ry="13" fill="#4f8fd8" stroke="#1a2a4a" stroke-width="3"/><ellipse cx="0" cy="2" rx="4.5" ry="25" fill="#1a2a4a"/></g>
+    <path d="M-34 -26 L-14 -26 L-36 -4Z" fill="#fff" opacity=".35"/>`),
+  pinned:()=>svgWrap(`<rect x="-48" y="-42" width="96" height="84" rx="6" fill="#c99a62" stroke="#8a5a2a" stroke-width="3"/>
+    ${[[-30,-28],[20,-30],[-36,20],[34,14],[0,34]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.6" fill="#8a5a2a"/>`).join('')}
+    <path d="M-12 -10 L-30 -24 M-14 4 L-34 4 M-12 16 L-28 30 M12 -10 L30 -24 M14 4 L34 4 M12 16 L28 30" stroke="#1a120c" stroke-width="3" stroke-linecap="round"/>
+    ${[[-30,-24],[-34,4],[-28,30],[30,-24],[34,4],[28,30]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="#c8492f"/>`).join('')}
+    <ellipse cx="0" cy="6" rx="14" ry="20" fill="#3a2a1a"/><ellipse cx="0" cy="-18" rx="9" ry="6" fill="#3a2a1a"/><path d="M0 -12 L0 26" stroke="#1a120c" stroke-width="1.5"/>
+    <rect x="-18" y="30" width="36" height="9" rx="1" fill="#fff8e6" stroke="#8a5a2a"/>`),
+  diorama:()=>svgWrap(`<rect x="-48" y="-42" width="96" height="84" rx="4" fill="#6e4220"/><rect x="-38" y="-32" width="76" height="64" fill="#e6efd6"/>
+    <path d="M-38 30 C-20 10 0 4 38 -10" stroke="#7a5428" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="-14" cy="-8" rx="12" ry="6" fill="#6fae44" transform="rotate(-30 -14 -8)"/><ellipse cx="20" cy="-20" rx="10" ry="5" fill="#5f9a3a" transform="rotate(20 20 -20)"/>
+    <ellipse cx="8" cy="0" rx="6" ry="9" fill="#2a1a10" transform="rotate(-60 8 0)"/><path d="M3 -3 L-2 -8 M6 4 L2 8 M12 -6 L14 -12" stroke="#2a1a10" stroke-width="1.6"/>`),
+  magnifier:()=>svgWrap(`<rect x="-6" y="8" width="46" height="34" rx="4" fill="#c99a62" stroke="#8a5a2a" stroke-width="2.5"/><rect x="-6" y="8" width="46" height="9" fill="#a57d45"/>
+    <circle cx="-12" cy="-12" r="26" fill="rgba(190,225,245,.55)" stroke="#3a2614" stroke-width="7"/><path d="M6 6 L26 26" stroke="#3a2614" stroke-width="10" stroke-linecap="round"/>
+    <path d="M-26 -22 A18 18 0 0 1 -14 -30" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".8"/>`)
+};
+const WARN_IC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 L22 20 H2 Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 10 V14 M12 17 V17.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+const KIT_GROUPS=[
+  {k:'brick', t:'昆蟲積木', s:'一起動手組的小積木，可以帶回家收藏'},
+  {k:'specimen', t:'標本手作', s:'封埋、展足、星空瓶等標本類手作'},
+  {k:'tool', t:'觀察工具', s:'帶孩子近距離觀察用的配件'}
+];
+const KIT_SRC='手作清單與「這個手作用在哪堂課」都來自 Drive 上的《羊羊昆蟲教案_活體對照清單》（配件教材欄）。';
+const KITS=[
+  {id:'snail', name:'蝸牛積木', group:'brick', icon:'snail', lessons:['1｜大自然的清道夫']},
+  {id:'mosquito', name:'蚊子積木', group:'brick', icon:'mosquito', lessons:['13｜第4堂課：國外的訪客'], photos:[['insect-shelf/craft/mosquito/p-02.jpg','完成品長這樣'],['insect-shelf/craft/mosquito/p-03.jpg','零件一覽'],['insect-shelf/craft/mosquito/p-04.jpg','步驟 1'],['insect-shelf/craft/mosquito/p-05.jpg','步驟 2'],['insect-shelf/craft/mosquito/p-06.jpg','步驟 3'],['insect-shelf/craft/mosquito/p-07.jpg','步驟 4'],['insect-shelf/craft/mosquito/p-08.jpg','步驟 5'],['insect-shelf/craft/mosquito/p-09.jpg','步驟 6'],['insect-shelf/craft/mosquito/p-10.jpg','步驟 7'],['insect-shelf/craft/mosquito/p-11.jpg','步驟 8'],['insect-shelf/craft/mosquito/p-12.jpg','完成！']]},
+  {id:'butterfly', name:'蝴蝶積木', group:'brick', icon:'butterfly', lessons:['3｜昆蟲口器大揭秘']},
+  {id:'moth', name:'飛蛾積木', group:'brick', icon:'moth', status:'todo', lessons:['4｜昆蟲音樂家']},
+  {id:'mantis', name:'螳螂積木', group:'brick', icon:'mantis', lessons:['6｜昆蟲寫生命記']},
+  {id:'ladybug', name:'瓢蟲積木', group:'brick', icon:'ladybug', lessons:['9｜野外求生大不易']},
+  {id:'scorpion', name:'蠍子積木', group:'brick', icon:'scorpion', lessons:['11｜第2堂課：節肢動物大家族']},
+  {id:'spider', name:'蜘蛛積木', group:'brick', icon:'spider', lessons:['還沒對應到課程（建議：11｜節肢動物大家族，待確認）']},
+  {id:'grasshopper', name:'蚱蜢積木', group:'brick', icon:'grasshopper', lessons:['12｜第3堂課：小昆蟲大未來']},
+  {id:'rhino', name:'獨角仙積木', group:'brick', icon:'rhino', lessons:['15｜第6堂課：小小昆蟲飼養員']},
+  {id:'dragonfly', name:'蜻蜓積木', group:'brick', icon:'dragonfly', lessons:['16｜第7堂課：水中高手']},
+  {id:'bee', name:'蜜蜂積木', group:'brick', icon:'bee', lessons:['17｜第8堂課：社會性昆蟲']},
+  {id:'eco', name:'昆蟲生態標本', group:'specimen', icon:'diorama', status:'todo', lessons:['5｜昆蟲與牠們的產地']},
+  {id:'resin', name:'蝴蝶封埋標本', group:'specimen', icon:'resin', status:'todo', lessons:['7｜翅膀的秘密']},
+  {id:'jar', name:'昆蟲星空瓶', group:'specimen', icon:'jar', status:'todo', lessons:['8｜第1堂課：標本告訴我的事（星空瓶）']},
+  {id:'pinned', name:'甲蟲展足標本', group:'specimen', icon:'pinned', status:'todo', lessons:['10｜第1堂課：標本告訴我的事']},
+  {id:'observe', name:'昆蟲觀察組', group:'tool', icon:'magnifier', status:'todo', lessons:['14｜第5堂課：隱身高手']}
+];
+/* ---- 3D 積木：顏色、零件、步驟（依 JIE STAR 原廠說明書整理成小步驟） ---- */
+const KC={y:['黃色','#f2c230'],o:['深橘色','#c0612b'],b:['咖啡色','#6e3f22'],k:['黑色','#2a2522'],e:['眼睛','eye'],
+  lg:['淺綠色','#8cc63f'],dg:['深綠色','#3f7a2a'],w:['白色','#f4f1e8'],tan:['米色','#d8c08a'],dgr:['深灰色','#56585c'],rbr:['紅棕色','#8e3a1e'],
+  r:['紅色','#d42a1f'],lb:['淺藍色','#7fa9dc'],lime:['黃綠色','#a8d84b'],gr:['灰色','#a9adb3'],tr:['透明茶色','#b8ab95'],pu:['紫色','#5e2f94'],
+  or:['橘色','#e57a2c'],mr:['酒紅色','#6e1f1c'],ol:['橄欖綠','#6b6f3a'],cl:['透明','#dfe6e8'],so:['橘色','#d9772f'],dr:['深紅色','#5a1612']};
+const PL=(...L)=>{const o={};L.forEach(([r,n,c])=>{const [a,b]=String(r).split('-').map(Number);for(let i=a;i<=(b||a);i++)o[i]=[n,c];});return o;};
+const ST=(s,t,add,kid,tip,w)=>({s,t,add,kid,tip,w});
+const B3D={
+ snail:{model:'snail',code:'59205',
+  parts:PL([1,'2×2 倒斜面磚（頭的底座）','y'],[2,'1×2 平板','y'],[3,'1×2 側邊凸點平板','y'],['4-5','1×2 平板（腳）','o'],[6,'斜面磚（背）','o'],[7,'1×2 平板（尾巴底板）','y'],[8,'1×2 跳板（中間一顆凸點）','y'],[9,'1×1 夾子平板','y'],[10,'1×1 斜面（尾巴尖）','y'],['11-12','半圓殼','b'],[13,'連接棒','b'],[14,'棒子平板','b'],['15-16','圓頂','y'],['17-18','觸角','k'],['19-20','眼睛','e']),
+  chant:'先做頭 → 裝腳和背 → 接尾巴 → 裝夾子 → 背上殼 → 觸角和眼睛',
+  tips:['最容易卡關：1-3 側邊凸點朝前、4-1 夾子朝上、5-2 殼的棒子要整根卡進夾子。','殼（5-1）需要一點力氣，可以讓孩子兩手一起壓，或老師幫忙最後一下。','組好後可以問：蝸牛不是昆蟲，牠跟昆蟲哪裡不一樣？（沒有 6 隻腳、有殼）'],
+  steps:[ST('1-1','頭的底座',[1],'拿黃色、底下斜斜的那塊放好，斜的那邊朝前。'),ST('1-2','頭頂後排',[2],'黃色 1×2 平板壓在底座後面那排。'),
+   ST('1-3','頭頂前排',[3],'「側邊有凸點」的平板放前排，側邊凸點朝前面。','','側邊凸點朝前（等一下裝眼睛）'),
+   ST('2-1','裝上腳',[4,5],'兩塊深橘平板接在頭的下面，當蝸牛的腳。'),ST('2-2','背的斜坡',[6],'深橘斜面磚接在後面，斜的那面朝後。'),
+   ST('3-1','尾巴底板',[7],'黃色長平板接在最後面。'),ST('3-2','跳板',[8],'中間只有一顆凸點的跳板，壓在尾巴底板上。'),
+   ST('4-1','夾子',[9],'夾子平板放在跳板上。','','夾子朝上，等一下殼要卡進去'),ST('4-2','尾巴尖',[10],'小斜面放在最尾巴，斜的朝後。'),
+   ST('5-1','把殼合起來',[11,12,13],'兩個半圓殼中間插連接棒，合成一顆圓圓的殼。','殼合起來要用力壓，小小孩可以老師幫忙最後一下。'),
+   ST('5-2','殼卡進夾子',[14],'殼底下的棒子，卡進剛剛朝上的夾子。','','棒子要整根卡進夾子'),
+   ST('6-1','圓頂',[15,16],'兩個黃色圓頂裝在頭頂。'),ST('6-2','觸角',[17,18],'兩根黑色觸角插在圓頂上。'),ST('6-3','眼睛',[19,20],'兩顆眼睛貼在臉前面的側邊凸點上。')],
+  fin:'蝸牛完成！數數看：牠有幾根觸角？'},
+ mantis:{model:'mantis',code:'59208',
+  parts:PL(['1-2','1×2 側邊軸平板','lg'],['3-6','1×1 圓形平板（腳關節）','lg'],['7-8','1×2 把手平板','dg'],[9,'1×1 側邊凸點磚','lg'],['10-11','拖車球平板','dg'],['12-13','1×2 平板','dg'],[14,'1×2 端夾平板（脖子）','lg'],[15,'長平板（肚子）','lg'],[16,'1×1 斜面（尾巴尖）','lg'],[17,'1×1 平板','lg'],[18,'夾子平板（頭）','lg'],[19,'球頭平板（頭）','lg'],[20,'1×2 平板（臉）','lg'],['21-22','眼睛','e'],['23-24','端夾平板（上手臂）','lg'],['25-26','軸平板（前手臂）','lg'],['27-28','鐮刀爪','w'],['29-32','腳','k']),
+  chant:'先做胸部 → 裝關節 → 疊背 → 立脖子 → 接肚子 → 裝頭 → 鐮刀手 → 4 隻腳',
+  tips:['零件最多（32 塊），課前一定要先分堆：淺綠、深綠、白、黑、眼睛。','3-1 脖子的夾子要朝上、4-1 頭的球頭要卡進夾子，這兩步最常裝反。','鐮刀手（第 5 大步）可以邊做邊問：螳螂為什麼前腳長得像鐮刀？（用來抓獵物）'],
+  steps:[ST('1-1','胸部底板',[1,2],'兩塊有「側邊軸」的淺綠平板並排，軸朝外。'),ST('1-2','腳的關節',[3,4,5,6],'四個小圓片套在兩邊的軸上。'),
+   ST('2-1','把手平板',[7,8],'兩塊深綠把手平板壓上去，把手朝兩邊。'),ST('2-2','脖子底座',[9],'淺綠 1×1 側邊凸點磚放在前面，凸點朝前。'),
+   ST('2-3','拖車球',[10,11],'兩塊有小圓球的平板，球朝兩邊（等一下裝手臂）。'),ST('2-4','補上平板',[12,13],'兩塊深綠 1×2 平板，一塊蓋上面、一塊接後面。'),
+   ST('3-1','脖子',[14],'端夾平板直直立在前面。','','夾子朝上'),ST('3-2','肚子和尾巴',[15,16,17],'長平板接在後面當肚子，小斜面放最後當尾巴尖。'),
+   ST('4-1','頭',[19,18,20],'把頭的三塊疊好，球頭卡進脖子的夾子。','頭可以轉動，裝好後讓孩子轉轉看。','球頭要卡進夾子'),ST('4-2','眼睛',[21,22],'兩顆眼睛裝在臉的前面。'),
+   ST('5-1','上手臂',[23,24],'端夾平板夾住胸部兩邊的小圓球。'),ST('5-2','前手臂',[25,26],'軸平板接在上手臂尾端，往下彎。'),
+   ST('5-3','鐮刀',[27,28],'白色鐮刀爪裝在手臂最前面，刀口朝內。','可以問孩子：鐮刀手是用來做什麼的？'),
+   ST('6-1','前面兩隻腳',[29,30],'黑色腳插在前面的關節上。'),ST('6-2','後面兩隻腳',[31,32],'另外兩隻插在後面的關節。')],
+  fin:'螳螂完成！牠有 6 隻腳：4 隻走路的腳＋2 隻鐮刀捕捉足。'},
+ rhino:{model:'rhino',code:'59207',
+  parts:PL(['1-2','1×2 側邊棒平板','tan'],[3,'2×2 平板','dgr'],[4,'1×2 平板','dgr'],[5,'1×1 四面凸點磚（頭）','tan'],[6,'Y 形棒（口器）','dgr'],[7,'1×1 圓形平板','tan'],['8-9','眼睛','e'],[10,'1×1 圓形夾子平板','tan'],[11,'夾子零件（角座）','k'],[12,'Y 形大角','k'],[13,'1×1 磚（胸角）','rbr'],[14,'2×2 缺角板（翅鞘下層）','b'],[15,'弧形磚（翅鞘上層）','b'],['16-19','腳','k'],['20-21','短腳（前腳）','k']),
+  chant:'先做身體 → 裝頭和眼睛 → 角座 → 大角 → 蓋上翅鞘 → 6 隻腳',
+  tips:['4-1 的大角是孩子最期待的一步，可以留到最後一起「變身」。','第 2 大步的頭是掛在身體下面的，要從下面往上壓。','組好後可以比較：獨角仙的角是「頭角」，跟兜蟲課的活體對照看看。'],
+  steps:[ST('1-1','身體兩側',[1,2],'兩塊米色平板並排，側邊的棒子朝外。'),ST('1-2','蓋上背板',[3],'深灰 2×2 平板壓在上面，把兩塊連起來。'),ST('1-3','前胸',[4],'深灰 1×2 平板接在前面。'),
+   ST('2-1','頭',[5],'四面都有凸點的米色小磚，從下面接在前胸底下。'),ST('2-2','眼睛',[8,9],'兩顆眼睛裝在頭的左右兩邊。'),ST('2-3','臉和口器',[7,6],'圓形平板裝在臉前面，Y 形棒裝在下巴。'),
+   ST('3-1','角座',[10,11],'圓形夾子平板接在臉前面，再夾上黑色角座。'),
+   ST('4-1','大角',[12],'黑色 Y 形大角插進角座，往上翹。','這是獨角仙最帥的「頭角」，可以讓孩子比一比誰的角最翹。'),ST('4-2','胸角',[13],'紅棕色小磚放在前胸上面。'),
+   ST('5-1','翅鞘下層',[14],'咖啡色缺角板壓在背上。'),ST('5-2','翅鞘上層',[15],'弧形磚蓋在最上面，弧形朝後。'),
+   ST('6-1','前腳',[16,17],'兩隻黑腳夾在身體兩側前面的棒子上。'),ST('6-2','後腳',[18,19],'兩隻夾在後面的棒子上。'),ST('6-3','短短的前腳',[20,21],'兩隻短腳裝在頭的下面。')],
+  fin:'獨角仙完成！數數看，牠是不是也有 6 隻腳？'},
+ grasshopper:{model:'grasshopper',code:'59203',
+  parts:PL([1,'長弧形磚（翅膀）','lg'],[2,'1×2 夾子平板（脖子）','tan'],['3-4','1×1 平板','dg'],[5,'1×2 平板（身體）','dg'],[6,'1×2 夾子平板（左側腳座）','dg'],[7,'長腳（後腳）','tan'],[8,'長腳（中腳）','tan'],[9,'短腳（前腳）','tan'],[10,'1×2 夾子平板（右側腳座）','dg'],[11,'長腳（後腳）','tan'],[12,'長腳（中腳）','tan'],[13,'短腳（前腳）','tan'],[14,'1×1 側邊凸點磚（頭）','dg'],['15-16','眼睛','e'],['17-18','觸角','tan'],['19-20','小觸鬚（口器）','tan']),
+  chant:'先做身體 → 蓋翅膀 → 左邊 3 隻腳 → 右邊 3 隻腳 → 頭和眼睛 → 觸角',
+  tips:['第 2、3 大步左右各裝 3 隻腳：最長的那隻放最後面（後腳是用來跳的）。','觸角、腳都是米色細零件，容易混在一起，課前分成「長腳 4、短腳 2、觸角 2、觸鬚 2」。','組好後可以讓孩子比一比：蚱蜢的後腳為什麼特別長？'],
+  steps:[ST('1-1','身體',[5,3,4],'深綠 1×2 平板放好，上面放兩塊深綠小平板。'),ST('1-2','脖子',[2],'米色夾子平板接在前面，夾子朝前。'),ST('1-3','翅膀',[1],'長長的淺綠弧形磚蓋在背上，往後伸。'),
+   ST('2-1','左邊的腳座',[6],'深綠夾子平板貼在身體左邊。'),ST('2-2','左邊三隻腳',[7,8,9],'兩隻長腳、一隻短腳夾上去，最長的放最後面。','蚱蜢的後腳特別大，是用來跳的！'),
+   ST('3-1','右邊的腳座',[10],'右邊也貼一塊深綠夾子平板。'),ST('3-2','右邊三隻腳',[11,12,13],'跟左邊一樣，長腳在後、短腳在前。'),
+   ST('4-1','頭',[14],'深綠小磚接在脖子前面。'),ST('4-2','眼睛',[15,16],'兩顆眼睛貼在頭的兩邊。'),ST('4-3','第一根觸角',[17],'米色長觸角插在頭頂。'),
+   ST('5-1','第二根觸角',[18],'另一根也插上去。'),ST('5-2','小觸鬚',[19,20],'兩根小觸鬚裝在嘴巴下面。')],
+  fin:'蚱蜢完成！牠的後腳最長——所以跳得最遠。'},
+ ladybug:{model:'ladybug',code:'59206',
+  parts:PL([1,'1×2 把手平板','r'],[2,'1×2 平板','k'],['3-4','斜面（尾巴）','r'],[5,'L 形支架（背殼座）','r'],[6,'1×2 把手平板','r'],[7,'1×2 平板','k'],[8,'1×2 把手平板','r'],[9,'1×2 把手平板（頭）','k'],['10-11','眼睛','e'],[12,'圓形背殼（有黑點）','r'],['13-14','觸角','k'],['15-20','腳','k']),
+  chant:'從尾巴一層一層疊到頭 → 裝眼睛 → 蓋背殼 → 觸角 → 6 隻腳',
+  tips:['瓢蟲是「一片一片疊起來」的：尾巴在最下面，頭在最上面，疊錯順序腳會裝不上。','2-1 的 L 形支架，有凸點的那面要朝上，背殼才裝得上去。','裝背殼時可以一起數數看：背上有幾個黑點？'],
+  steps:[ST('1-1','尾巴底',[2],'黑色 1×2 平板先放好。'),ST('1-2','圓圓的尾巴',[3,4],'兩塊紅色斜面接在黑色平板後面。'),ST('1-3','第一對腳座',[1],'紅色把手平板疊上去，把手朝兩邊。'),
+   ST('2-1','背殼座',[5],'L 形支架疊上去。','','有凸點的那面朝上，背殼要裝在這裡'),ST('2-2','第二對腳座',[6],'再疊一塊紅色把手平板。'),
+   ST('3-1','黑色夾層',[7],'疊一塊黑色平板。'),ST('3-2','第三對腳座',[8],'最後一塊紅色把手平板。'),
+   ST('4-1','頭',[9],'黑色把手平板疊在最前面，當作頭。'),ST('4-2','眼睛',[10,11],'兩顆眼睛裝在頭的前面。'),
+   ST('5-1','背殼',[12],'有黑點的圓形背殼，壓在 L 形支架上。','可以一起數數看：背上有幾個黑點？'),ST('5-2','觸角',[13,14],'兩根短短的黑色觸角，夾在頭兩邊的把手上。'),
+   ST('6-1','後腳',[15,16],'兩隻腳夾在最後面的把手上。'),ST('6-2','中間的腳',[17,18],'兩隻夾在中間的把手上。'),ST('6-3','前腳',[19,20],'兩隻夾在最前面的把手上。')],
+  fin:'瓢蟲完成！6 隻腳、2 根觸角，背上還有小黑點。'},
+ dragonfly:{model:'dragonfly',code:'59201',
+  parts:PL([1,'1×2 側邊棒平板','lb'],['2-3','1×1 圓形磚','dg'],['4-5','1×1 夾子平板','lime'],['6-8','腳','k'],[9,'1×2 側邊棒平板','lb'],[10,'1×1 圓形磚','dg'],[11,'1×1 側邊凸點零件','k'],['12-13','1×1 夾子平板','lime'],['14-16','腳','k'],[17,'1×1 圓形平板','y'],[18,'1×2 平板','k'],[19,'1×1 圓形磚','dg'],[20,'1×1 圓形平板','y'],[21,'1×1 圓形磚','dg'],[22,'1×1 圓形平板','lb'],[23,'圓錐（尾巴尖）','dg'],['24-27','翅膀','y'],[28,'頭','dg'],['29-30','眼睛','e']),
+  chant:'左半身＋3 隻腳 → 右半身＋3 隻腳 → 接長尾巴 → 4 片翅膀 → 頭和大眼睛',
+  tips:['尾巴（第 3 大步）是一節一節接起來的：深綠、黃、深綠、淺藍、最後尖尖的圓錐。','4 片翅膀要夾在黃綠色夾子上，前面兩片、後面兩片。','原廠說明書第 2 張照片比較模糊，第 4、5 大步（翅膀、頭）是依完成圖推測的，請對照實體。'],
+  steps:[ST('1-1','左半身',[1],'淺藍平板放好，側邊的棒子朝左。'),ST('1-2','左邊三隻腳',[6,7,8],'三隻黑腳夾在棒子上。'),ST('1-3','左邊翅膀夾',[4,5],'兩塊黃綠夾子平板壓上去，夾子朝外。'),ST('1-4','背',[2,3],'兩顆深綠圓形磚放在上面。'),
+   ST('2-1','右半身和腳',[9,14,15,16],'右邊一樣：淺藍平板＋三隻黑腳。'),ST('2-2','右邊翅膀夾',[12,13],'兩塊黃綠夾子平板，夾子朝外。'),ST('2-3','背、尾巴座、臉',[10,11,17],'圓形磚放背上、黑色小零件接後面、黃色圓片接前面。'),
+   ST('3-1','尾巴前段',[18,19,20],'黑色平板接在身體後面，再接深綠圓磚和黃色圓片。'),ST('3-2','尾巴後段',[21,22,23],'再接深綠圓磚、淺藍圓片，最後是尖尖的圓錐。','可以問孩子：蜻蜓為什麼要有長長的尾巴？（飛行時保持平衡）'),
+   ST('4-1','前翅',[24,25],'兩片黃色翅膀夾在前面的夾子上。'),ST('4-2','後翅',[26,27],'另外兩片夾在後面的夾子上。'),
+   ST('5-1','頭',[28],'深綠的頭接在黃色圓片前面。'),ST('5-2','大眼睛',[29,30],'兩顆大眼睛裝上去。','蜻蜓的複眼超大，幾乎看得到四面八方。')],
+  fin:'蜻蜓完成！4 片翅膀、6 隻腳、長長的尾巴。'},
+ mosquito:{model:'mosquito',code:'59209',
+  parts:PL([1,'1×2 把手平板','k'],[2,'1×2 磚','k'],[3,'1×2 小軸平板（尾巴）','k'],['4-5','1×2 把手平板','k'],[6,'1×2 夾子平板','gr'],[7,'1×2 把手平板','k'],[8,'1×1 小磚','k'],[9,'夾子零件（臉）','k'],['10-11','眼睛','e'],['12-13','1×1 夾子平板','k'],['14-15','翅膀','k'],[16,'口器（長棒）','k'],['17-22','腳','k']),
+  chant:'從尾巴一層一層疊到頭 → 臉和眼睛 → 翅膀 → 口器 → 6 隻腳',
+  tips:['蚊子幾乎全是黑色零件，課前先把「把手平板 4 塊」挑出來，其他照編號排。','第 1～3 大步是一層一層疊，每一塊的把手都要朝左右兩邊。','6-1 口器可以順便講：只有母蚊子會吸血，口器就像一根吸管。'],
+  steps:[ST('1-1','尾巴',[3,2],'小軸平板放最後面，接上黑色 1×2 磚。'),ST('1-2','第一對腳座',[1],'把手平板疊上去，把手朝兩邊。'),
+   ST('2-1','第二對腳座',[4],'再疊一塊把手平板。'),ST('2-2','灰色夾子平板',[6],'灰色那塊疊上去，夾子朝上。'),ST('2-3','第三對腳座',[5],'再疊一塊把手平板。'),
+   ST('3-1','翅膀座',[7],'最後一塊把手平板，等一下裝翅膀。'),ST('3-2','頭的底座',[8],'黑色小磚接在最前面。'),
+   ST('4-1','臉',[9],'夾子零件接在頭前面。'),ST('4-2','眼睛',[10,11],'兩顆眼睛裝在臉上。'),
+   ST('5-1','翅膀夾',[12,13],'小夾子平板夾在最前面那對把手上。'),ST('5-2','翅膀',[14,15],'黑色翅膀接在夾子上，往後斜。'),
+   ST('6-1','口器',[16],'長長的口器插在臉下面的夾子。','只有母蚊子會吸血，口器就像一根吸管。'),
+   ST('6-2','後腳和中腳',[17,18,19,20],'四隻腳夾在後面兩對把手上。','','腳要朝同一個方向'),ST('6-3','前腳',[21,22],'最後兩隻夾在前面的把手上。')],
+  fin:'蚊子完成！細細長長的 6 隻腳，再加一根口器。'},
+ bee:{model:'bee',code:'59202',
+  parts:PL([1,'1×2 軌道平板','k'],['2-4','1×2 把手平板','k'],[5,'1×2 夾子平板','gr'],[6,'1×2 平板','y'],[7,'2×2 平板','y'],[8,'2×2 弧形磚（屁股）','tr'],[9,'1×2 平板','k'],[10,'棒子零件（翅膀座）','dgr'],['11-12','1×1 夾子平板','k'],['13-14','格紋平板（翅膀）','gr'],[15,'1×2 跳板','y'],[16,'1×2 平板（頭）','k'],['17-18','眼睛','e'],['19-20','觸角','y'],['21-22','長腳（後腳）','y'],[23,'螫針','y'],['24-27','短腳','y']),
+  chant:'疊出黑黃條紋 → 接屁股 → 翅膀座 → 2 片翅膀 → 頭、眼睛、觸角 → 6 隻腳和螫針',
+  tips:['第 1 大步一黑一黃疊起來，就是蜜蜂的條紋，可以讓孩子邊疊邊數。','3-1、3-2 的翅膀是「小夾子＋格紋平板」組在一起，再夾到背上的棒子。','5-3 的螫針是依說明書推測的位置，請對照實體；可以順便講：蜜蜂螫人後自己也會死，所以不會亂叮。'],
+  steps:[ST('1-1','黑黃條紋',[2,6],'黑色把手平板疊上黃色平板。'),ST('1-2','第二層',[3,5],'再疊黑色把手平板和灰色夾子平板。'),ST('1-3','第三層',[4,1],'最後疊黑色把手平板和軌道平板。','疊出來一條一條的，就是蜜蜂身上的黑黃條紋。'),
+   ST('2-1','屁股',[7,8],'黃色 2×2 平板接在後面，再蓋上透明弧形磚。'),ST('2-2','翅膀座',[9,10],'黑色平板放在背上，上面裝棒子零件。'),
+   ST('3-1','左翅膀',[11,13],'小夾子平板夾在棒子左邊，再接上格紋翅膀。'),ST('3-2','右翅膀',[12,14],'右邊也一樣。'),ST('3-3','脖子',[15],'黃色跳板接在最前面。'),
+   ST('4-1','頭',[16],'黑色平板接在跳板前面。'),ST('4-2','眼睛',[17,18],'兩顆眼睛裝在頭前面。'),ST('4-3','觸角',[19,20],'兩根黃色觸角裝在頭頂。'),
+   ST('5-1','後腳',[21,22],'兩隻長腳夾在最後面的把手上。'),ST('5-2','前腳和中腳',[24,25,26,27],'四隻短腳夾在前面兩個把手上。'),ST('5-3','螫針',[23],'黃色小零件裝在屁股尖端，當作螫針。')],
+  fin:'蜜蜂完成！黑黃條紋、2 片翅膀、6 隻腳。'},
+ butterfly:{model:'butterfly',code:'59200',
+  parts:PL([1,'2×2 側邊棒平板','pu'],['2-3','1×1 圓形平板','k'],[4,'1×2 平板（頭）','pu'],[5,'1×1 圓形平板','k'],[6,'1×1 斜面','pu'],['7-8','眼睛','e'],['9-10','1×2 側邊棒平板','pu'],['11-16','腳','k'],[17,'1×1 夾子平板','pu'],[18,'1×1 圓形平板','k'],['19-20','長觸角','k'],['21-22','1×2 夾子平板','or'],['23-24','翅膀','or'],['25-26','楔形平板','y']),
+  chant:'先做身體 → 頭和眼睛 → 6 隻腳 → 長觸角 → 左右兩片大翅膀',
+  tips:['兩片翅膀是左右相反的，提醒孩子不要做成同一邊。','4-2 的長觸角是好幾節接起來的，彎的方向要朝前。','這堂課講口器：可以問孩子，蝴蝶的嘴巴（像吸管一樣捲起來的口器）藏在哪裡？'],
+  steps:[ST('1-1','身體',[1],'紫色平板放好，兩邊的棒子朝外。'),ST('1-2','黑色圓片',[2,3],'兩個黑色小圓片壓在上面。'),
+   ST('2-1','頭',[4],'紫色 1×2 平板接在前面。'),ST('2-2','頭頂',[5,6],'黑色圓片和紫色斜面疊在頭上。'),ST('2-3','眼睛',[7,8],'兩顆眼睛裝在頭前面。'),
+   ST('3-1','腳座',[9,10],'兩塊紫色側邊棒平板接在身體下面。'),ST('3-2','左邊三隻腳',[11,12,13],'三隻黑腳夾在左邊的棒子上。'),ST('3-3','右邊三隻腳',[14,15,16],'右邊也夾三隻。'),
+   ST('4-1','觸角座',[17,18],'紫色夾子平板和黑色圓片疊在背上。'),ST('4-2','長觸角',[19,20],'兩根長長的黑色觸角，彎彎地往前伸。','蝴蝶的觸角尾端圓圓的像小鼓槌，這是跟飛蛾分辨的方法之一。'),
+   ST('5-1','左翅膀',[23,25],'橘色翅膀上面疊黃色楔形平板。'),ST('5-2','右翅膀',[24,26],'右邊再做一片。','','兩片翅膀左右相反'),ST('5-3','裝上翅膀',[21,22],'橘色夾子平板把翅膀夾在身體兩邊的棒子上。')],
+  fin:'蝴蝶完成！大大的翅膀、6 隻腳、2 根長觸角。'},
+ spider:{model:'spider',code:'59210',
+  parts:PL(['1-2','1×2 側邊棒平板','mr'],[3,'2×3 圓角平板（肚子）','mr'],[4,'1×2 平板','mr'],['5-6','2×3 圓角平板','ol'],[7,'2×2 透明磚','cl'],['8-9','螯肢（大牙）','mr'],[10,'1×2 夾子平板','mr'],[11,'1×1 磚（頭）','mr'],[12,'斜面（頭頂）','mr'],['13-14','眼睛','e'],['15-20','腳','k']),
+  chant:'先做身體 → 疊肚子 → 透明背甲 → 大牙 → 頭和眼睛 → 腳',
+  tips:['真正的蜘蛛有 8 隻腳，這組積木只做了 6 隻——正好考考孩子：少了幾隻？蜘蛛是不是昆蟲？','2-1、3-1 的圓角平板，圓的那頭都朝後，疊起來才會整齊。','這個積木還沒對應到課程，建議放在「節肢動物大家族」，請確認。'],
+  steps:[ST('1-1','身體',[1,2],'兩塊酒紅色平板並排，側邊的棒子朝外。'),ST('2-1','肚子',[3],'圓角平板疊上去，圓的那頭朝後。'),ST('2-2','前胸',[4],'1×2 平板放在前面。'),
+   ST('3-1','肚子花紋',[5,6],'兩塊橄欖綠圓角平板疊在肚子上。'),ST('4-1','透明背甲',[7],'透明磚放在最上面。'),ST('4-2','頭座',[10],'夾子平板接在身體前面。'),ST('4-3','大牙',[8,9],'兩根酒紅色螯肢裝在頭下面。'),
+   ST('5-1','頭',[11,12],'酒紅色小磚加斜面，接在頭座前面。'),ST('5-2','眼睛',[13,14],'兩顆眼睛裝在頭前面。'),
+   ST('6-1','前腳',[15,16],'兩隻黑腳夾在最前面。'),ST('6-2','中間的腳',[17,18],'兩隻夾在中間。'),ST('6-3','後腳',[19,20],'最後兩隻夾在後面。','真正的蜘蛛有 8 隻腳，可以問孩子：還少幾隻？')],
+  fin:'蜘蛛完成！考考孩子：蜘蛛有幾隻腳？牠是昆蟲嗎？'},
+ scorpion:{model:'scorpion',code:'59204',
+  parts:PL(['1-2','1×2 側邊棒平板','so'],[3,'1×1 夾子平板','so'],[4,'2×3 圓角平板（有洞）','so'],[5,'尾巴第一節','so'],[6,'1×2 長棒平板（螯座）','so'],[7,'尾巴第二節','so'],[8,'1×1 斜面（尾巴尖）','so'],['9-10','1×1 側邊凸點磚','k'],[11,'毒針','dr'],['12-13','眼睛','e'],['14-19','腳','k'],['20-21','白色大螯','w']),
+  chant:'先做身體 → 背甲 → 尾巴一節一節往上翹 → 頭和眼睛 → 毒針 → 腳 → 大螯',
+  tips:['尾巴是一節一節「夾」起來的，往上彎到背上，關節可以動。','4-3 毒針要裝在尾巴最尖端，可以順便講：蠍子的毒針在尾巴，不是在嘴巴。','真正的蠍子有 8 隻腳＋2 隻大螯，這組做 6 隻腳，可以考孩子：蠍子是不是昆蟲？'],
+  steps:[ST('1-1','身體',[1,2],'兩塊橘色平板並排，側邊的棒子朝外。'),ST('1-2','尾巴座',[3],'夾子平板接在後面，夾子朝後。'),
+   ST('2-1','背甲',[4],'圓角平板疊上去，圓的那頭朝後。'),ST('2-2','尾巴第一節',[5],'尾巴第一節夾進後面的夾子，往上翹。'),
+   ST('3-1','大螯座',[6],'長棒平板放在前面，兩根長棒朝前。'),ST('3-2','尾巴往上彎',[7,8],'接上第二節和尾巴尖，讓尾巴彎到背上。'),
+   ST('4-1','頭',[9,10],'兩塊黑色小磚接在前面。'),ST('4-2','眼睛',[12,13],'兩顆眼睛裝在頭前面。'),ST('4-3','毒針',[11],'深紅色毒針裝在尾巴尖端。','蠍子的毒針在尾巴，不是在嘴巴！'),
+   ST('5-1','左邊三隻腳',[14,16,18],'三隻黑腳夾在左邊的棒子上。'),ST('5-2','右邊三隻腳',[15,17,19],'右邊也夾三隻。'),
+   ST('6-1','大螯',[20,21],'白色大螯裝在長棒前端，彎的那邊朝內。')],
+  fin:'蠍子完成！考考孩子：蠍子是不是昆蟲？（不是，牠跟蜘蛛是親戚）'}
+};
+
+KITS.forEach(k=>{ if(B3D[k.id]){ k.b3d=B3D[k.id]; k.mode='3d'; k.status='ready'; k.manual=[1,2].map(i=>`insect-shelf/craft/${k.id}/manual-${i}.jpg`); } });
+const KSTAT={ready:{c:'ready',t:'3D 教學完成'},partial:{c:'partial',t:'步驟圖待補'},todo:{c:'todo',t:'教學待補'}};
+const kitArt=k=>k.icon==='photo'?`<img src="${k.cover}" alt="${k.name}完成品">`:IC[k.icon]();
+
+function renderWorkshop(){
+  const w=$('#workshop');
+  const ready=KITS.filter(k=>k.status!=='todo').length;
+  w.innerHTML=`<div class="ws-intro"><h2>手作工坊</h2>
+    <p>選今天手上的材料包。點開標有「3D」的盒子，就能一塊一塊看怎麼組。上課時按「投影模式」，讓孩子跟著組。</p>
+    <div class="ws-legend"><span class="stat ready">3D 教學完成</span>可以一步一步 3D 組裝 <span class="stat todo">教學待補</span>還沒有組裝說明　｜　目前 ${ready} / ${KITS.length} 個有教學</div>
+    <div class="ws-src">${KIT_SRC}</div></div>
+    ${KIT_GROUPS.map(g=>{const ks=KITS.filter(k=>k.group===g.k);return `<section class="ws-group"><div class="shelf-title"><h3>${g.t}</h3><span>${g.s}・${ks.length} 個</span></div>
+      <div class="bench"><div class="kits">${ks.map(k=>`<button class="kit ${k.status}" data-kit="${k.id}" aria-label="${k.name}，${KSTAT[k.status].t}，打開組裝教學">
+        <div class="kitbox"><div class="top"></div><div class="side"></div><div class="front"><span class="tape"></span>${k.mode==='3d'?'<span class="b3">3D</span>':''}<div class="art">${kitArt(k)}</div><div class="lbl">${k.name}</div></div></div>
+        <div class="board"><div class="plaque"><span class="stat ${KSTAT[k.status].c}">${KSTAT[k.status].t}</span></div></div></button>`).join('')}</div></div></section>`;}).join('')}`;
+  w.querySelectorAll('.kit').forEach(b=>b.onclick=()=>openKit(b.dataset.kit));
+}
+
+/* ---- 組裝教學視窗 ---- */
+let curKit=null, kIdx=0, V3D=null;
+function kitPages(k){
+  if(k.mode!=='3d') return [{ov:1,t:'總覽・帶課建議',sp:1}].concat(k.steps||[]);
+  if(!k._pages){ const done=[]; const steps=k.b3d.steps.map(st=>{const p=Object.assign({},st,{big:st.s.split('-')[0],done:done.slice()});done.push(...st.add);return p;});
+    k._pages=[{ov:1,t:'總覽・帶課建議',sp:1},{tray:1,t:'零件點名',sp:1}].concat(steps,[{fin:1,t:'完成！',sp:1,done:done.slice()}]); }
+  return k._pages;
+}
+function v3Dispose(){ if(V3D&&V3D.api){try{V3D.api.dispose();}catch(e){}} V3D=null; }
+function whenBrick3D(){return new Promise((res,rej)=>{if(window.Brick3D)return res(window.Brick3D);const t=setTimeout(()=>rej(new Error('timeout')),20000);
+  window.addEventListener('brick3d-ready',()=>{clearTimeout(t);res(window.Brick3D);},{once:true});});}
+function k3Spec(p){ if(p.tray) return {kind:'tray'}; if(p.fin) return {kind:'done',done:p.done}; return {kind:'build',done:p.done,add:p.add,cam:p.cam}; }
+const kDot=c=>{const C=KC[c];return C[1]==='eye'?'<i class="eye"></i>':`<i style="background:${C[1]}"></i>`;};
+function kPiles(k){ const n={}; Object.values(k.b3d.parts).forEach(([,c])=>n[c]=(n[c]||0)+1);
+  return `<div class="kpiles">${Object.entries(n).map(([c,v])=>`<span class="kpile">${kDot(c)}${KC[c][0]} <b>${v}</b></span>`).join('')}</div>`; }
+function kChip(k,id){ const [nm,c]=k.b3d.parts[id]; return `<span class="kpart"><b>${id}</b>${kDot(c)}${c==='e'?'':KC[c][0]+' '}${nm}</span>`; }
+function openKit(id){
+  v3Dispose(); curKit=KITS.find(k=>k.id===id); kIdx=0;
+  const k=curKit, S=KSTAT[k.status];
+  const stepsN = k.mode==='3d' ? k.b3d.steps.length : (k.steps||[]).filter(s=>!s.sp).length;
+  $('#kSheet').innerHTML=`<div class="khead"><h2 id="kName">${k.name}</h2>
+      <div class="meta"><span class="stat ${S.c}">${S.t}</span>${stepsN?`<span class="m">${stepsN} 個小步驟</span>`:''}${k.mode==='3d'?`<span class="m">${Object.keys(k.b3d.parts).length} 個零件</span>`:''}</div>
+      <span class="sp"></span>
+      <button class="kbtn" id="kProj" ${stepsN?'':'disabled'}>投影模式</button>
+      <button class="kbtn brass kclose" id="kClose" aria-label="關閉">×</button></div>
+    <nav class="klist" id="kList" aria-label="步驟清單"></nav>
+    <div class="kstage" id="kStage"></div>`;
+  $('#kClose').onclick=closeKit;
+  $('#kProj').onclick=()=>{ if(kIdx===0) goKit(1); const st=$('#kStage'); try{ const p=st.requestFullscreen?st.requestFullscreen():(st.webkitRequestFullscreen?st.webkitRequestFullscreen():null); if(p&&p.catch)p.catch(()=>{});}catch(e){} };
+  renderKitList(); renderKitStage();
+  $('#kitModal').classList.add('open'); document.body.style.overflow='hidden';
+}
+function closeKit(){ if(document.fullscreenElement){try{document.exitFullscreen();}catch(e){}} v3Dispose(); $('#kitModal').classList.remove('open'); document.body.style.overflow=''; }
+function renderKitList(){
+  const pages=kitPages(curKit), is3=curKit.mode==='3d';
+  $('#kList').innerHTML=pages.map((p,i)=>{
+    let n,t;
+    if(p.ov){n='i';t='總覽';}
+    else if(is3){ n=p.tray?'P':(p.fin?'★':p.s); t=p.t; }
+    else { n = p.sp? (p.t.startsWith('完成品')?'0':(p.t.startsWith('零件')?'P':'★')) : p.t.replace('步驟 ',''); t=p.t+((!p.sp&&p.d)?'・'+p.d.replace(/^拿取|^拿出|^把|^將/,'').slice(0,10):''); }
+    return `<button class="kstep ${i===kIdx?'on':''} ${p.sp?'special':''} ${is3&&p.s?'k3s':''}" data-i="${i}"><span class="n">${n}</span><span class="t">${t}</span>${p.w?'<span class="w">注意</span>':''}</button>`;}).join('');
+  $('#kList').querySelectorAll('.kstep').forEach(b=>b.onclick=()=>goKit(+b.dataset.i));
+  const on=$('#kList .kstep.on'); if(on) on.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+function goKit(i){ const n=kitPages(curKit).length; if(i<0||i>=n) return; kIdx=i; renderKitList(); renderKitStage(); }
+function kSwipe(el){ let x0=null,y0=null;
+  el.addEventListener('touchstart',e=>{const t=e.touches[0];x0=t.clientX;y0=t.clientY;},{passive:true});
+  el.addEventListener('touchend',e=>{if(x0===null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dy)<50)goKit(kIdx+(dx<0?1:-1));},{passive:true}); }
+function kOverview3D(k){
+  const D=k.b3d, nP=Object.keys(D.parts).length;
+  const lessonHTML=(k.lessons||[]).map(l=>`<span class="lessonchip">${l}</span>`).join('');
+  const photos=k.photos?`<div class="sec"><h4>公司實拍步驟照片（舊版教學）</h4><div class="kmanual sm">${k.photos.map(([src,t])=>`<a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${k.name}：${t}" loading="lazy"><span>${t}</span></a>`).join('')}</div></div>`:'';
+  return `<div class="kover"><div class="hero"><div class="pic">${kitArt(k)}</div><div><h3>${k.name}</h3>
+      <p class="lead">用 3D 一步一步看怎麼組：每一步會告訴你「拿哪幾塊」，零件會自己飛到要裝的位置。手指拖曳可以轉著看。</p>
+      <div class="kmeta2"><span>JIE STAR ${D.code}</span><span>${nP} 個零件</span><span>${D.steps.length} 個小步驟</span></div></div></div>
+    <div class="sec"><h4>組裝口訣（可以先唸給孩子聽）</h4><p class="chant">${D.chant}</p></div>
+    <div class="sec"><h4>課前準備：零件依顏色分堆</h4>${kPiles(k)}</div>
+    <div class="sec"><h4>帶課建議</h4><ul><li>課前先開「零件點名」那一頁，照顏色把零件分堆、數數看有沒有少。</li>${D.tips.map(t=>`<li>${t}</li>`).join('')}<li>投影給孩子看時，「老師」的小提醒會自動藏起來。</li></ul></div>
+    <div class="sec"><h4>用在哪堂課</h4>${lessonHTML}<div class="note">依《羊羊昆蟲教案_活體對照清單》；每堂課跟手作的對應之後會再一起整理。</div></div>
+    <div class="sec"><h4>原廠說明書（點圖片可放大）</h4><div class="kmanual">${k.manual.map((src,i)=>`<a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${k.name}原廠說明書第 ${i+1} 張" loading="lazy"><span>第 ${i+1} 張</span></a>`).join('')}</div></div>
+    ${photos}
+    <div class="sec"><h4>關於這個 3D</h4><ul class="small"><li>3D 積木是 Claude 依說明書照片推測的「近似造型」，形狀、位置可能跟實體有一點不同，請以實體零件為準。</li><li>零件編號 1～${nP} 是這個網頁自己的編號，方便對照「這一步拿哪幾塊」，跟盒子上的編號無關。</li><li>步驟是依原廠的 ${D.steps[D.steps.length-1].s.split('-')[0]} 大步，再拆成小動作，比較適合孩子一次做一件事。</li><li>如果發現哪一步跟實體不一樣，告訴 Claude「第幾步、哪裡不同」就能修正。</li></ul></div>
+    <button class="kbtn brass start" id="kStart">開始組裝 →</button></div>`;
+}
+function kCaption3D(k,p,pages){
+  const steps=pages.filter(x=>x.add), pos=steps.indexOf(p)+1;
+  let label,title,body;
+  if(p.tray){ label='準備'; title='零件點名'; body=`<p class="kid">先把零件照顏色分堆，數數看有沒有少：</p>${kPiles(k)}<p class="ktip"><b>老師</b>畫面上的數字是本頁的零件編號，後面每一步都會用這個編號告訴你拿哪幾塊。</p>`; }
+  else if(p.fin){ label='完成'; title='完成！'; body=`<p class="kid">${k.b3d.fin}</p><p class="ktip"><b>老師</b>3D 會自己慢慢轉，可以讓孩子對照手上的作品找找看哪裡不一樣。</p>`; }
+  else { label=`第 ${p.big} 大步・小步驟 ${pos} / ${steps.length}`; title=`<span class="sn">${p.s}</span>${p.t}`;
+    body=`<div class="kparts">${p.add.map(id=>kChip(k,id)).join('')}</div><p class="kid">${p.kid}</p>${p.tip?`<p class="ktip"><b>老師</b>${p.tip}</p>`:''}${p.w?`<div class="kwarn">${WARN_IC}${p.w}</div>`:''}`; }
+  return `<div class="st">${label}</div><h3>${title}</h3>${body}
+    <div class="kctrl"><button class="kbtn" id="kPrev">‹ 上一步</button><div class="kprog"><i style="width:${Math.round(kIdx/(pages.length-1)*100)}%"></i></div><button class="kbtn brass" id="kNext">${kIdx===pages.length-1?'回到總覽':'下一步 ›'}</button></div>`;
+}
+function renderKitStage3D(k,pages,p,st){
+  if(p.ov){ v3Dispose(); st.innerHTML=kOverview3D(k); const sb=$('#kStart'); if(sb) sb.onclick=()=>goKit(1); return; }
+  if(!V3D||V3D.kit!==k.id||!st.querySelector('#k3v')){
+    v3Dispose();
+    st.innerHTML=`<div class="kimg k3d" id="kImg"><div class="k3v" id="k3v"></div>
+        <div class="k3load" id="k3load"><div><span class="spin"></span>3D 積木載入中…</div></div>
+        <div class="k3tools"><button class="kbtn sm" id="k3Replay" aria-label="重播這一步">↻ 重播</button><button class="kbtn sm" id="k3Spin" aria-label="轉一圈看看">轉一圈</button></div>
+        <div class="k3hint">拖曳旋轉・兩指縮放</div></div><div class="kcap" id="kCap"></div>`;
+    const my={kit:k.id,api:null,pending:null}; V3D=my;
+    const viewport=$('#k3v');
+    whenBrick3D().then(B=>V3D===my ? B.create(viewport,k.b3d.model) : null).then(api=>{
+      if(!api) return;
+      if(V3D!==my){api.dispose();return;}
+      my.api=api;
+      const l=$('#k3load'); if(l)l.remove();
+      api.go(my.pending||k3Spec(kitPages(k)[kIdx]));
+    }).catch(()=>{
+      if(V3D!==my) return;
+      const l=$('#k3load');
+      if(l){ l.classList.add('err'); l.innerHTML='<div>無法顯示 3D 模型。<br>可先依照下方的文字步驟組裝，或回總覽放大原廠說明書。</div>'; }
+    });
+    $('#k3Replay').onclick=()=>V3D&&V3D.api&&V3D.api.replay();
+    $('#k3Spin').onclick=()=>V3D&&V3D.api&&V3D.api.spin();
+    kSwipe($('#kCap'));
+  }
+  const spec=k3Spec(p); if(V3D.api) V3D.api.go(spec); else V3D.pending=spec;
+  const cap=$('#kCap'); cap.innerHTML=kCaption3D(k,p,pages); cap.scrollTop=0;
+  $('#kPrev').onclick=()=>goKit(kIdx-1);
+  $('#kNext').onclick=()=>goKit(kIdx===pages.length-1?0:kIdx+1);
+}
+function renderKitStage(){
+  const k=curKit, pages=kitPages(k), p=pages[kIdx], st=$('#kStage');
+  if(k.mode==='3d') return renderKitStage3D(k,pages,p,st);
+  if(p.ov){
+    const lessonHTML=(k.lessons||[]).map(l=>`<span class="lessonchip">${l}</span>`).join('');
+    const body=`<div class="sec"><h4>教學狀態</h4><ul><li>這個手作還沒有組裝說明，所以還做不出一步一步的教學。</li><li>需要的素材：組裝說明書的照片、PDF，或組裝影片（任一種都可以）。</li><li>拍照傳給 Claude，就能做成跟其他積木一樣的 3D 一步一步教學。</li></ul></div>`;
+    st.innerHTML=`<div class="kover"><div class="hero"><div class="pic">${kitArt(k)}</div><div><h3>${k.name}</h3>
+        <p class="lead">這個手作的教學還在準備中。</p></div></div>
+      <div class="sec"><h4>用在哪堂課</h4>${lessonHTML}<div class="note">依《羊羊昆蟲教案_活體對照清單》；每堂課跟手作的對應之後會再一起整理。</div></div>
+      ${body}</div>`;
+    return;
+  }
+}
+document.addEventListener('keydown',e=>{
+  if(!$('#kitModal').classList.contains('open')) return;
+  if(e.key==='Escape'&&!document.fullscreenElement){closeKit();}
+  if(e.key==='ArrowRight'){e.preventDefault();goKit(kIdx+1);}
+  if(e.key==='ArrowLeft'){e.preventDefault();goKit(kIdx-1);}
+});
+$('#kitModal').addEventListener('click',e=>{if(e.target.id==='kitModal')closeKit();});
+
+/* ---- 分頁切換：活體昆蟲架 / 手作工坊 ---- */
+function setView(v,fromHash){
+  v = v==='workshop'?'workshop':'shelf';
+  document.body.dataset.view=v;
+  document.querySelectorAll('.vtab').forEach(b=>{b.classList.toggle('on',b.dataset.view===v);b.setAttribute('aria-pressed',b.dataset.view===v);});
+  if(v==='workshop' && document.body.classList.contains('uv')) $('#uvbtn').click();
+  if(!fromHash){ const h = v==='workshop'?'#workshop':'#shelf'; if(location.hash!==h){ try{history.replaceState(null,'',h);}catch(e){location.hash=h;} } }
+}
+document.querySelectorAll('.vtab').forEach(b=>b.onclick=()=>{setView(b.dataset.view); window.scrollTo({top:Math.max(0,$('.viewtabs').getBoundingClientRect().top+window.scrollY-12)});});
+window.addEventListener('hashchange',()=>setView(location.hash==='#workshop'?'workshop':'shelf',true));
+renderWorkshop();
+setView(location.hash==='#workshop'?'workshop':'shelf',true);
+
+/* =========================================================
+   新手導覽
+   ========================================================= */
+const TOUR_KEY='insectshelf-tour-v1';
+const dot=c=>`<span class="lvdot" style="background:var(--${c})"></span>`;
+function ensureHome(){ if($('#modal').classList.contains('open')) closeModal(); if($('#kitModal').classList.contains('open')) closeKit(); if(document.body.dataset.view==='workshop') setView('shelf',true); }
+function ensureModal(tab){
+  if(!$('#modal').classList.contains('open') || !cur || cur.id!=='rhino') openModal('rhino');
+  if(curTab!==tab){ curTab=tab; renderTabs(); renderContent(); }
+}
+const TOUR=[
+  {center:true, hero:true, title:'歡迎來到備課昆蟲架',
+   text:'跟著走一次，練習選今天的課、找現場的生物，再依手上的材料包開啟手作教學。',
+   before:()=>{ensureHome();}},
+  {sel:'#lessonChips', title:'先選這堂要上的課',
+   text:'點一個課名，就能開啟教案或直接投影。木櫃會照亮能搭配的生物，今天拿到其他生物也可以點。',
+   before:()=>{ensureHome(); curLesson='04'; curFilter='all'; applyHighlight();}},
+  {sel:'#lessonInfo .lesson-actions', title:'備課看教案，上課開投影',
+   text:'「本堂教案」有老師的帶課內容；「投影知識簡報」直接從第一張開始。臨時多出三到五分鐘，清道夫知識補給站還有一題「觀察還是猜想？」。',
+   before:()=>{ensureHome(); curLesson='04'; curFilter='all'; applyHighlight();}},
+  {sel:'#filters', title:'也可以快速篩選',
+   text:'想找「不是昆蟲」「台灣本土」或「可以上手」的？點這一排就能一次篩出來。',
+   before:()=>{ensureHome(); curLesson='04'; applyHighlight();}},
+  {sel:'.card[data-id="rhino"] .tankWrap', title:'點一下飼養盒',
+   text:'每個玻璃缸裡住著一位活體小老師。點一下，就會打開牠的「備課圖鑑」。',
+   before:()=>{ensureHome(); curLesson='04'; applyHighlight();}},
+  {sel:'.card[data-id="rhino"] .plaque', title:'名牌上的小圓點＝上手等級',
+   text:`${dot('ok')}綠色：老師協助下可以上手<br>${dot('warn')}黃色：老師拿，學生看<br>${dot('stop')}紅色：只做盒內觀察`,
+   before:()=>{ensureHome(); curLesson='04'; applyHighlight();}},
+  {sel:'#uvbtn', title:'課堂驚喜：紫外燈',
+   text:'按下去整個架子會關燈，兩隻蠍子會發出藍綠色螢光，可以先預習課堂上的效果。',
+   before:()=>{ensureHome();}},
+  {sel:'#mSide', title:'這是牠的備課圖鑑',
+   text:'插圖、名字和上手等級都在這一頁。最下面的「註」會說明這份資料是公司原本的指南，還是待審閱的新草稿。',
+   before:()=>ensureModal('profile')},
+  {sel:'#mTabs', title:'六條書籤＝六章內容',
+   text:'小檔案、飼養重點、觀察重點、安全提醒、知識大挑戰、搭配課程。點書籤就翻到那一章；用手機時，在內容上左右滑也能換。',
+   before:()=>ensureModal('profile')},
+  {sel:'#chk', title:'出門前：上課前檢查',
+   text:'食物、濕度、盒蓋……出門上課前逐項打勾。勾選會記在這台裝置上，下次打開還在。',
+   before:()=>ensureModal('care')},
+  {sel:'.quiz .q', title:'知識大挑戰：直接拿來帶',
+   text:'熱身時老師唸題目、大家在頭上比 O 或 X，討論完再按「揭曉答案」看解說。',
+   before:()=>ensureModal('quiz')},
+  {sel:'.nav2', title:'翻到下一隻',
+   text:'用「上一隻／下一隻」換昆蟲，會停在同一條書籤，方便一隻一隻對照。電腦上也可以按鍵盤左右鍵。',
+   before:()=>ensureModal('quiz')},
+  {sel:'.viewtabs [data-view="workshop"]', title:'手作工坊：學做手作教材',
+   text:'拿到哪包積木，就選哪個盒子。11 款積木都可以清點零件、播放組裝動畫，或切成投影讓孩子跟著做。',
+   before:()=>{ensureHome(); setView('shelf',true);}},
+  {center:true, title:'準備好了！',
+   text:'之後想再看一次，按上方的「使用說明」就可以。祝上課順利！',
+   before:()=>{ensureHome();}}
+];
+
+let tourI=-1, tourSaved=null, tourEls=null;
+function startTour(){
+  if(tourI>=0) return;
+  tourSaved={lesson:curLesson, filter:curFilter, view:document.body.dataset.view, uv:document.body.classList.contains('uv')};
+  if(tourSaved.uv) $('#uvbtn').click();
+  const catchEl=document.createElement('div'); catchEl.className='tour-catch';
+  const spot=document.createElement('div'); spot.className='tour-spot';
+  const tip=document.createElement('div'); tip.className='tour-tip'; tip.setAttribute('role','dialog'); tip.setAttribute('aria-live','polite');
+  document.body.append(catchEl,spot,tip);
+  tourEls={catchEl,spot,tip};
+  window.addEventListener('resize',placeTour); window.addEventListener('scroll',placeTour,true);
+  document.addEventListener('keydown',tourKeys,true);
+  goTour(0);
+}
+function endTour(){
+  if(tourI<0) return;
+  tourI=-1;
+  try{localStorage.setItem(TOUR_KEY,'1');}catch(e){}
+  tourDoneThisVisit=true;
+  window.removeEventListener('resize',placeTour); window.removeEventListener('scroll',placeTour,true);
+  document.removeEventListener('keydown',tourKeys,true);
+  Object.values(tourEls).forEach(e=>e.remove()); tourEls=null;
+  ensureHome();
+  curLesson=tourSaved.lesson; curFilter=tourSaved.filter; applyHighlight();
+  setView(tourSaved.view,true);
+  if(tourSaved.uv!==document.body.classList.contains('uv')) $('#uvbtn').click();
+  $('#helpbtn').focus();
+}
+function tourKeys(e){
+  if(tourI<0) return;
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();endTour();}
+  else if(e.key==='ArrowRight'||e.key==='Enter'){e.preventDefault();e.stopPropagation();nextTour();}
+  else if(e.key==='ArrowLeft'){e.preventDefault();e.stopPropagation();if(tourI>0)goTour(tourI-1);}
+}
+function nextTour(){ tourI>=TOUR.length-1 ? endTour() : goTour(tourI+1); }
+function goTour(i){
+  tourI=i; const st=TOUR[i], {tip,spot}=tourEls;
+  st.before && st.before();
+  const n=TOUR.length, last=i===n-1;
+  tip.className='tour-tip'+(st.center?' big':'');
+  tip.innerHTML=`${st.hero?`<div class="tour-hero">${beetle({horn:'rhino',ely:'#5a2e1b',pro:'#4a2516',head:'#4a2516',hornC:'#3a1c10',edge:'#2a140a'})}</div>`:''}
+    ${!st.center?`<div class="tt-step">${i} / ${n-2}</div>`:''}
+    <h4>${st.title}</h4><p>${st.text}</p>
+    <div class="tt-actions">
+      ${!last?`<button class="tt-skip">${i===0?'先不用':'略過導覽'}</button>`:''}<span class="sp"></span>
+      ${i>0&&!st.center?'<button class="tt-prev">上一步</button>':''}
+      <button class="tt-next">${i===0?'開始導覽':last?'開始備課':'下一步'}</button>
+    </div>
+    <div class="tt-dots">${TOUR.map((_,k)=>`<i class="${k===i?'on':k<i?'done':''}"></i>`).join('')}</div>`;
+  tip.querySelector('.tt-next').onclick=nextTour;
+  const sk=tip.querySelector('.tt-skip'); if(sk) sk.onclick=endTour;
+  const pv=tip.querySelector('.tt-prev'); if(pv) pv.onclick=()=>goTour(i-1);
+  spot.classList.toggle('center',!!st.center);
+  tip.style.opacity='0';
+  if(!st.center){
+    const t=$(st.sel);
+    if(t){
+      const inModal=!!t.closest('#modal');
+      if(!inModal || t.closest('.content')) t.scrollIntoView({block:'center',behavior:'smooth'});
+    }
+  }
+  setTimeout(()=>{placeTour(); tip.style.opacity='1'; tip.querySelector('.tt-next').focus({preventScroll:true});}, st.center?60:480);
+}
+function placeTour(){
+  if(tourI<0||!tourEls) return;
+  const st=TOUR[tourI], {tip,spot}=tourEls, vw=window.innerWidth, vh=window.innerHeight, gap=14, pad=8;
+  if(st.center){
+    tip.style.left=Math.max(12,(vw-tip.offsetWidth)/2)+'px';
+    tip.style.top=Math.max(12,(vh-tip.offsetHeight)/2)+'px';
+    return;
+  }
+  const t=$(st.sel); if(!t) return;
+  const r=t.getBoundingClientRect();
+  const top=Math.max(4,r.top-pad), left=Math.max(4,r.left-pad);
+  const bottom=Math.min(vh-4,r.bottom+pad), right=Math.min(vw-4,r.right+pad);
+  Object.assign(spot.style,{top:top+'px',left:left+'px',width:(right-left)+'px',height:(bottom-top)+'px'});
+  const tw=tip.offsetWidth, th=tip.offsetHeight;
+  let x=Math.min(Math.max(12,(left+right)/2-tw/2),vw-tw-12), y;
+  if(vh-bottom>=th+gap+12) y=bottom+gap;
+  else if(top>=th+gap+12) y=top-gap-th;
+  else if(vw-right>=tw+gap+12){ x=right+gap; y=Math.min(Math.max(12,(top+bottom)/2-th/2),vh-th-12); }
+  else if(left>=tw+gap+12){ x=left-gap-tw; y=Math.min(Math.max(12,(top+bottom)/2-th/2),vh-th-12); }
+  else y=vh-th-12;
+  tip.style.left=x+'px'; tip.style.top=y+'px';
+}
+let tourDoneThisVisit=false;
+$('#helpbtn').onclick=startTour;
+(function(){let seen=false;try{seen=!!localStorage.getItem(TOUR_KEY);}catch(e){}
+  if(!seen) setTimeout(()=>{
+    const onShelf=document.body.dataset.view==='shelf';
+    if(!tourDoneThisVisit && onShelf && !curLesson && curFilter==='all' && !$('#modal').classList.contains('open') && !$('#kitModal').classList.contains('open')) startTour();
+  },700);
+})();
+
+</script>
+<script type="module">
+
+/* =========================================================
+   積木 3D 組裝檢視器（昆蟲積木 11 款）— three.js r160 隨網頁提供
+   ========================================================= */
+let runtimePromise;
+function libs(){
+  if(!runtimePromise){
+    runtimePromise=new Promise((resolve,reject)=>{
+      const script=document.createElement('script');
+      script.src='insect-shelf/vendor/three-r160.min.js';
+      script.onload=()=>resolve(window.InsectShelfThree160);
+      script.onerror=()=>{runtimePromise=null;script.remove();reject(new Error('3D runtime unavailable'));};
+      document.head.appendChild(script);
+    });
+  }
+  return runtimePromise;
+}
+const COL={y:0xf2c230,o:0xc0612b,b:0x6e3f22,bd:0x4e2a16,k:0x1f1b18,w:0xfbfbf6};
+
+function kit(T,RB){
+  const mat=c=>new T.MeshStandardMaterial({color:c,roughness:.42,metalness:0});
+  const studGeo=new T.CylinderGeometry(.24,.24,.17,28);
+  const stud=(g,m,x,y,z)=>{const s=new T.Mesh(studGeo,m);s.position.set(x,y+.085,z);g.add(s);};
+  const studX=(g,m,x,y,z,dir)=>{const s=new T.Mesh(studGeo,m);s.rotation.z=-Math.PI/2*dir;s.position.set(x+.085*dir,y,z);g.add(s);};
+  const box=(x0,x1,y0,y1,z0,z1,c,studs)=>{const g=new T.Group(),m=mat(c);
+    const mesh=new T.Mesh(new RB(x1-x0-.03,y1-y0-.015,z1-z0-.03,2,.035),m);mesh.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);g.add(mesh);
+    (studs||[]).forEach(([x,z])=>stud(g,m,x,y1,z));return g;};
+  const prism=(pts,z0,z1,c,studs,sy)=>{const g=new T.Group(),m=mat(c);
+    const sh=new T.Shape(pts.map(p=>new T.Vector2(p[0],p[1])));
+    const geo=new T.ExtrudeGeometry(sh,{depth:z1-z0-.06,bevelEnabled:true,bevelThickness:.02,bevelSize:.015,bevelSegments:2});geo.translate(0,0,z0+.03);
+    g.add(new T.Mesh(geo,m));(studs||[]).forEach(([x,z])=>stud(g,m,x,sy,z));return g;};
+  const cylAlong=(a,b,r,m)=>{const d=new T.Vector3().subVectors(b,a),len=d.length();const c=new T.Mesh(new T.CylinderGeometry(r,r,len,16),m);
+    c.position.copy(a).addScaledVector(d,.5);c.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());return c;};
+  const ball=(p,r,m)=>{const b=new T.Mesh(new T.SphereGeometry(r,18,14),m);b.position.copy(p);return b;};
+  const eyeTex=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');
+    x.fillStyle='#fbfbf6';x.fillRect(0,0,256,256);x.fillStyle='#1b1714';x.beginPath();x.arc(150,118,62,0,Math.PI*2);x.fill();
+    x.fillStyle='#fff';x.beginPath();x.arc(170,96,18,0,Math.PI*2);x.fill();const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t;})();
+  const eye=(x,y,z)=>{const g=new T.Group(),side=mat(COL.w);const top=new T.MeshStandardMaterial({map:eyeTex,roughness:.3});
+    const c=new T.Mesh(new T.CylinderGeometry(.42,.42,.16,40),[side,top,side]);c.rotation.z=-Math.PI/2;c.position.set(x,y,z);g.add(c);return g;};
+  const V=(x,y,z)=>new T.Vector3(x,y,z);
+  const eyeD=(x,y,z,dir)=>{const g=new T.Group(),side=mat(COL.w);const top=new T.MeshStandardMaterial({map:eyeTex,roughness:.3});
+    const c=new T.Mesh(new T.CylinderGeometry(.4,.4,.16,40),[side,top,side]);
+    if(dir==='x')c.rotation.z=-Math.PI/2;else if(dir==='z')c.rotation.x=Math.PI/2;else if(dir==='-z')c.rotation.x=-Math.PI/2;
+    c.position.set(x,y,z);g.add(c);return g;};
+  const leg=(H,K,F,c,r=.09,foot=true)=>{const g=new T.Group(),m=mat(c);g.add(cylAlong(H,K,r,m));g.add(cylAlong(K,F,r*.9,m));g.add(ball(K,r*1.45,m));g.add(ball(H,r*1.45,m));
+    if(foot){const ft=new T.Mesh(new RB(.36,.1,.24,2,.03),m);ft.position.set(F.x,Math.max(.05,F.y),F.z);g.add(ft);}else g.add(ball(F,r*1.2,m));return g;};
+  const flat=(pts,th,c,sd,o={})=>{const sh=new T.Shape(pts.map(p=>new T.Vector2(p[0],p[1])));
+    if(o.hole){const h=new T.Path();h.absarc(o.hole[0],o.hole[1],o.hole[2],0,Math.PI*2,true);sh.holes.push(h);}
+    const geo=new T.ExtrudeGeometry(sh,{depth:th,bevelEnabled:true,bevelThickness:.015,bevelSize:.015,bevelSegments:1,curveSegments:20});
+    if(sd>0){geo.rotateX(Math.PI/2);geo.translate(0,th,0);}else geo.rotateX(-Math.PI/2);
+    const y0=o.y0||0;if(y0)geo.translate(0,y0,0);
+    const m=o.mat||mat(c);const inner=new T.Group();inner.add(new T.Mesh(geo,m));
+    (o.studs||[]).forEach(([u,v])=>stud(inner,m,u,th+y0,sd*v));
+    inner.rotation.order='YXZ';inner.rotation.y=sd*(o.sweep||0)*Math.PI/180;inner.rotation.x=-sd*(o.lift||0)*Math.PI/180;
+    inner.position.set(...(o.at||[0,0,0]));const g=new T.Group();g.add(inner);return g;};
+  const cylX=(x0,x1,y,z,r,c,o={})=>{const g=new T.Group(),m=o.mat||mat(c);const cy=new T.Mesh(new T.CylinderGeometry(o.rTop??r,o.rBot??r,Math.abs(x1-x0)-.02,28),m);
+    cy.rotation.z=-Math.PI/2;cy.position.set((x0+x1)/2,y,z);g.add(cy);if(o.stud)studX(g,m,Math.max(x0,x1),y,z,1);return g;};
+  const cylY=(x,y0,y1,z,r,c,o={})=>{const g=new T.Group(),m=o.mat||mat(c);const cy=new T.Mesh(new T.CylinderGeometry(o.rTop??r,o.rBot??r,y1-y0-.015,28),m);
+    cy.position.set(x,(y0+y1)/2,z);g.add(cy);if(o.stud!==false)stud(g,m,x,y1,z);return g;};
+  const barY=(g,m,x,y0,y1,z,sd)=>{const zz=z+sd*.17;g.add(cylAlong(V(x,y0,zz),V(x,y1,zz),.07,m));[y0+.06,y1-.06].forEach(y=>g.add(cylAlong(V(x,y,z),V(x,y,zz),.055,m)));};
+  const barX=(g,m,x0,x1,y,z,sd)=>{const zz=z+sd*.17;g.add(cylAlong(V(x0,y,zz),V(x1,y,zz),.07,m));[x0+.08,x1-.08].forEach(x=>g.add(cylAlong(V(x,y,z),V(x,y,zz),.055,m)));};
+  const barZ=(g,m,x,y,z0,z1,y1)=>{g.add(cylAlong(V(x,y,z0),V(x,y,z1),.07,m));[z0+.15,z1-.15].forEach(z=>g.add(cylAlong(V(x,y,z),V(x,y1,z),.055,m)));};
+  const ring=(g,m,p,rx,ry,rz,r=.17)=>{const t=new T.Mesh(new T.TorusGeometry(r,.055,12,28,Math.PI*1.55),m);t.position.copy(p);t.rotation.set(rx||0,ry||0,rz||0);g.add(t);};
+  const shadowify=o=>{o.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true;}});return o;};
+  return {mat,studGeo,stud,studX,box,prism,cylAlong,ball,eye,shadowify,V,eyeD,leg,flat,cylX,cylY,barY,barX,barZ,ring};
+}
+function buildSnail(T,RB){
+  const P={};
+  const {mat,studGeo,stud,box,prism,cylAlong,shadowify}=kit(T,RB);
+  // ① 黃 2×2 倒斜面磚（頭的底座）
+  P[1]=prism([[1,.4],[2.55,.4],[3,.95],[3,1.6],[1,1.6]],-1,1,COL.y,[[1.5,-.5],[1.5,.5],[2.5,-.5],[2.5,.5]],1.6);
+  // ② 黃 1×2 平板（頭頂後排）
+  P[2]=box(1,2,1.6,2,-1,1,COL.y,[[1.5,-.5],[1.5,.5]]);
+  // ③ 黃 1×2 側邊凸點平板（頭頂前排，側邊凸點朝前）
+  P[3]=box(2,3,1.6,2,-1,1,COL.y,[[2.5,-.5],[2.5,.5]]);
+  [-.5,.5].forEach(z=>{const s=new T.Mesh(studGeo,P[3].children[0].material);s.rotation.z=-Math.PI/2;s.position.set(3.07,1.8,z);P[3].add(s);});
+  // ④⑤ 深橘 1×2 平板（腳）
+  P[4]=box(2,3,0,.4,-1,1,COL.o,[[2.5,-.5],[2.5,.5]]);
+  P[5]=box(1,2,0,.4,-1,1,COL.o,[[1.5,-.5],[1.5,.5]]);
+  // ⑥ 深橘 斜面磚（背）
+  P[6]=prism([[0,0],[1,0],[1,1.2],[0,.45]],-1,1,COL.o);
+  // ⑦ 黃 1×2 平板（尾巴底板）
+  P[7]=box(-2,0,0,.4,-.5,.5,COL.y,[[-1.5,0],[-.5,0]]);
+  // ⑧ 黃 1×2 跳板（中間一顆凸點）
+  P[8]=box(-1.5,0,.4,.8,-.5,.5,COL.y,[[-.75,0]]);
+  // ⑨ 黃 1×1 夾子平板
+  P[9]=box(-1.25,-.25,.8,1.2,-.5,.5,COL.y);
+  {const m=P[9].children[0].material;const clip=new T.Mesh(new T.TorusGeometry(.16,.055,12,28,Math.PI*1.55),m);clip.position.set(-.6,1.4,0);clip.rotation.z=-Math.PI*.22;P[9].add(clip);
+   const stem=new T.Mesh(new T.BoxGeometry(.12,.12,.16),m);stem.position.set(-.6,1.22,0);P[9].add(stem);}
+  // ⑩ 黃 1×1 斜面（尾巴尖）
+  P[10]=prism([[-2,.4],[-1.5,.4],[-1.5,1],[-2,.55]],-.5,.5,COL.y);
+  // ⑪⑫ 咖啡 半圓殼 ×2（中心 0,2.25,0，半徑 .95）
+  const SC=new T.Vector3(0,2.25,0),SR=.95;
+  const half=side=>{const g=new T.Group(),m=mat(COL.b);
+    const geo=new T.SphereGeometry(SR,40,28,side>0?0:Math.PI,Math.PI);const s=new T.Mesh(geo,m);s.position.copy(SC);g.add(s);
+    const cap=new T.Mesh(new T.CircleGeometry(SR,40),new T.MeshStandardMaterial({color:COL.bd,roughness:.6,side:T.DoubleSide}));cap.position.copy(SC);g.add(cap);
+    const pts=[];for(let i=0;i<=120;i++){const t=i/120,a=t*Math.PI*4.2,r=.08+.78*t;const x=r*Math.cos(a)*SR,y=r*Math.sin(a)*SR,zz=Math.sqrt(Math.max(0,SR*SR-x*x-y*y))+.012;pts.push(new T.Vector3(SC.x+x,SC.y+y,side*zz));}
+    g.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),160,.045,8,false),mat(COL.bd)));return g;};
+  P[11]=half(1); P[12]=half(-1);
+  // ⑬ 咖啡 連接棒（藏在殼中間）
+  P[13]=new T.Group();{const m=mat(COL.bd);const c=new T.Mesh(new T.CylinderGeometry(.13,.13,2.0,18),m);c.rotation.x=Math.PI/2;c.position.copy(SC);P[13].add(c);}
+  // ⑭ 咖啡 棒子平板（殼底下，卡進夾子）
+  P[14]=new T.Group();{const m=mat(COL.b);const blk=new T.Mesh(new RB(.42,.3,.5,2,.03),m);blk.position.set(-.38,1.42,0);P[14].add(blk);
+    P[14].add(cylAlong(new T.Vector3(-.6,1.4,-.38),new T.Vector3(-.6,1.4,.38),.055,m));}
+  // ⑮⑯ 黃 圓頂 ×2
+  const dome=z=>{const g=new T.Group(),m=mat(COL.y);const c=new T.Mesh(new T.CylinderGeometry(.4,.4,.22,28),m);c.position.set(1.5,2.11,z);g.add(c);
+    const h=new T.Mesh(new T.SphereGeometry(.4,28,14,0,Math.PI*2,0,Math.PI/2),m);h.position.set(1.5,2.22,z);g.add(h);return g;};
+  P[15]=dome(-.5);P[16]=dome(.5);
+  // ⑰⑱ 黑 觸角 ×2
+  const ant=z=>{const g=new T.Group(),m=mat(COL.k);const a=new T.Vector3(1.5,2.5,z),b=new T.Vector3(1.55,3.45,z*1.3);g.add(cylAlong(a,b,.055,m));
+    const k=new T.Mesh(new T.SphereGeometry(.12,16,12),m);k.position.copy(b);g.add(k);return g;};
+  P[17]=ant(-.5);P[18]=ant(.5);
+  // ⑲⑳ 眼睛 ×2
+  const {eye}=kit(T,RB);P[19]=eye(3.1,1.8,-.48);P[20]=eye(3.1,1.8,.48);
+  Object.values(P).forEach(shadowify);
+  return P;
+}
+
+
+function buildMantis(T,RB){
+  const P={};const {mat,studGeo,stud,studX,box,prism,cylAlong,ball,eye,shadowify}=kit(T,RB);
+  const LG=0x8cc63f, DG=0x3f7a2a, WH=0xf4f1e8, BK=COL.k;
+  const plateRot=(len,ang,pivot,z,c,studsN)=>{const g=new T.Group(),m=mat(c);const mesh=new T.Mesh(new RB(len,.38,.9,2,.035),m);
+    const a=ang*Math.PI/180;mesh.position.set(pivot.x+Math.cos(a)*len/2,pivot.y+Math.sin(a)*len/2,z);mesh.rotation.z=a;g.add(mesh);
+    for(let i=0;i<(studsN||0);i++){const s=new T.Mesh(studGeo,m);const d=len*(i+1)/((studsN||0)+1);s.position.set(pivot.x+Math.cos(a)*d-Math.sin(a)*.27,pivot.y+Math.sin(a)*d+Math.cos(a)*.27,z);s.rotation.z=a;g.add(s);}
+    return {g,end:new T.Vector3(pivot.x+Math.cos(a)*len,pivot.y+Math.sin(a)*len,z)};};
+  // 1：胸部底板與腳關節
+  const sideKnobPlate=(z0,z1,dir)=>{const g=box(0,2,1.7,2.1,z0,z1,LG,[[.5,(z0+z1)/2],[1.5,(z0+z1)/2]]);const m=g.children[0].material;
+    [.5,1.5].forEach(x=>g.add(cylAlong(new T.Vector3(x,1.9,dir*.95),new T.Vector3(x,1.9,dir*1.22),.17,m)));return g;};
+  P[1]=sideKnobPlate(-1,0,-1);P[2]=sideKnobPlate(0,1,1);
+  const disc=(x,z)=>{const g=new T.Group(),m=mat(LG);const c=new T.Mesh(new T.CylinderGeometry(.42,.42,.24,28),m);c.rotation.x=Math.PI/2;c.position.set(x,1.9,z);g.add(c);
+    const s=new T.Mesh(studGeo,m);s.rotation.x=Math.PI/2*(z>0?1:-1);s.position.set(x,1.9,z+(z>0?.2:-.2));g.add(s);return g;};
+  P[3]=disc(.5,-1.34);P[4]=disc(1.5,-1.34);P[5]=disc(.5,1.34);P[6]=disc(1.5,1.34);
+  // 2：胸部
+  const handlePlate=(x0,x1)=>{const g=box(x0,x1,2.1,2.5,-1,1,DG,[[x0+.5,-.5],[x0+.5,.5]]);const m=g.children[0].material;
+    [-1,1].forEach(sd=>{g.add(cylAlong(new T.Vector3(x0+.15,2.3,sd*1.13),new T.Vector3(x1-.15,2.3,sd*1.13),.07,m));
+      [x0+.2,x1-.2].forEach(x=>g.add(cylAlong(new T.Vector3(x,2.3,sd*.98),new T.Vector3(x,2.3,sd*1.13),.06,m)));});return g;};
+  P[7]=handlePlate(0,1);P[8]=handlePlate(1,2);
+  P[9]=box(1,2,2.5,3.7,-.5,.5,LG,[[1.5,0]]);studX(P[9],P[9].children[0].material,2,3.15,0,1);
+  const ballPlate=(z0,z1,dir)=>{const g=box(0,1,2.5,2.9,z0,z1,DG,[[.5,(z0+z1)/2]]);const m=g.children[0].material;
+    g.add(cylAlong(new T.Vector3(.5,2.7,dir*.95),new T.Vector3(.5,2.7,dir*1.15),.07,m));g.add(ball(new T.Vector3(.5,2.7,dir*1.22),.2,m));return g;};
+  P[10]=ballPlate(-1,0,-1);P[11]=ballPlate(0,1,1);
+  P[12]=box(0,1,2.9,3.3,-1,1,DG,[[.5,-.5],[.5,.5]]);
+  P[13]=box(-1,0,2.1,2.5,-1,1,DG,[[-.5,-.5],[-.5,.5]]);
+  // 3：脖子與腹部
+  P[14]=box(2,2.4,2.65,4.65,-.5,.5,LG);{const m=P[14].children[0].material;const r=new T.Mesh(new T.TorusGeometry(.19,.06,12,28,Math.PI*1.6),m);r.position.set(2.2,4.95,0);r.rotation.z=Math.PI*.7;P[14].add(r);}
+  P[15]=box(-3,-1,2.1,2.5,-.5,.5,LG,[[-2.5,0]]);
+  P[16]=prism([[-4,2.1],[-3,2.1],[-3,2.5],[-4,2.22]],-.5,.5,LG);
+  P[17]=box(-2,-1,2.5,2.9,-.5,.5,LG,[[-1.5,0]]);
+  // 4：頭
+  P[19]=box(2.4,2.8,4.45,5.55,-1,1,LG);{const m=P[19].children[0].material;P[19].add(cylAlong(new T.Vector3(2.42,4.95,0),new T.Vector3(2.25,4.95,0),.07,m));P[19].add(ball(new T.Vector3(2.2,4.95,0),.17,m));}
+  P[18]=box(2.8,3.2,4.45,5.55,-1,1,LG);
+  P[20]=box(3.2,3.6,4.45,5.55,-1,1,LG);[-.5,.5].forEach(z=>studX(P[20],P[20].children[0].material,3.6,5,z,1));
+  P[21]=eye(3.72,5,-.48);P[22]=eye(3.72,5,.48);
+  // 5：前腳（鐮刀）
+  const arms={};[-1,1].forEach(sd=>{const z=sd*1.5;const pv=new T.Vector3(1.6,2.5,z);
+    const up=plateRot(1.9,40,pv,z,LG,2);const fo=plateRot(1.8,-70,up.end,z,LG,2);arms[sd]={up,fo};
+    const rg=new T.Mesh(new T.TorusGeometry(.15,.05,10,24),up.g.children[0].material);rg.position.copy(pv);rg.rotation.y=Math.PI/2;up.g.add(rg);});
+  P[23]=arms[-1].up.g;P[24]=arms[1].up.g;P[25]=arms[-1].fo.g;P[26]=arms[1].fo.g;
+  const claw=sd=>{const g=new T.Group(),m=mat(WH);const sh=new T.Shape();sh.moveTo(0,.12);sh.quadraticCurveTo(.2,-.95,-1.1,-.6);sh.quadraticCurveTo(-.25,-.48,-.14,.12);sh.lineTo(0,.12);
+    const geo=new T.ExtrudeGeometry(sh,{depth:.14,bevelEnabled:true,bevelThickness:.02,bevelSize:.02,bevelSegments:2});geo.translate(0,0,-.07);
+    const mesh=new T.Mesh(geo,m);const e=arms[sd].fo.end;mesh.position.set(e.x,e.y,e.z);mesh.rotation.z=.15;g.add(mesh);return g;};
+  P[27]=claw(-1);P[28]=claw(1);
+  // 6：四隻腳
+  const leg=(x,sd,dx)=>{const g=new T.Group(),m=mat(BK);const H=new T.Vector3(x,1.9,sd*1.5),K=new T.Vector3(x+dx,2.35,sd*2.25),F=new T.Vector3(x+dx*1.7,.06,sd*2.6);
+    g.add(cylAlong(H,K,.11,m));g.add(cylAlong(K,F,.1,m));g.add(ball(K,.15,m));g.add(ball(H,.15,m));
+    const ft=new T.Mesh(new RB(.42,.1,.3,2,.03),m);ft.position.copy(F);ft.position.y=.05;g.add(ft);return g;};
+  P[29]=leg(1.5,-1,.45);P[30]=leg(1.5,1,.45);P[31]=leg(.5,-1,-.65);P[32]=leg(.5,1,-.65);
+  Object.values(P).forEach(shadowify);return P;
+}
+function segZ(T,RB,mat,pivot,ang,len,c,w=.8,h=.42){const g=new T.Group(),m=mat(c);const a=ang*Math.PI/180;const mesh=new T.Mesh(new RB(len,h,w,2,.04),m);
+  mesh.position.set(pivot.x+Math.cos(a)*len/2,pivot.y+Math.sin(a)*len/2,pivot.z);mesh.rotation.z=a;g.add(mesh);
+  return {g,m,end:new T.Vector3(pivot.x+Math.cos(a)*len,pivot.y+Math.sin(a)*len,pivot.z)};}
+function buildRhino(T,RB){
+  const P={};const K=kit(T,RB);const {mat,studGeo,stud,studX,box,prism,cylAlong,ball,eyeD,leg,cylX,barX,ring,V,shadowify}=K;
+  const TAN=0xd8c08a,DGR=0x56585c,BK=COL.k,RBR=0x8e3a1e,BR=0x5a321d;
+  const tanBar=(z0,z1,sd)=>{const g=box(-1,1,1.6,2,z0,z1,TAN,[[-.5,(z0+z1)/2],[.5,(z0+z1)/2]]);barX(g,g.children[0].material,-.9,.9,1.8,sd>0?z1:z0,sd);return g;};
+  P[1]=tanBar(-1,0,-1);P[2]=tanBar(0,1,1);
+  P[3]=box(-1,1,2,2.4,-1,1,DGR,[[-.5,-.5],[-.5,.5],[.5,-.5],[.5,.5]]);
+  P[4]=box(1,2,1.6,2,-1,1,DGR,[[1.5,-.5],[1.5,.5]]);
+  P[5]=box(1,2,.6,1.6,-.5,.5,TAN);{const m=P[5].children[0].material;studX(P[5],m,2,1.1,0,1);
+    [-1,1].forEach(sd=>{const s=new T.Mesh(studGeo,m);s.rotation.x=sd*Math.PI/2;s.position.set(1.5,1.1,sd*.585);P[5].add(s);});}
+  P[6]=new T.Group();{const m=mat(DGR);const a=V(1.7,.62,0),b=V(2.25,.35,0);P[6].add(cylAlong(a,b,.08,m));[-1,1].forEach(sd=>P[6].add(cylAlong(b,V(2.7,.3,sd*.3),.07,m)));}
+  P[7]=cylX(2.0,2.22,1.1,0,.4,TAN);
+  P[8]=eyeD(1.5,1.1,-.67,'-z');P[9]=eyeD(1.5,1.1,.67,'z');
+  P[10]=cylX(2.22,2.44,1.1,0,.38,TAN);ring(P[10],P[10].children[0].material,V(2.6,1.1,0),0,Math.PI/2,0,.16);
+  P[11]=new T.Group();{const m=mat(BK);P[11].add(cylAlong(V(2.62,1.1,0),V(2.95,1.75,0),.14,m));const b=new T.Mesh(new RB(.4,.4,.46,2,.04),m);b.position.set(3.0,1.85,0);P[11].add(b);}
+  P[12]=new T.Group();{const m=mat(BK);const a=V(3.05,2.0,0),b=V(3.7,3.15,0);P[12].add(cylAlong(a,b,.12,m));P[12].add(ball(b,.13,m));[-1,1].forEach(sd=>P[12].add(cylAlong(b,V(3.95,3.6,sd*.24),.08,m)));}
+  P[13]=box(1,2,2,3.2,-.5,.5,RBR,[[1.5,0]]);
+  P[14]=box(-1,1,2.4,2.8,-1,1,BR,[[-.5,-.5],[-.5,.5],[.5,-.5],[.5,.5]]);
+  {const pts=[[1,2.8],[1,3.45]];for(let i=1;i<=14;i++){const t=i/14;pts.push([1-2.3*t,2.8+.65*Math.cos(t*Math.PI/2)]);}P[15]=prism(pts,-1.02,1.02,BR);}
+  [[16,.5,-1,.45],[17,.5,1,.45],[18,-.5,-1,-.8],[19,-.5,1,-.8]].forEach(([id,x,sd,dx])=>P[id]=leg(V(x,1.8,sd*1.2),V(x+dx*.6,2.25,sd*1.95),V(x+dx,.06,sd*2.4),BK,.1));
+  [[20,-1],[21,1]].forEach(([id,sd])=>P[id]=leg(V(1.6,.75,sd*.45),V(2.0,.62,sd*.95),V(2.3,.06,sd*1.2),BK,.08));
+  Object.values(P).forEach(shadowify);return P;
+}
+function buildGrass(T,RB){
+  const P={};const K=kit(T,RB);const {mat,box,prism,cylAlong,ball,eyeD,leg,ring,V,shadowify}=K;
+  const LG=0x86c540,DG=0x2f7a2b,TAN=0xd8c08a;
+  {const pts=[[1,2.0],[1,2.6]];for(let i=1;i<=16;i++){const t=i/16;pts.push([1-5*t,2.0+.6*(1-Math.pow(t,1.5))+.1*t]);}pts.push([-4,2.0]);P[1]=prism(pts,-.5,.5,LG);}
+  P[2]=box(1,2.1,1.2,1.6,-.5,.5,TAN,[[1.5,0]]);[-.28,.28].forEach(z=>ring(P[2],P[2].children[0].material,V(2.25,1.4,z),0,0,Math.PI/2,.15));
+  P[3]=box(-1,0,1.6,2.0,-.5,.5,DG,[[-.5,0]]);
+  P[4]=box(0,1,1.6,2.0,-.5,.5,DG,[[.5,0]]);
+  P[5]=box(-1,1,1.2,1.6,-.5,.5,DG,[[-.5,0],[.5,0]]);
+  const side=sd=>box(-1,1,1.1,1.9,sd>0?.5:-.85,sd>0?.85:-.5,DG);
+  const legs=sd=>[leg(V(-.6,1.5,sd*.9),V(-1.5,3.0,sd*1.4),V(-2.7,.06,sd*1.7),TAN,.13),
+                  leg(V(.1,1.4,sd*.9),V(.4,2.0,sd*1.75),V(.3,.06,sd*2.25),TAN,.09),
+                  leg(V(.7,1.4,sd*.9),V(1.15,1.75,sd*1.4),V(1.5,.06,sd*1.7),TAN,.08)];
+  P[6]=side(-1);[P[7],P[8],P[9]]=legs(-1);
+  P[10]=side(1);[P[11],P[12],P[13]]=legs(1);
+  P[14]=box(2.2,3.2,1.0,2.2,-.5,.5,DG,[[2.7,0]]);
+  P[15]=eyeD(2.75,1.75,-.67,'-z');P[16]=eyeD(2.75,1.75,.67,'z');
+  const ant=sd=>{const g=new T.Group(),m=mat(TAN);const a=V(2.95,2.35,sd*.25),b=V(3.5,3.0,sd*.45),c=V(4.2,3.4,sd*.75);g.add(cylAlong(a,b,.07,m));g.add(cylAlong(b,c,.06,m));g.add(ball(b,.1,m));g.add(ball(c,.1,m));return g;};
+  P[17]=ant(-1);P[18]=ant(1);
+  const palp=sd=>{const g=new T.Group(),m=mat(TAN);g.add(cylAlong(V(3.1,1.15,sd*.25),V(3.55,.75,sd*.35),.07,m));g.add(ball(V(3.55,.75,sd*.35),.1,m));return g;};
+  P[19]=palp(-1);P[20]=palp(1);
+  Object.values(P).forEach(shadowify);return P;
+}
+function buildLady(T,RB){
+  const P={};const K=kit(T,RB);const {mat,stud,box,prism,cylAlong,ball,eyeD,leg,barY,studX,V,shadowify}=K;
+  const RD=0xd42a1f,BK=COL.k,Y0=.6,Y1=1.6;
+  const slab=(x0,x1,c,o={})=>{const g=box(x0,x1,Y0,Y1,-1,1,c);const m=g.children[0].material;[-.5,.5].forEach(z=>studX(g,m,x1,1.1,z,1));
+    if(o.bars)[-1,1].forEach(sd=>barY(g,m,(x0+x1)/2,Y0+.15,Y1-.15,sd,sd));return g;};
+  const tail=[[-2.25,.7],[-1.6,.6],[-1.6,1.6],[-2.0,1.5],[-2.3,1.1]];
+  P[2]=slab(-1.6,-1.2,BK);P[3]=prism(tail,-1,0,RD);P[4]=prism(tail,0,1,RD);P[1]=slab(-1.2,-.8,RD,{bars:1});
+  P[5]=slab(-.8,-.4,RD);{const m=P[5].children[0].material;const f=new T.Mesh(new RB(1.57,.39,1.97,2,.035),m);f.position.set(0,1.8,0);P[5].add(f);[[-.4,-.5],[-.4,.5],[.4,-.5],[.4,.5]].forEach(([x,z])=>stud(P[5],m,x,2.0,z));}
+  P[6]=slab(-.4,0,RD,{bars:1});
+  P[7]=slab(0,.4,BK);P[8]=slab(.4,.8,RD,{bars:1});
+  P[9]=slab(.8,1.2,BK,{bars:1});P[10]=eyeD(1.36,1.1,-.48,'x');P[11]=eyeD(1.36,1.1,.48,'x');
+  P[12]=new T.Group();{const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');x.fillStyle='#d42a1f';x.fillRect(0,0,512,512);
+    x.fillStyle='#1b1512';[[256,96,36],[150,168,42],[362,168,42],[104,300,34],[408,300,34],[180,410,38],[332,410,38]].forEach(([a,b,r])=>{x.beginPath();x.arc(a,b,r,0,Math.PI*2);x.fill();});x.fillRect(253,0,6,512);
+    const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;const side=mat(RD);const top=new T.MeshStandardMaterial({map:t,roughness:.35});
+    const d=new T.Mesh(new T.CylinderGeometry(1.8,1.8,.3,64),[side,top,side]);d.position.set(0,2.32,0);P[12].add(d);stud(P[12],side,0,2.47,0);}
+  const ant=sd=>{const g=new T.Group(),m=mat(BK);const a=V(1.0,1.25,sd*1.2),b=V(1.65,1.8,sd*1.5);g.add(cylAlong(a,b,.07,m));g.add(ball(b,.11,m));return g;};
+  P[13]=ant(-1);P[14]=ant(1);
+  [[-1.0,-.4],[-.2,0],[.6,.4]].forEach(([x,dx],i)=>[-1,1].forEach((sd,j)=>{P[15+i*2+j]=leg(V(x,1.1,sd*1.2),V(x+dx*.5,1.45,sd*1.75),V(x+dx,.06,sd*2.15),BK,.08);}));
+  Object.values(P).forEach(shadowify);return P;
+}
+function buildDragon(T,RB){
+  const P={};const K=kit(T,RB);const {mat,box,cylAlong,ball,eyeD,leg,flat,cylX,cylY,barX,ring,V,studX,shadowify}=K;
+  const LB=0x7fa9dc,DG=0x2c6a35,LG=0xa8d84b,BK=COL.k,YE=0xf2cf2e;
+  const handle=(z0,z1,sd)=>{const g=box(-1,1,1.6,2,z0,z1,LB,[[-.5,(z0+z1)/2],[.5,(z0+z1)/2]]);barX(g,g.children[0].material,-.95,.95,1.8,sd>0?z1:z0,sd);return g;};
+  const clipP=(x0,z0,z1,sd)=>{const g=box(x0,x0+1,2,2.4,z0,z1,LG,[[x0+.5,(z0+z1)/2]]);ring(g,g.children[0].material,V(x0+.5,2.2,sd*1.12),Math.PI/2,0,0,.15);return g;};
+  const legs=sd=>[-.6,0,.6].map(x=>leg(V(x,1.8,sd*1.2),V(x+.3,2.05,sd*1.7),V(x+.65,.06,sd*1.95),BK,.08));
+  P[1]=handle(-1,0,-1);P[2]=cylY(-.6,2.4,3.2,0,.42,DG);P[3]=cylY(.1,2.4,3.2,0,.42,DG);
+  P[4]=clipP(-1,-1,0,-1);P[5]=clipP(0,-1,0,-1);[P[6],P[7],P[8]]=legs(-1);
+  P[9]=handle(0,1,1);P[10]=cylY(.8,2.4,3.2,0,.42,DG);
+  P[11]=box(-1.4,-1,1.6,2.4,-.5,.5,BK);studX(P[11],P[11].children[0].material,-1.4,2.0,0,-1);
+  P[12]=clipP(-1,0,1,1);P[13]=clipP(0,0,1,1);[P[14],P[15],P[16]]=legs(1);
+  P[17]=cylX(1.0,1.22,2.0,0,.42,YE);
+  P[18]=box(-1.8,-1.4,1.5,2.5,-.5,.5,BK);
+  P[19]=cylX(-3.0,-1.8,2.0,0,.4,DG);P[20]=cylX(-3.25,-3.0,2.0,0,.43,YE);P[21]=cylX(-4.45,-3.25,2.0,0,.4,DG);
+  P[22]=cylX(-4.7,-4.45,2.0,0,.43,LB);P[23]=cylX(-5.9,-4.7,2.0,0,.4,DG,{rBot:.14});
+  const wp=[[-.34,0],[.34,0],[.44,1.2],[.36,3.1],[0,3.55],[-.38,3.2],[-.44,1.2]];
+  const wing=(x,sd,sw)=>flat(wp,.12,YE,sd,{at:[x,2.25,sd*1.2],lift:6,sweep:sw});
+  P[24]=wing(.5,-1,16);P[25]=wing(.5,1,16);P[26]=wing(-.5,-1,-16);P[27]=wing(-.5,1,-16);
+  P[28]=box(1.22,2.0,1.6,2.45,-.55,.55,DG,[[1.6,0]]);
+  P[29]=eyeD(2.08,2.05,-.42,'x');P[30]=eyeD(2.08,2.05,.42,'x');
+  Object.values(P).forEach(shadowify);return P;
+}
+function buildMosq(T,RB){
+  const P={};const K=kit(T,RB);const {mat,box,cylAlong,ball,eyeD,leg,flat,barY,studX,ring,V,shadowify}=K;
+  const BK=0x2a2a2e,GR=0x8c8f94,Y0=.9,Y1=1.9;
+  const slab=(x0,x1,c,o={})=>{const g=box(x0,x1,Y0,Y1,-1,1,c);const m=g.children[0].material;[-.5,.5].forEach(z=>studX(g,m,x1,1.4,z,1));
+    if(o.bars)[-1,1].forEach(sd=>barY(g,m,(x0+x1)/2,Y0+.15,Y1-.15,sd,sd));return g;};
+  P[3]=slab(-2.0,-1.6,BK);P[3].add(cylAlong(V(-2.0,1.15,0),V(-2.45,1.05,0),.07,P[3].children[0].material));
+  P[2]=slab(-1.6,-.4,BK);P[1]=slab(-.4,0,BK,{bars:1});
+  P[4]=slab(0,.4,BK,{bars:1});P[6]=slab(.4,.8,GR);ring(P[6],P[6].children[0].material,V(.6,2.08,0),0,Math.PI/2,0,.15);P[5]=slab(.8,1.2,BK,{bars:1});
+  P[7]=slab(1.2,1.6,BK,{bars:1});P[8]=box(1.6,2.0,1.0,1.8,-.55,.55,BK);
+  P[9]=box(2.0,2.25,1.05,1.85,-.85,.85,BK);ring(P[9],P[9].children[0].material,V(2.3,1.2,0),0,Math.PI/2,0,.13);
+  P[10]=eyeD(2.33,1.55,-.42,'x');P[11]=eyeD(2.33,1.55,.42,'x');
+  const clip=sd=>{const g=new T.Group(),m=mat(BK);const b=new T.Mesh(new RB(.5,.16,.5,2,.03),m);b.position.set(1.4,1.98,sd*1.3);g.add(b);K.ring(g,m,V(1.4,1.78,sd*1.3),0,0,0,.13);return g;};
+  P[12]=clip(-1);P[13]=clip(1);
+  const wp=[[-.42,0],[.42,0],[.5,1.4],[.26,3.1],[-.22,3.0],[-.48,1.3]];
+  P[14]=flat(wp,.16,BK,-1,{at:[1.2,2.06,-1.3],lift:8,sweep:-64});P[15]=flat(wp,.16,BK,1,{at:[1.2,2.06,1.3],lift:8,sweep:-64});
+  P[16]=new T.Group();{const m=mat(BK);P[16].add(cylAlong(V(2.3,1.2,0),V(3.7,.8,0),.06,m));P[16].add(ball(V(3.7,.8,0),.08,m));}
+  [[-.2,-.9],[.2,-.1],[1.0,.8]].forEach(([x,dx],i)=>[-1,1].forEach((sd,j)=>{P[17+i*2+j]=leg(V(x,1.4,sd*1.2),V(x+dx*.5,2.15,sd*2.0),V(x+dx,.06,sd*2.7),BK,.07);}));
+  Object.values(P).forEach(shadowify);return P;
+}
+function buildBee(T,RB){
+  const P={};const K=kit(T,RB);const {mat,box,prism,cylAlong,ball,eyeD,leg,barZ,studX,ring,V,shadowify}=K;
+  const BK=0x232326,YE=0xf2cc28,GR=0xa9adb3,DGR=0x5a5d62,Y0=1.0,Y1=2.0;
+  const slab=(x0,x1,c,o={})=>{const g=box(x0,x1,Y0,Y1,-1,1,c);const m=g.children[0].material;[-.5,.5].forEach(z=>studX(g,m,x1,1.5,z,1));
+    if(o.bar)barZ(g,m,(x0+x1)/2,Y0-.17,-1.12,1.12,Y0);return g;};
+  P[2]=slab(-1.2,-.8,BK,{bar:1});P[6]=slab(-.8,-.4,YE);P[3]=slab(-.4,0,BK,{bar:1});
+  P[5]=slab(0,.4,GR);ring(P[5],P[5].children[0].material,V(.2,.84,0),0,Math.PI/2,0,.13);
+  P[4]=slab(.4,.8,BK,{bar:1});
+  P[1]=slab(.8,1.2,BK);[-1,1].forEach(sd=>{const r=new T.Mesh(new RB(.42,.26,.18,2,.03),P[1].children[0].material);r.position.set(1.0,2.1,sd*.88);P[1].add(r);});
+  P[7]=box(-1.6,-1.2,.8,2.2,-1,1,YE);[-.5,.5].forEach(z=>[1.15,1.85].forEach(y=>studX(P[7],P[7].children[0].material,-1.6,y,z,-1)));
+  P[8]=prism([[-1.6,.9],[-1.6,2.1],[-2.25,1.98],[-2.75,1.6],[-2.8,1.3],[-2.55,1.0],[-2.1,.9]],-.92,.92,0);
+  P[8].traverse(o=>{if(o.isMesh)o.material=new T.MeshStandardMaterial({color:0x8a8070,transparent:true,opacity:.55,roughness:.15});});
+  P[9]=box(-.8,.8,2.0,2.4,-.5,.5,BK,[[-.4,0],[.4,0]]);
+  P[10]=box(-.4,.4,2.4,2.62,-.45,.45,DGR);{const m=P[10].children[0].material;P[10].add(cylAlong(V(0,2.72,-1.3),V(0,2.72,1.3),.07,m));[-.3,.3].forEach(z=>P[10].add(cylAlong(V(0,2.6,z),V(0,2.72,z),.06,m)));}
+  const clip=sd=>{const g=new T.Group(),m=mat(BK);const b=new T.Mesh(new RB(.5,.5,.16,2,.03),m);b.position.set(0,3.02,sd*1.05);g.add(b);ring(g,m,V(0,2.72,sd*1.05),0,0,0,.13);return g;};
+  const grille=sd=>{const g=new T.Group(),m=mat(GR),inner=new T.Group();inner.add(new T.Mesh(new RB(.95,2.1,.16,2,.03),m));
+    const gm=mat(0x767a80);[-.22,.22].forEach(x=>{const gr=new T.Mesh(new T.BoxGeometry(.08,1.9,.04),gm);gr.position.set(x,0,sd*.09);inner.add(gr);});
+    inner.position.set(-.3,3.85,sd*1.32);inner.rotation.set(sd*.3,0,.75);g.add(inner);return g;};
+  P[11]=clip(-1);P[12]=clip(1);P[13]=grille(-1);P[14]=grille(1);
+  P[15]=box(1.2,1.6,1.1,1.9,-1,1,YE);[-.5,.5].forEach(z=>studX(P[15],P[15].children[0].material,1.6,1.5,z,1));
+  P[16]=box(1.6,2.0,1.0,2.0,-1,1,BK);P[17]=eyeD(2.08,1.5,-.48,'x');P[18]=eyeD(2.08,1.5,.48,'x');
+  const ant=sd=>{const g=new T.Group(),m=mat(YE);const a=V(1.85,2.0,sd*.6),b=V(2.3,2.55,sd*.8),c=V(2.75,2.75,sd*.95);g.add(cylAlong(a,b,.07,m));g.add(cylAlong(b,c,.06,m));g.add(ball(b,.1,m));g.add(ball(c,.1,m));return g;};
+  P[19]=ant(-1);P[20]=ant(1);
+  [21,22].forEach((id,j)=>{const sd=j?1:-1;P[id]=leg(V(-1,.83,sd*.85),V(-1.6,1.45,sd*1.75),V(-2.1,.06,sd*2.15),YE,.09);});
+  P[23]=new T.Group();{const m=mat(YE);const b=new T.Mesh(new RB(.3,.3,.3,2,.03),m);b.position.set(-2.88,1.3,0);P[23].add(b);const c=new T.Mesh(new T.ConeGeometry(.09,.5,12),m);c.rotation.z=Math.PI/2;c.position.set(-3.25,1.3,0);P[23].add(c);}
+  [[-.2,.1],[.6,.35]].forEach(([x,dx],i)=>[-1,1].forEach((sd,j)=>{P[24+i*2+j]=leg(V(x,.83,sd*.85),V(x+dx,1.25,sd*1.55),V(x+dx*1.8,.06,sd*1.85),YE,.075);}));
+  Object.values(P).forEach(shadowify);return P;
+}
+function buildButter(T,RB){
+  const P={};const K=kit(T,RB);const {mat,box,prism,cylAlong,ball,eyeD,leg,flat,barX,cylY,V,shadowify}=K;
+  const PU=0x5e2f94,BK=COL.k,OR=0xe57a2c,YE=0xf3d22e;
+  P[1]=box(-1,1,1.6,2.0,-1,1,PU,[[.5,-.5],[.5,.5]]);[-1,1].forEach(sd=>barX(P[1],P[1].children[0].material,-.9,.9,1.8,sd,sd));
+  P[2]=cylY(-.5,2.0,2.22,-.5,.4,BK);P[3]=cylY(-.5,2.0,2.22,.5,.4,BK);
+  P[4]=box(1,2,1.6,2.0,-1,1,PU,[[1.5,0]]);P[5]=cylY(1.5,2.0,2.22,0,.4,BK,{stud:false});
+  P[6]=prism([[1,2.22],[2,2.22],[2,2.5],[1,3.0]],-.5,.5,PU);
+  P[7]=eyeD(2.08,1.8,-.48,'x');P[8]=eyeD(2.08,1.8,.48,'x');
+  const hp=(z0,z1,sd)=>{const g=box(-1,1,1.2,1.6,z0,z1,PU);barX(g,g.children[0].material,-.95,.95,1.4,sd>0?z1:z0,sd);return g;};
+  const legs=sd=>[-.6,0,.6].map((x,i)=>leg(V(x,1.4,sd*1.2),V(x+(i-1)*.3,1.75,sd*1.75),V(x+(i-1)*.6,.06,sd*2.1),BK,.08));
+  P[9]=hp(-1,0,-1);P[10]=hp(0,1,1);[P[11],P[12],P[13]]=legs(-1);[P[14],P[15],P[16]]=legs(1);
+  P[17]=box(0,1,2.0,2.4,-.5,.5,PU,[[.5,0]]);P[18]=cylY(.5,2.4,2.62,0,.4,BK,{stud:false});
+  const ant=sd=>{const g=new T.Group(),m=mat(BK);const p=[V(.8,2.6,sd*.3),V(1.6,3.35,sd*.55),V(2.35,3.85,sd*.8),V(3.05,4.05,sd*1.0)];
+    for(let i=0;i<3;i++){g.add(cylAlong(p[i],p[i+1],.07,m));g.add(ball(p[i+1],.11,m));}g.add(ball(p[0],.11,m));
+    const club=new T.Mesh(new T.SphereGeometry(.17,14,10),m);club.position.copy(p[3]);g.add(club);return g;};
+  P[19]=ant(-1);P[20]=ant(1);
+  const clipW=sd=>{const g=new T.Group(),m=mat(OR);const b=new T.Mesh(new RB(1.0,.2,.5,2,.03),m);b.position.set(0,1.92,sd*1.4);g.add(b);return g;};
+  P[21]=clipW(-1);P[22]=clipW(1);
+  const op=[[-1.2,0],[1.2,0],[1.85,.9],[2.0,2.1],[1.5,2.95],[.4,3.25],[-.8,2.95],[-1.55,1.9]];
+  const ow=sd=>flat(op,.2,OR,sd,{at:[0,1.98,sd*1.55],lift:22,hole:[1.25,2.45,.2],studs:[[-.6,.55],[.0,2.4]]});
+  P[23]=ow(-1);P[24]=ow(1);
+  const yp=[[-1.0,.5],[1.3,.5],[.9,2.6]];
+  const yw=sd=>flat(yp,.2,YE,sd,{at:[0,1.98,sd*1.55],lift:22,y0:.2,studs:[[-.3,.95],[.45,.95],[.65,1.75]]});
+  P[25]=yw(-1);P[26]=yw(1);
+  Object.values(P).forEach(shadowify);return P;
+}
+function buildSpider(T,RB){
+  const P={};const K=kit(T,RB);const {mat,stud,box,prism,cylAlong,ball,eyeD,leg,barX,V,shadowify}=K;
+  const MR=0x6e1f1c,OL=0x6b6f3a,BK=COL.k;
+  const hp=(z0,z1,sd)=>{const g=box(-1,1,1.2,1.6,z0,z1,MR,[[-.5,(z0+z1)/2],[.5,(z0+z1)/2]]);barX(g,g.children[0].material,-.95,.95,1.4,sd>0?z1:z0,sd);return g;};
+  const rplate=(y0,y1,c,studs)=>{const sh=new T.Shape();sh.moveTo(.2,-1);sh.lineTo(-1.8,-1);sh.absarc(-1.8,0,1,-Math.PI/2,-Math.PI*1.5,true);sh.lineTo(.2,1);sh.lineTo(.2,-1);
+    const geo=new T.ExtrudeGeometry(sh,{depth:y1-y0-.02,bevelEnabled:true,bevelThickness:.01,bevelSize:.02,bevelSegments:1,curveSegments:24});geo.rotateX(Math.PI/2);geo.translate(0,y1-.01,0);
+    const m=mat(c),g=new T.Group();g.add(new T.Mesh(geo,m));(studs||[]).forEach(([x,z])=>stud(g,m,x,y1,z));return g;};
+  P[1]=hp(-1,0,-1);P[2]=hp(0,1,1);
+  P[3]=rplate(1.6,2.0,MR);P[4]=box(.2,1.2,1.6,2.0,-1,1,MR,[[.7,-.5],[.7,.5]]);
+  const st6=[[-.3,-.5],[-.3,.5],[-1.3,-.5],[-1.3,.5],[-2.2,0]];
+  P[5]=rplate(2.0,2.4,OL,st6);P[6]=rplate(2.4,2.8,OL,st6);
+  P[7]=box(-1.8,-.2,2.8,3.4,-.8,.8,0,[[-1.4,0],[-.6,0]]);P[7].traverse(o=>{if(o.isMesh)o.material=new T.MeshStandardMaterial({color:0xcfd6d8,transparent:true,opacity:.5,roughness:.1});});
+  const fang=sd=>{const g=new T.Group(),m=mat(MR);const a=V(1.5,1.3,sd*.45),b=V(2.0,1.2,sd*.75),c=V(2.45,.75,sd*.6);g.add(cylAlong(a,b,.14,m));g.add(cylAlong(b,c,.12,m));g.add(ball(b,.17,m));
+    const tip=new T.Mesh(new RB(.3,.25,.28,2,.04),m);tip.position.copy(c);g.add(tip);return g;};
+  P[8]=fang(-1);P[9]=fang(1);P[10]=box(1.2,1.6,1.2,2.1,-.6,.6,MR);
+  P[11]=box(1.6,2.4,1.3,2.1,-.6,.6,MR);P[12]=prism([[1.6,2.1],[2.4,2.1],[2.4,2.3],[1.6,2.7]],-.6,.6,MR);
+  P[13]=eyeD(2.48,1.75,-.4,'x');P[14]=eyeD(2.48,1.75,.4,'x');
+  [[.6,.9],[0,.1],[-.6,-.8]].forEach(([x,dx],i)=>[-1,1].forEach((sd,j)=>{P[15+i*2+j]=leg(V(x,1.4,sd*1.2),V(x+dx*.35,2.5,sd*2.0),V(x+dx,.06,sd*2.75),BK,.09);}));
+  Object.values(P).forEach(shadowify);return P;
+}
+function buildScorp(T,RB){
+  const P={};const K=kit(T,RB);const {mat,stud,box,prism,cylAlong,ball,eyeD,leg,flat,barX,ring,V,shadowify}=K;
+  const OR=0xd9772f,BK=0x2b211c,DR=0x5a1612,WH=0xf4f1e8;
+  const hp=(z0,z1,sd)=>{const g=box(-1,1,1.0,1.4,z0,z1,OR,[[-.5,(z0+z1)/2],[.5,(z0+z1)/2]]);barX(g,g.children[0].material,-.95,.95,1.2,sd>0?z1:z0,sd);return g;};
+  P[1]=hp(-1,0,-1);P[2]=hp(0,1,1);
+  P[3]=box(-2,-1,1.0,1.4,-.5,.5,OR,[[-1.5,0]]);ring(P[3],P[3].children[0].material,V(-2.12,1.25,0),0,0,0,.15);
+  {const sh=new T.Shape();sh.moveTo(1,-1);sh.lineTo(-1,-1);sh.absarc(-1,0,1,-Math.PI/2,-Math.PI*1.5,true);sh.lineTo(1,1);sh.lineTo(1,-1);
+   const h=new T.Path();h.absarc(-1.25,0,.22,0,Math.PI*2,true);sh.holes.push(h);
+   const geo=new T.ExtrudeGeometry(sh,{depth:.38,bevelEnabled:true,bevelThickness:.01,bevelSize:.02,bevelSegments:1,curveSegments:24});geo.rotateX(Math.PI/2);geo.translate(0,1.79,0);
+   const m=mat(OR);P[4]=new T.Group();P[4].add(new T.Mesh(geo,m));[[-.5,-.5],[-.5,.5],[.5,-.5],[.5,.5]].forEach(([x,z])=>stud(P[4],m,x,1.8,z));}
+  const s1=segZ(T,RB,mat,V(-2.15,1.45,0),125,1.35,OR);P[5]=s1.g;ring(P[5],s1.m,V(-2.15,1.45,0),0,0,0,.17);
+  P[6]=box(0,1,1.8,2.2,-1,1,OR,[[.5,-.5],[.5,.5]]);[-1,1].forEach(sd=>{const m=P[6].children[0].material;P[6].add(cylAlong(V(-.2,2.0,sd*1.12),V(2.15,2.0,sd*1.12),.075,m));[.15,.85].forEach(x=>P[6].add(cylAlong(V(x,2.0,sd*.95),V(x,2.0,sd*1.12),.06,m)));});
+  const s2=segZ(T,RB,mat,s1.end,62,1.3,OR);P[7]=s2.g;P[7].add(ball(s1.end,.2,s2.m));
+  P[8]=prism([[s2.end.x-.45,s2.end.y-.05],[s2.end.x+.4,s2.end.y-.05],[s2.end.x+.4,s2.end.y+.2],[s2.end.x-.45,s2.end.y+.55]],-.4,.4,OR);
+  const bh=(z0,z1)=>{const g=box(1,1.8,1.0,1.8,z0,z1,BK);return g;};P[9]=bh(-1,0);P[10]=bh(0,1);
+  P[11]=new T.Group();{const m=mat(DR);const e=s2.end;const b=new T.Mesh(new RB(.6,.45,.6,2,.04),m);b.position.set(e.x+.55,e.y+.05,0);P[11].add(b);
+    const c=new T.Mesh(new T.ConeGeometry(.13,.6,14),m);c.position.set(e.x+.95,e.y-.25,0);c.rotation.z=-Math.PI*.83;P[11].add(c);}
+  P[12]=eyeD(1.88,1.45,-.5,'x');P[13]=eyeD(1.88,1.45,.5,'x');
+  [[.6,.5],[0,0],[-.6,-.5]].forEach(([x,dx],i)=>[-1,1].forEach((sd,j)=>{P[14+i*2+j]=leg(V(x,1.2,sd*1.2),V(x+dx*.4,1.75,sd*1.9),V(x+dx,.06,sd*2.3),BK,.085);}));
+  const cp=[[0,.18],[.9,.4],[1.8,.18],[2.35,-.35],[1.75,-.12],[.9,-.02],[0,-.18]];
+  P[20]=flat(cp,.22,WH,-1,{at:[2.1,1.9,-1.12]});P[21]=flat(cp,.22,WH,1,{at:[2.1,1.9,1.12]});
+  Object.values(P).forEach(shadowify);return P;
+}
+const MODELS={snail:{build:buildSnail},mantis:{build:buildMantis},rhino:{build:buildRhino},grasshopper:{build:buildGrass},ladybug:{build:buildLady},
+  dragonfly:{build:buildDragon},mosquito:{build:buildMosq},bee:{build:buildBee},butterfly:{build:buildButter},spider:{build:buildSpider},scorpion:{build:buildScorp}};
+
+async function createBrick3D(el,modelId){
+  const MD=MODELS[modelId];if(!MD)throw new Error('unknown model '+modelId);
+  const {T,OC,RB}=await libs();
+  if(!el.isConnected) return null;
+  const V3=T.Vector3;
+  const W=()=>Math.max(60,el.clientWidth),H=()=>Math.max(60,el.clientHeight);
+  const renderer=new T.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));renderer.setSize(W(),H());
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+  el.appendChild(renderer.domElement);renderer.domElement.style.touchAction='none';
+  const scene=new T.Scene();
+  const cam=new T.PerspectiveCamera(34,W()/H(),.1,200);
+  const ctr=new OC(cam,renderer.domElement);ctr.enableDamping=true;ctr.enablePan=false;ctr.minDistance=3;ctr.maxDistance=48;ctr.maxPolarAngle=Math.PI*.48;
+  scene.add(new T.HemisphereLight(0xfff3dd,0x4a2e18,1.25));
+  const sun=new T.DirectionalLight(0xffffff,1.7);sun.position.set(6,12,7);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+  Object.assign(sun.shadow.camera,{left:-10,right:10,top:10,bottom:-10,near:1,far:40});sun.shadow.bias=-.0008;scene.add(sun);
+  const fill=new T.DirectionalLight(0xffe2b0,.5);fill.position.set(-6,4,-4);scene.add(fill);
+  const board=new T.Mesh(new T.CylinderGeometry(1,1,.25,72),new T.MeshStandardMaterial({color:0xd6b27a,roughness:.8}));board.receiveShadow=true;scene.add(board);
+  const rim=new T.Mesh(new T.TorusGeometry(1,.012,8,96),new T.MeshStandardMaterial({color:0x9a6b38,roughness:.6}));rim.rotation.x=Math.PI/2;scene.add(rim);
+  function setBoard(r,cx,cz){board.scale.set(r,1,r);board.position.set(cx,-.125,cz);rim.scale.set(r,r,r*6);rim.position.set(cx,0,cz);}
+
+  const P=MD.build(T,RB);
+  const ids=Object.keys(P).map(Number).sort((a,b)=>a-b);
+  const info={};
+  ids.forEach(id=>{const g=P[id];scene.add(g);g.visible=false;const bb=new T.Box3().setFromObject(g);info[id]={box:bb,center:bb.getCenter(new V3()),min:bb.min.clone(),max:bb.max.clone(),size:bb.getSize(new V3())};});
+  const ALL=new T.Box3();ids.forEach(id=>ALL.union(info[id].box));
+  const MC=ALL.getCenter(new V3()),MS=ALL.getSize(new V3());
+  const BRm=Math.max(3.4,Math.hypot(MS.x,MS.z)/2+.8);
+  const DEFCAM={az:MD.az??38,el:MD.el??24,fitR:MS.length()/2*1.08,target:[MC.x,MC.y*.85,MC.z]};
+  // 零件編號標籤
+  const badge=n=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');
+    x.fillStyle='#c39443';x.beginPath();x.arc(64,64,58,0,Math.PI*2);x.fill();x.strokeStyle='#fff3d0';x.lineWidth=8;x.stroke();
+    x.fillStyle='#2b1a08';x.font='bold 64px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(String(n),64,68);
+    const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;const s=new T.Sprite(new T.SpriteMaterial({map:t,depthTest:false,transparent:true}));s.scale.set(.55,.55,.55);s.renderOrder=10;s.visible=false;scene.add(s);return s;};
+  const tags={};ids.forEach(id=>tags[id]=badge(id));
+  // 零件托盤：依編號一排一排擺（大零件佔比較寬）
+  const GAP=.55;let area=0;ids.forEach(id=>{const s=info[id].size;area+=(s.x+GAP)*(s.z+GAP);});
+  const RW=Math.max(5,Math.sqrt(area)*1.25);const rows=[];let row=[],rx=0,rd=0,tz=0;
+  ids.forEach(id=>{const s=info[id].size,w=s.x+GAP,d=s.z+GAP;if(rx+w>RW&&row.length){rows.push({row,w:rx,d:rd,z:tz});tz+=rd;row=[];rx=0;rd=0;}row.push({id,x:rx+w/2,d});rx+=w;rd=Math.max(rd,d);});
+  rows.push({row,w:rx,d:rd,z:tz});tz+=rd;
+  const TW=Math.max(...rows.map(r=>r.w)),TD=tz;const tray={};
+  rows.forEach(r=>r.row.forEach(it=>{const c=info[it.id].center;const sx=it.x+(TW-r.w)/2-TW/2,sz=r.z+r.d/2-TD/2;tray[it.id]=new V3(sx-c.x,-info[it.id].min.y+.02,sz-c.z);}));
+  const BRt=Math.hypot(TW,TD)/2+.5;
+
+  let tweens=[],pulses=[],ghosts=[],spinT=null,camTw=null,autoRot=false;
+  const now=()=>performance.now()/1000;
+  const ease=t=>1-Math.pow(1-t,3), back=t=>{const c1=1.5,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2);}, io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  ctr.addEventListener('start',()=>{camTw=null;spinT=null;autoRot=false;});
+  function sph(az,el,dist,target){const a=az*Math.PI/180,e=el*Math.PI/180;return new V3(target.x+dist*Math.cos(e)*Math.cos(a),target.y+dist*Math.sin(e),target.z+dist*Math.cos(e)*Math.sin(a));}
+  function camDist(c){const asp=W()/H(),h=17*Math.PI/180,hh=Math.atan(Math.tan(h)*asp);
+    if(c.fitR)return c.fitR/Math.sin(Math.min(h,hh));return c.dist*(asp<.9?1.25:1);}
+  function moveCam(c,instant){const target=new V3(...c.target);const pos=sph(c.az,c.el,camDist(c),target);
+    if(instant){cam.position.copy(pos);ctr.target.copy(target);ctr.update();return;}
+    camTw={t0:now(),dur:.9,p0:cam.position.clone(),p1:pos,q0:ctr.target.clone(),q1:target};}
+  const mixAng=(a,b,t)=>{const d=((b-a+540)%360)-180;return a+d*t;};
+  function autoCam(spec){
+    const add=spec.add||[],seen=[...(spec.done||[]),...add];if(!add.length)return DEFCAM;
+    const bs=new T.Box3(),ba=new T.Box3();seen.forEach(id=>bs.union(info[id].box));add.forEach(id=>ba.union(info[id].box));
+    const cs=bs.getCenter(new V3()),ca=ba.getCenter(new V3()),ss=bs.getSize(new V3());
+    const tgt=cs.clone().lerp(ca,.45);const off=new V3(ca.x-cs.x,0,ca.z-cs.z);let az=DEFCAM.az;
+    if(off.length()>.45)az=mixAng(Math.atan2(off.z,off.x)*180/Math.PI,DEFCAM.az,.45);
+    const el=ca.y<cs.y-.35?14:(ca.y>cs.y+.6?34:24);
+    return {az,el,fitR:Math.max(3.0,ss.length()/2*1.12),target:[tgt.x,tgt.y,tgt.z]};
+  }
+  function clearFx(){tweens=[];pulses=[];ghosts.forEach(g=>scene.remove(g));ghosts=[];}
+  function makeGhost(id){const g=P[id].clone(true);g.traverse(m=>{if(m.isMesh){const mm=(Array.isArray(m.material)?m.material[0]:m.material).clone();mm.transparent=true;mm.opacity=.22;mm.depthWrite=false;mm.emissive=new T.Color(0xffd27a);mm.emissiveIntensity=.35;m.material=mm;m.castShadow=false;}});
+    g.position.set(0,0,0);g.quaternion.identity();g.visible=true;scene.add(g);ghosts.push(g);return g;}
+  function setPulse(id,amt){P[id].traverse(m=>{if(m.isMesh){(Array.isArray(m.material)?m.material:[m.material]).forEach(mm=>{if(mm.emissive){mm.emissive.setHex(0xffb84a);mm.emissiveIntensity=amt;}});}});}
+  let cur=null;
+  function go(spec){
+    cur=spec;clearFx();autoRot=false;spinT=null;
+    ids.forEach(id=>{setPulse(id,0);tags[id].visible=false;});
+    const t=now();
+    if(spec.kind==='tray'){
+      setBoard(BRt,0,0);
+      ids.forEach(id=>{const g=P[id];g.visible=true;g.position.copy(tray[id]);g.quaternion.identity();
+        const c=info[id];tags[id].position.set(c.center.x+tray[id].x,c.max.y+tray[id].y+.42,c.center.z+tray[id].z);tags[id].visible=true;});
+      moveCam(spec.cam||{az:90,el:64,fitR:Math.hypot(TW,TD)/2*.9,target:[0,0,.25]});return;
+    }
+    setBoard(BRm,MC.x,MC.z);
+    const done=new Set(spec.done||[]),add=spec.add||[];
+    ids.forEach(id=>{const g=P[id];g.position.set(0,0,0);g.quaternion.identity();g.visible=done.has(id);});
+    add.forEach((id,k)=>{const g=P[id],c=info[id].center;const dir=new V3(c.x-MC.x,0,c.z-MC.z);if(dir.lengthSq()<.01)dir.set(1,0,0);dir.normalize();
+      const from=dir.multiplyScalar(2.3).add(new V3(0,2.6,0));g.visible=true;g.position.copy(from);
+      const qf=new T.Quaternion().setFromEuler(new T.Euler((k%2?.5:-.4),(k%2?-.6:.5),.3));g.quaternion.copy(qf);
+      makeGhost(id);tags[id].position.set(c.x,info[id].max.y+.45,c.z);tags[id].visible=true;
+      tweens.push({g,id,from,qf,t0:t+.35+k*.28,dur:1.05});});
+    if(spec.kind==='done')autoRot=true;
+    moveCam(spec.cam||(spec.kind==='done'?DEFCAM:autoCam(spec)));
+  }
+  function replay(){if(cur)go(cur);}
+  function spin(){camTw=null;autoRot=false;const off=new V3().subVectors(cam.position,ctr.target);spinT={t0:now(),dur:4.5,a0:Math.atan2(off.z,off.x),r:Math.hypot(off.x,off.z),y:off.y};}
+  let raf=0,alive=true;
+  function frame(){
+    if(!alive)return;raf=requestAnimationFrame(frame);
+    if(!el.isConnected||(el.offsetParent===null&&!document.fullscreenElement))return;
+    const t=now();
+    tweens=tweens.filter(tw=>{const p=(t-tw.t0)/tw.dur;if(p<0){tw.g.position.copy(tw.from);return true;}
+      const e=back(Math.min(1,p));tw.g.position.copy(tw.from).multiplyScalar(1-e);
+      tw.g.quaternion.copy(tw.qf).slerp(new T.Quaternion(),Math.min(1,ease(Math.min(1,p))));
+      if(p>=1){tw.g.position.set(0,0,0);tw.g.quaternion.identity();pulses.push({id:tw.id,t0:t});return false;}return true;});
+    if(!tweens.length&&ghosts.length&&pulses.length){ghosts.forEach(g=>scene.remove(g));ghosts=[];}
+    pulses=pulses.filter(pl=>{const a=Math.max(0,.6*(1-(t-pl.t0)/1.3));setPulse(pl.id,a);if(a<=0&&cur&&cur.kind!=='tray'){tags[pl.id].visible=false;}return a>0;});
+    if(camTw){const p=Math.min(1,(t-camTw.t0)/camTw.dur),e=io(p);cam.position.lerpVectors(camTw.p0,camTw.p1,e);ctr.target.lerpVectors(camTw.q0,camTw.q1,e);if(p>=1)camTw=null;}
+    if(spinT){const p=Math.min(1,(t-spinT.t0)/spinT.dur),a=spinT.a0+io(p)*Math.PI*2;cam.position.set(ctr.target.x+spinT.r*Math.cos(a),ctr.target.y+spinT.y,ctr.target.z+spinT.r*Math.sin(a));if(p>=1)spinT=null;}
+    else if(autoRot&&!camTw){const off=new V3().subVectors(cam.position,ctr.target);const a=Math.atan2(off.z,off.x)+.004,r=Math.hypot(off.x,off.z);cam.position.set(ctr.target.x+r*Math.cos(a),cam.position.y,ctr.target.z+r*Math.sin(a));}
+    ctr.update();renderer.render(scene,cam);
+  }
+  const ro=new ResizeObserver(()=>{renderer.setSize(W(),H());cam.aspect=W()/H();cam.updateProjectionMatrix();});ro.observe(el);
+  setBoard(BRm,MC.x,MC.z);moveCam(DEFCAM,true);frame();
+  return {go,replay,spin,ids,dispose(){alive=false;cancelAnimationFrame(raf);ro.disconnect();ctr.dispose();renderer.dispose();renderer.forceContextLoss();renderer.domElement.remove();}};
+}
+window.Brick3D={create:createBrick3D};
+window.dispatchEvent(new Event('brick3d-ready'));
+
+</script>
+</body>
+</html>

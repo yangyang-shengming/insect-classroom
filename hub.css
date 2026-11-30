@@ -1,0 +1,239 @@
+/* 昆蟲教室 · teaching areas, lesson hub and material pages.
+   Tokens, buttons, tags and specimen cards live in styles.css. */
+.library-page, .field-hub, .field-module { padding-bottom: clamp(40px, 7vw, 88px); }
+.library-page + .catalog { padding-top: 8px; }
+
+/* ---------- Home ---------- */
+.library-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(150px, 220px); align-items: end; gap: clamp(16px, 4vw, 56px); padding-block: clamp(24px, 4vw, 48px) clamp(20px, 2.6vw, 32px); }
+.library-head h1 { margin-top: 12px; font-size: clamp(2.6rem, 6.4vw, 5.4rem); line-height: 1.12; letter-spacing: .06em; }
+.library-head-copy > p:last-child { max-width: 38em; margin-top: 14px; color: var(--quiet); font-size: clamp(1.02rem, 1.2vw, 1.18rem); }
+.hero-specimen { width: 100%; aspect-ratio: 1 / 1; max-width: 220px; justify-self: end; transform: rotate(3deg); padding: 14px 14px 38px; }
+.hero-specimen img { min-height: 0; }
+.hero-specimen figcaption { position: absolute; left: 16px; bottom: 10px; }
+.hero-specimen::after { content: ""; position: absolute; top: -9px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #e9b257, #a4561c); box-shadow: 0 2px 3px #0003; }
+
+/* Doors: one per teaching area. A white specimen card sits in a drawer of the area colour. */
+.library-doors, .field-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2vw, 24px); }
+.door { position: relative; display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--rule); border-radius: var(--radius);
+  background: var(--card); color: var(--ink); box-shadow: var(--lift); transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s; }
+.door::before { content: ""; position: absolute; inset: 0 0 auto; height: 5px; background: var(--area); z-index: 1; }
+.door:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--area) 50%, var(--rule)); box-shadow: 0 2px 0 #1c28210a, 0 22px 40px -26px color-mix(in srgb, var(--area) 70%, black); }
+.door-art { position: relative; display: flex; align-items: center; justify-content: center; height: clamp(150px, 14vw, 200px); margin: 0; padding: 20px 26px 16px; overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 100%, color-mix(in srgb, var(--area-tint) 65%, white) 0, var(--area-tint) 70%); }
+.door-specimen { position: relative; display: block; width: min(100%, 300px); height: 100%; background: var(--specimen); border-radius: 10px;
+  box-shadow: 0 1px 0 #0000000d, 0 10px 22px -14px #1c2821a6; transform: rotate(-2.5deg); transition: transform .45s var(--ease); }
+.door-specimen img { position: absolute; inset: 8%; width: 84%; height: 84%; }
+.door:nth-child(2) .door-specimen { transform: rotate(2deg); }
+.door:nth-child(3) .door-specimen { transform: rotate(-1deg); }
+.door-specimen img { display: block; object-fit: contain; transition: transform .45s var(--ease); }
+.door:hover .door-specimen { transform: rotate(0) translateY(-4px); }
+.door:hover .door-specimen img { transform: scale(1.05) rotate(-2deg); }
+.door-specimen.cover-card { height: auto; aspect-ratio: 16 / 9; overflow: hidden; }
+.door-specimen.cover-card img { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.field-heading { grid-template-columns: minmax(0, 1fr); padding-top: clamp(12px, 3vw, 36px); }
+.door-body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: clamp(16px, 2vw, 26px); }
+.door-kicker { display: inline-flex; align-items: center; gap: .45em; color: var(--area-ink); font-size: .82rem; font-weight: 700; letter-spacing: .1em; }
+.door-body h2 { margin-top: 6px; font-size: clamp(1.6rem, 2.4vw, 2.15rem); }
+.door-body p { flex: 1; margin-top: 6px; color: var(--quiet); font-size: .98rem; line-height: 1.65; }
+.door-go { display: inline-flex; align-items: center; gap: .4em; margin-top: 14px; color: var(--area-ink); font-weight: 700; font-size: .95rem; }
+.door:hover .go-arrow { transform: translateX(5px); }
+
+/* Example lesson and the optional station */
+.library-extras { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(12px, 2vw, 24px); margin-top: clamp(14px, 2vw, 24px); }
+.example-card { display: grid; grid-template-columns: minmax(140px, 40%) minmax(0, 1fr); gap: 20px; align-items: center; padding: 14px; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--card); transition: border-color .3s, background-color .3s; }
+.example-card:hover { border-color: var(--rule-strong); background: white; }
+.example-card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; }
+.example-card h2 { margin-top: 8px; font-size: clamp(1.3rem, 2vw, 1.6rem); }
+.example-card p { margin-top: 4px; color: var(--quiet); font-size: .94rem; line-height: 1.6; }
+.example-card .door-go { margin-top: 8px; color: var(--deep); }
+.example-card:hover .go-arrow { transform: translateX(5px); }
+/* A torn-off note: dashed, slightly askew, clearly optional. */
+.station-note, .field-supplement { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 22px 24px 20px;
+  border: 2px dashed color-mix(in srgb, var(--moss) 45%, transparent); border-radius: var(--radius); background: var(--moss-tint); }
+.station-note { transform: rotate(.6deg); transition: transform .35s var(--ease), background-color .3s; }
+.station-note:hover { transform: rotate(0) translateY(-2px); background: color-mix(in srgb, var(--moss-tint) 60%, white); }
+.station-note h2, .field-supplement h2 { font-size: clamp(1.25rem, 1.8vw, 1.5rem); }
+.station-note p, .field-supplement p { color: var(--quiet); font-size: .94rem; line-height: 1.6; }
+.station-note .door-go { margin-top: 2px; color: var(--moss); }
+.field-supplement { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px 28px; margin-top: clamp(16px, 2.4vw, 28px); }
+.field-supplement > div { display: grid; gap: 6px; }
+.field-supplement > a { flex: none; }
+
+/* ---------- Area switch: segmented control on desktop, bottom tab bar on phones ---------- */
+.area-switch { display: flex; gap: 4px; width: fit-content; margin: 6px 0 4px; padding: 5px; border: 1px solid var(--rule); border-radius: 999px; background: var(--card); }
+.area-switch a { position: relative; display: inline-flex; align-items: center; gap: .5em; min-height: 44px; padding: 0 18px 0 14px; border-radius: 999px; color: var(--quiet); font-size: .95rem; font-weight: 700; transition: color .25s, background-color .25s; }
+.area-switch a .area-icon { color: var(--area-ink); }
+.area-switch a:hover { color: var(--deep); background: var(--paper-sunk); }
+.area-switch a[aria-current="page"] { color: var(--on-area); background: var(--area); }
+.area-switch a[aria-current="page"] .area-icon { color: inherit; }
+@media (prefers-reduced-motion: no-preference) {
+  .area-switch a[aria-current="page"] { animation: pill-in .45s var(--ease); }
+  @keyframes pill-in { from { background-color: var(--area-tint); color: var(--area-ink); } }
+}
+
+/* ---------- Area pages ---------- */
+.area-head, .field-module-head, .library-title { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(16px, 4vw, 56px);
+  margin-top: 14px; padding: clamp(22px, 4vw, 44px); border-radius: calc(var(--radius) + 6px); background: var(--area-tint); overflow: hidden; }
+.field-module-head::after, .library-title::after { content: ""; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; border-radius: 50%; background: color-mix(in srgb, var(--area) 10%, transparent); pointer-events: none; }
+.field-module-head:not(:has(.field-module-art)) { grid-template-columns: minmax(0, 1fr); }
+.library-title { display: block; }
+.field-module-copy { position: relative; z-index: 1; min-width: 0; }
+.field-module-head h1, .library-title h1 { margin-top: 10px; font-size: clamp(2.1rem, 4.4vw, 3.5rem); }
+.field-module-copy > p:not(.tag), .library-title > p { max-width: 36em; margin-top: 8px; color: color-mix(in srgb, var(--ink) 78%, var(--area)); font-size: clamp(1rem, 1.2vw, 1.14rem); }
+.field-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 20px; }
+.field-module-art { position: relative; z-index: 1; width: clamp(200px, 26vw, 320px); aspect-ratio: 4 / 3; transform: rotate(2.5deg); transition: transform .5s var(--ease); }
+.field-module-art:hover { transform: rotate(0); }
+.field-module-art.cover-art { padding: 0; overflow: hidden; aspect-ratio: 16 / 9; }
+.field-module-art.cover-art img { object-fit: cover; }
+.field-module > .area-switch, .library-page > .area-switch { margin-top: 18px; }
+.field-hub .field-back:last-child { margin-top: 20px; }
+
+/* Teaching notes. What the teacher says aloud is the loudest thing on the page. */
+.field-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 20px); margin-top: clamp(18px, 3vw, 32px); }
+.field-note { min-width: 0; padding: clamp(18px, 2.4vw, 26px); border: 1px solid var(--rule); border-radius: var(--radius); background: var(--card); }
+.field-note h2 { margin-bottom: 8px; font: 700 .86rem/1.5 var(--read); letter-spacing: .12em; color: var(--area-ink); }
+.field-note p { color: var(--ink); }
+.field-note:has(.field-quote) { grid-column: 1 / -1; border-color: transparent; background: var(--card); box-shadow: inset 4px 0 var(--area); }
+.field-quote, .sample-say { position: relative; margin: 4px 0 0; padding-left: 1.6em; font: 700 clamp(1.18rem, 1.6vw, 1.5rem)/1.65 var(--book); color: var(--deep); letter-spacing: .02em; }
+.field-quote::before, .sample-say::before { content: "「"; position: absolute; left: -.1em; top: -.05em; color: var(--area); font-size: 1.4em; line-height: 1; }
+
+/* Live animal picker: choose what arrived today; picture cards are a first-class option. */
+.picker-q { margin: clamp(22px, 3vw, 34px) 0 12px; font-size: clamp(1.35rem, 2.2vw, 1.75rem); }
+.field-animals-choice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 1.6vw, 16px); }
+.field-animal { display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; align-items: center; gap: 18px; min-width: 0; padding: 14px 20px 14px 14px;
+  border: 1px solid var(--rule); border-radius: var(--radius); background: var(--card); transition: transform .3s var(--ease), border-color .3s, box-shadow .3s; }
+.field-animal:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--amber) 45%, var(--rule)); box-shadow: var(--lift); }
+.animal-art { display: grid; place-items: center; width: 112px; height: 84px; margin: 0; padding: 6px; border-radius: 10px; background: var(--specimen); border: 1px solid var(--rule); overflow: hidden; }
+.animal-art img { width: 100%; height: 100%; object-fit: contain; transition: transform .4s var(--ease); }
+.field-animal:hover .animal-art img { transform: scale(1.07) rotate(-3deg); }
+.animal-art.glyph { background: var(--amber-tint); border-color: transparent; color: var(--amber); font-size: 2.6rem; }
+.card-fan { position: relative; background: transparent; border-color: transparent; overflow: visible; }
+.card-fan img { position: absolute; width: 62%; height: 70%; padding: 4px; background: var(--specimen); border: 1px solid var(--rule); border-radius: 6px; box-shadow: 0 6px 12px -8px #0007; }
+.card-fan img:first-child { left: 4%; top: 6%; transform: rotate(-8deg); }
+.card-fan img:last-child { right: 4%; bottom: 4%; transform: rotate(7deg); }
+.field-animal:hover .card-fan img:first-child { transform: rotate(-12deg) translateX(-3px); }
+.field-animal:hover .card-fan img:last-child { transform: rotate(11deg) translateX(3px); }
+.field-animal strong { display: block; font: 900 1.25rem/1.4 var(--book); color: var(--deep); }
+.field-animal span:not(.animal-art) { display: block; margin-top: 2px; color: var(--quiet); font-size: .93rem; line-height: 1.55; }
+.field-animal .go-arrow { color: var(--amber); }
+.field-animal:hover .go-arrow { transform: translateX(4px); }
+
+/* ---------- Material indexes ---------- */
+.resource-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 1.6vw, 16px); margin-top: 18px; }
+.resource-tile { display: flex; align-items: center; gap: 16px; min-width: 0; padding: 14px 18px 14px 14px; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--card);
+  transition: transform .3s var(--ease), border-color .3s, box-shadow .3s, background-color .3s; }
+.resource-tile[href]:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--area) 45%, var(--rule)); box-shadow: var(--lift); }
+.resource-tile > div { min-width: 0; flex: 1; }
+.resource-tile figure { flex: 0 0 96px; display: grid; place-items: center; width: 96px; height: 72px; margin: 0; padding: 5px; background: var(--specimen); border: 1px solid var(--rule); border-radius: 10px; }
+.resource-tile figure img { display: block; width: 100%; height: 100%; object-fit: contain; transition: transform .4s var(--ease); }
+.resource-tile:hover figure img { transform: scale(1.06) rotate(-2deg); }
+.resource-tile .lesson-no { margin-bottom: 2px; }
+.resource-tile :is(h2, h3) { font: 900 1.2rem/1.4 var(--book); color: var(--deep); }
+.resource-tile p { margin-top: 2px; color: var(--quiet); font-size: .93rem; line-height: 1.55; }
+.library-section-title { margin: clamp(26px, 4vw, 40px) 0 0; font-size: clamp(1.3rem, 2vw, 1.6rem); }
+/* 知識簡報 index reads like a table of contents. */
+.topic-grid { gap: 0 clamp(20px, 4vw, 48px); border-top: 2px solid var(--leaf); counter-reset: topic; }
+.topic-grid .resource-tile { padding: 18px 4px; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; background: transparent; box-shadow: none; counter-increment: topic; }
+.topic-grid .resource-tile::before { content: counter(topic, decimal-leading-zero); flex: none; width: 2.2em; font: 900 1.9rem/1 var(--book); color: color-mix(in srgb, var(--leaf) 35%, var(--paper)); transition: color .25s; }
+.topic-grid .resource-tile:hover { transform: none; box-shadow: none; background: color-mix(in srgb, var(--leaf-tint) 55%, transparent); }
+.topic-grid .resource-tile:hover::before { color: var(--leaf); }
+.topic-grid .lesson-no { display: none; }
+/* 昆蟲互動 index: what is on site comes first, then every species card. */
+.field-options .resource-tile { border-style: dashed; border-color: color-mix(in srgb, var(--amber) 40%, transparent); background: color-mix(in srgb, var(--amber-tint) 55%, var(--card)); }
+.field-options .resource-tile::before { content: ""; flex: none; width: 52px; height: 52px; border-radius: 12px; background: var(--card) center / 28px no-repeat; }
+.field-options .resource-tile:first-child::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a4561c' stroke-width='1.9' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6'/%3E%3Cpath d='M15 15l5 5'/%3E%3C/svg%3E"); }
+.field-options .resource-tile:last-child::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a4561c' stroke-width='1.9' stroke-linejoin='round'%3E%3Crect x='4' y='6' width='12' height='14' rx='2' transform='rotate(-8 10 13)'/%3E%3Crect x='9' y='4' width='12' height='14' rx='2' transform='rotate(6 15 11)' fill='white'/%3E%3C/svg%3E"); }
+.animal-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); }
+.animal-grid .resource-tile { flex-direction: column; align-items: stretch; gap: 10px; padding: 10px 10px 14px; }
+.animal-grid .resource-tile figure { flex: none; width: 100%; height: auto; aspect-ratio: 4 / 3; padding: 10px; }
+.animal-grid .resource-tile > div { padding-inline: 6px; }
+.animal-grid .resource-tile figure:empty, .animal-grid .resource-tile:not(:has(figure)) > div { min-height: 0; }
+.animal-grid .resource-tile:not(:has(figure))::before { content: ""; display: block; aspect-ratio: 4 / 3; border-radius: 10px; background: var(--amber-tint) center / 30% no-repeat; -webkit-mask: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a4561c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='12' cy='13.5' rx='5' ry='6.5'/%3E%3Cpath d='M12 7.2V20M10 4l1 3M14 4l-1 3M7.1 11 4 9.4M7 14H3.6M7.7 17.3 5.2 19.6M16.9 11 20 9.4M17 14h3.4M16.3 17.3l2.5 2.3'/%3E%3C/svg%3E"); }
+/* 積木組裝 index: the finished model is the hero of each card. */
+.brick-grid .resource-tile { flex-direction: column; align-items: stretch; gap: 12px; padding: 12px 12px 18px; }
+.brick-grid .resource-tile figure { flex: none; width: 100%; height: clamp(150px, 18vw, 230px); padding: 12px; }
+.brick-grid .resource-tile > div { padding-inline: 8px; }
+.resource-list { margin-top: 18px; }
+.resource-list.fold p { color: var(--quiet); }
+
+/* ---------- Single material detail ---------- */
+.library-detail { max-width: 64rem; }
+.library-detail .buttons { margin-top: 20px; }
+.library-detail .lesson-section { border-bottom: 1px solid var(--rule); }
+.library-detail .lesson-section > figure { max-width: 340px; margin: 6px 0 18px; aspect-ratio: 4 / 3; padding: 14px; background: var(--specimen); border: 1px solid var(--rule); border-radius: var(--radius-s); box-shadow: var(--lift); transform: rotate(-1.5deg); }
+.library-detail .lesson-section > figure img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.library-detail .sample-say { margin: 4px 0 16px; padding: 18px 20px 18px 2.2em; border-radius: var(--radius-s); background: var(--area-tint); }
+.library-detail .sample-say::before { left: .35em; top: .5em; }
+.library-detail .concepts article { background: var(--card); }
+
+/* ---------- Phones ---------- */
+@media (max-width: 900px) {
+  .library-extras { grid-template-columns: 1fr; }
+  .field-notes { grid-template-columns: 1fr; }
+  .field-animals-choice { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  /* The three areas become a thumb-reach tab bar fixed to the bottom of the screen. */
+  .area-switch { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; width: auto; margin: 0; padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    border: 0; border-top: 1px solid var(--rule); border-radius: 0; background: color-mix(in srgb, var(--card) 94%, transparent); backdrop-filter: blur(10px); box-shadow: 0 -10px 24px -20px #1c2821b3; }
+  .area-switch a { flex-direction: column; justify-content: center; gap: 2px; min-height: 56px; padding: 4px 2px; border-radius: 12px; font-size: .78rem; letter-spacing: .04em; }
+  .area-switch a .area-icon { width: 1.6rem; height: 1.6rem; }
+  .area-switch a[aria-current="page"] { color: var(--area-ink); background: var(--area-tint); }
+  .area-switch a[aria-current="page"] .area-icon { color: var(--area-ink); }
+  body:has(.area-switch) .footer { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  .library-head { grid-template-columns: minmax(0, 1fr) 96px; align-items: center; gap: 12px; padding-block: 22px 18px; }
+  .library-head .tag { font-size: .72rem; }
+  .library-head h1 { margin-top: 8px; font-size: clamp(2.3rem, 11vw, 3rem); }
+  .library-head-copy > p:last-child { margin-top: 6px; font-size: .96rem; line-height: 1.6; }
+  .hero-specimen { padding: 8px 8px 8px; aspect-ratio: 1; }
+  .hero-specimen figcaption { display: none; }
+  .hero-specimen::after { top: -6px; width: 10px; height: 10px; margin-left: -5px; }
+  .library-doors, .field-grid { grid-template-columns: 1fr; gap: 10px; }
+  .door { flex-direction: row; align-items: stretch; }
+  .door::before { inset: 0 auto 0 0; width: 5px; height: auto; }
+  .door-art { flex: 0 0 36%; height: auto; min-height: 104px; padding: 10px 8px 10px 14px; }
+  .door-specimen { width: 100%; height: auto; aspect-ratio: 4 / 3; }
+  .door-specimen img { inset: 5%; width: 90%; height: 90%; }
+  .door-body { padding: 12px 14px 12px 14px; justify-content: center; }
+  .door-kicker { font-size: .74rem; }
+  .door-body h2 { margin-top: 2px; font-size: 1.42rem; }
+  .door-body p { flex: none; margin-top: 2px; font-size: .9rem; line-height: 1.5; }
+  .door-go { display: none; }
+  .example-card { grid-template-columns: 38% minmax(0, 1fr); gap: 14px; padding: 10px; }
+  .example-card p { display: none; }
+  .station-note { transform: none; padding: 16px 18px; }
+  .field-module-head, .library-title { grid-template-columns: 1fr; padding: 22px 20px; margin-top: 8px; }
+  .field-module-art { order: -1; width: min(72%, 260px); transform: rotate(-2deg); }
+  .field-actions .field-button:not(.text) { flex: 1 1 auto; }
+  .field-supplement { flex-direction: column; align-items: flex-start; }
+  .resource-grid { grid-template-columns: 1fr; }
+  .animal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .field-animal { grid-template-columns: 88px minmax(0, 1fr) auto; gap: 14px; padding: 10px 14px 10px 10px; }
+  .animal-art { width: 88px; height: 70px; }
+}
+@media (max-width: 380px) {
+  .animal-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .door-art { flex-basis: 30%; }
+}
+
+@media screen and (min-width: 801px) and (max-height: 760px) {
+  .library-head { padding-block: 24px 16px; }
+}
+@media screen and (max-width: 600px) and (max-height: 640px) {
+  .library-head { padding-block: 12px; grid-template-columns: minmax(0, 1fr) 72px; }
+  .library-head .tag, .library-doors .door-kicker { display: none; }
+  .library-head h1 { margin-top: 0; }
+  .library-doors .door-art { min-height: 82px; }
+  .library-doors .door-body { padding-block: 8px; }
+}
+
+@media print {
+  .area-switch, .field-back, .library-back, .field-actions, .field-supplement > a, .door-go, .hero-specimen, .door-art, .field-module-art, .animal-art { display: none !important; }
+  .field-module-head, .library-title, .library-head { display: block; padding: 0 0 8pt; background: none; }
+  .field-module-head::after, .library-title::after { display: none; }
+  .field-module-head h1, .library-title h1, .library-head h1 { font-size: 22pt; }
+  .field-notes, .field-grid, .library-doors, .resource-grid, .field-animals-choice { display: block; margin: 0; }
+  .field-note, .door, .resource-tile, .field-animal, .field-supplement, .station-note { display: block; margin: 6pt 0; padding: 6pt 9pt; border: 1px solid #bbb; border-radius: 0; background: none; box-shadow: none; transform: none; break-inside: avoid; }
+  .field-quote, .sample-say { font-size: 12pt; }
+}
