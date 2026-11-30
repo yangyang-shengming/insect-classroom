@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#33291d">
+<title>一堂課怎麼帶？｜備課昆蟲架</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#292d24;--muted:#5c6053;--paper:#fbf8f0;--edge:#d8d0ba;--wood:#33291d;--green:#34543e}
+body{margin:0;color:var(--ink);background:#f1eddf;font:16px/1.6 system-ui,"Microsoft JhengHei",sans-serif}
+h1,h2,h3,p,figure,ol{margin:0}
+.shell{width:min(920px,calc(100% - 48px));margin-inline:auto}
+.top{background:var(--wood);color:#e7d7b7;border-bottom:3px solid #bd9c5f}
+.top .shell{display:flex;align-items:center;min-height:50px;gap:14px}
+.top a{color:#fff0cf;text-decoration:none;font-weight:750}.top a:hover{text-decoration:underline}
+.top span{border-left:1px solid #84745d;padding-left:14px;font-size:.9rem}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:30px 0 22px}
+.kicker{color:#6a5231;font-size:.93rem;font-weight:700}
+h1,h2{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;font-weight:800}
+h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.18;margin:5px 0 9px;letter-spacing:.025em}
+.hero p:last-child{color:var(--muted)}
+.hero img{width:clamp(85px,19vw,180px);height:96px;object-fit:contain;mix-blend-mode:multiply;flex:none}
+.choices{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 18px;padding:16px 22px;background:var(--paper);border:1px solid var(--edge);border-radius:12px;align-items:start}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{padding:0;margin-bottom:6px;font-weight:750;color:#534c3c;font-size:.9rem}
+.options{display:flex;flex-wrap:wrap;gap:6px}.options label{position:relative;cursor:pointer}
+.options input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.options span{display:block;min-height:42px;border:1px solid #bfb9a7;border-radius:7px;padding:7px 11px;white-space:nowrap;color:#494a3f}
+.options label:hover span{border-color:var(--green)}.options input:checked+span{background:var(--green);border-color:var(--green);color:white;font-weight:700}
+.options input:focus-visible+span,a:focus-visible{outline:3px solid #b76b24;outline-offset:3px}
+.plan{margin:20px 0 30px;border:1px solid var(--edge);border-radius:14px;background:var(--paper);overflow:hidden}
+.plan-head{padding:20px 26px 14px}
+h2{font-size:clamp(1.45rem,4vw,1.95rem);line-height:1.25}.plan-head p{margin-top:5px;color:var(--muted)}
+#grouping{padding-left:10px;border-left:3px solid #9fae8e;color:#394d3c}
+.ruler{display:flex;height:8px;gap:2px;margin:12px 0 0;border-radius:5px;overflow:hidden}.ruler i{min-width:0;background:var(--color)}
+.rows{list-style:none;padding:0 26px}
+.row{position:relative;display:grid;grid-template-columns:112px 17px 1fr auto;gap:12px;align-items:baseline;padding:13px 0 14px;border-top:1px solid #e6e0d1}
+.time{font-variant-numeric:tabular-nums;align-self:start;font-weight:760;white-space:nowrap;color:#444a3b}
+.pin{align-self:stretch;position:relative;grid-column:2}.pin::before{content:"";position:absolute;left:7px;top:0;bottom:-29px;width:1px;background:#d8d1c0}
+.pin::after{content:"";position:absolute;left:2px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--color);box-shadow:0 0 0 3px var(--paper)}
+.row:last-child .pin::before{display:none}
+.action h3{font-size:1.04rem;line-height:1.55;font-weight:780}.action p{color:#51564b;margin-top:3px}
+.action .checkpoint{margin-top:8px;padding:5px 10px;border-left:3px solid #ac9038;background:#f5efda;color:#554627}
+.activity-link{display:inline-block;padding:8px 0 3px;color:var(--green);font-weight:700;text-underline-offset:3px}
+.minutes{font-size:.86rem;color:#646658;white-space:nowrap;font-variant-numeric:tabular-nums}
+.station{margin:2px 26px 22px;padding:12px 16px;background:#f1ecd9;border-left:3px solid #aa8847;border-radius:0 6px 6px 0;color:#514630}
+.station a{color:#594421;font-weight:740;text-underline-offset:3px}.station p{font-size:.94rem}
+.lowbar{color:var(--muted);font-size:.9rem;margin:0 0 32px}
+@media(max-width:640px){
+ .shell{width:calc(100% - 28px)}.hero{gap:5px;padding:19px 0 17px}.hero img{width:82px;height:65px}.hero p:last-child{font-size:.93rem}
+ .choices{display:grid;padding:13px 15px;gap:10px;justify-content:start}.options span{padding:7px 8px}.plan{margin-top:15px}.plan-head{padding:16px 16px 12px}
+ .rows{padding:0 16px}.row{grid-template-columns:12px 1fr auto;gap:3px 9px;padding:12px 0}
+ .time{grid-column:2;grid-row:1;font-size:.89rem}.minutes{grid-column:3;grid-row:1}.action{grid-column:2/4;grid-row:2}.action p{font-size:.95rem}
+ .pin{grid-column:1;grid-row:1/3}.pin::before{left:5px;bottom:-26px}.pin::after{left:0;top:6px}.station{margin:4px 16px 16px}
+}
+@media print{body{background:white}.top,.choices,.hero img{display:none}.plan{margin-top:0}.row{break-inside:avoid}.shell{width:100%}}
+</style>
+</head>
+<body>
+<header class="top"><nav class="shell" aria-label="網站導覽"><a href="./index.html">備課昆蟲架</a><span>教學指引</span></nav></header>
+<main class="shell">
+  <header class="hero">
+    <div><p class="kicker">新手帶課指引 · 大自然的清道夫</p><h1>一堂課怎麼帶？</h1><p>暖身後先完成作品，再講落葉的故事，最後留時間近看昆蟲。</p></div>
+    <img src="images/a01.webp" alt="">
+  </header>
+  <section class="choices" aria-label="選擇授課條件">
+    <fieldset><legend>這堂課多久？</legend><div class="options">
+      <label><input type="radio" name="length" value="60" checked><span>60 分鐘</span></label>
+      <label><input type="radio" name="length" value="90"><span>90 分鐘</span></label>
+    </div></fieldset>
+    <fieldset><legend>學生是幾年級？</legend><div class="options">
+      <label><input type="radio" name="grade" value="low"><span>低年級</span></label>
+      <label><input type="radio" name="grade" value="middle" checked><span>中年級</span></label>
+      <label><input type="radio" name="grade" value="high"><span>高年級</span></label>
+      <label><input type="radio" name="grade" value="mixed"><span>混齡</span></label>
+    </div></fieldset>
+    <fieldset><legend>班上有幾個孩子？</legend><div class="options">
+      <label><input type="radio" name="size" value="small"><span>未滿 5 人</span></label>
+      <label><input type="radio" name="size" value="medium" checked><span>5–14 人</span></label>
+      <label><input type="radio" name="size" value="large"><span>15 人以上</span></label>
+    </div></fieldset>
+  </section>
+  <section class="plan" aria-labelledby="plan-title">
+    <div class="plan-head"><h2 id="plan-title" aria-live="polite" aria-atomic="true"></h2><p id="approach"></p><p id="grouping"></p><div class="ruler" aria-hidden="true"></div></div>
+    <ol class="rows" aria-label="從上課到下課的時間表"></ol>
+    <aside class="station"><a href="./materials.html#c01/station">有空檔？開知識補給站</a><p>先完成的孩子用作品玩 3–5 分鐘「觀察還是猜想？」。老師趁這段時間協助還在組裝的孩子。</p></aside>
+  </section>
+  <p class="lowbar">按到班材料包做作品。最後觀察用當天的活體、標本或圖卡，都可以帶同一堂課。</p>
+  <noscript>請開啟 JavaScript 以切換年級和時間表。</noscript>
+</main>
+<script>
+const phases = {
+  opening: ['開場暖身，亮出成品', '#ba8148'],
+  build: ['作品時間 · 積木組裝', '#ac9038'],
+  knowledge: ['知識講解 · 落葉去了哪裡？', '#5e784c'],
+  observe: ['昆蟲互動 · 找一個新發現', '#ac713b'],
+  closing: ['洗手收尾 · 帶走作品與發現', '#71928a']
+};
+const grades = {
+  low: {
+    label: '低年級', ages: '一、二年級', focus: '先指給同伴看，再用一句話說出來。積木每次只示範一個動作。',
+    time: {60:{opening:6,build:31,knowledge:8,observe:10,closing:5},90:{opening:10,build:43,knowledge:12,observe:17,closing:8}},
+    opening: '請孩子指一指最想親手拼的部位，指完就發材料。',
+    knowledge: '用完整落葉和碎葉兩張圖，讓孩子排出先後。老師接著說，還有真菌和細菌會繼續分解落葉。',
+    observe: '請孩子找一個部位，用手指出位置，再說「我看到……」。',
+    build: '老師拼一個動作就停，讓孩子跟做，再指一指剛裝好的位置。',
+    closing: '拿回作品時，請孩子說「我今天認得了……」。',
+    again: '第二輪換同伴指出特徵，請孩子依描述找出來。',
+    extend: '分兩段組裝，中間把半成品舉到同一方向，比一比再繼續。'
+  },
+  middle: {
+    label: '中年級', ages: '三、四年級', focus: '找出兩個部位的差異，說明自己從哪裡看出來。',
+    time: {60:{opening:5,build:30,knowledge:10,observe:10,closing:5},90:{opening:8,build:42,knowledge:16,observe:16,closing:8}},
+    opening: '請孩子看著成品猜「你覺得要從哪裡開始拼？」聽一個答案就開工。',
+    knowledge: '請孩子把「咬碎落葉、繼續分解、植物利用養分」排成一列，再用自己的話串起來。',
+    observe: '找一個能比較的特徵，例如前後腿或身體兩端。請孩子描述差異，讓搭檔指出對應位置。',
+    build: '先照圖找件，裝好一個部位就從側面核對接點有沒有裝反。',
+    closing: '請孩子拿回作品，對搭檔說一句今天想告訴家人的發現。',
+    again: '第二輪交換角色，從另一個角度核對剛才的描述。',
+    extend: '留一次同桌互查，讓對方依你的說明找到一個接點。'
+  },
+  high: {
+    label: '高年級', ages: '五、六年級', focus: '把看到的證據和推論分開，讓別人能檢查你的說法。',
+    time: {60:{opening:5,build:27,knowledge:12,observe:11,closing:5},90:{opening:7,build:38,knowledge:18,observe:19,closing:8}},
+    opening: '讓孩子看成品猜哪個接點最容易裝反，把這個問題留到動手時驗證。',
+    knowledge: '畫出落葉到養分的流程。請學生標出腐食動物與微生物各在哪裡作用，再解釋其中一支箭頭。',
+    observe: '分兩欄記錄「我直接看到的」和「我據此推測的」。請同伴圈出一項仍需要其他證據的推測。',
+    build: '先讀圖預測一個接點的方向，再動手組。請同伴旋轉模型，從另一側核對並解釋判斷依據。',
+    closing: '請孩子用一句「我本來以為……，後來我看到……」分享，再拿回作品。',
+    again: '讓搭檔讀紀錄、提出一個追問，再回到盒前或圖卡上找線索。',
+    extend: '把一個容易裝反的步驟寫成一句提示，請同伴照著核對。'
+  },
+  mixed: {
+    label: '混齡', ages: '跨年級同班', focus: '同看一片葉子。孩子可以先指出線索，也可以進一步解釋；每個人都要親手觀察和組裝。',
+    time: {60:{opening:7,build:30,knowledge:9,observe:9,closing:5},90:{opening:10,build:40,knowledge:15,observe:17,closing:8}},
+    opening: '舉起成品問「你最先注意到什麼？」孩子可以用手指，也可以說出特徵。',
+    knowledge: '一起把完整落葉和碎葉的圖排順。接著追問「葉子變碎之後呢？」讓想挑戰的孩子補上真菌、細菌繼續分解的過程。',
+    observe: '請孩子選一個起點：「指出你看到的部位」或「用線索推測它的用途」。看同一張圖，也能提出不同深度的答案。',
+    build: '先讓孩子自己選「找出下一件」或「對準接點」。裝完一處交換工作，確定每人都親手接過一件。',
+    closing: '拿回作品後，孩子可以說「我發現……」，也可以補一句「我的線索是……」。',
+    again: '第二輪由剛才聽描述的人先指出新線索，再請搭檔接著說。',
+    extend: '拼好後把作品轉向，讓剛才找件的人示範怎麼核對接點。'
+  }
+};
+// 普通班沿用樣課配時。小班、大班將同一堂課的分鐘數移到實際需要的環節。
+const classSizes = {
+  small: {
+    label: '未滿 5 人', grouping: '共坐一桌。只有一位孩子時，老師當搭檔，讓孩子親手操作。',
+    adjust: {60:{observe:-1,closing:-1,build:2},90:{observe:-2,closing:-1,build:3}},
+    observe: '把盒子或圖卡放在桌中央，每個孩子輪流選一處給老師看。',
+    build: '零件放在手邊的小盤，老師逐一看接點，再讓孩子接下一件。',
+    closing: '老師先收好觀察盒，帶孩子洗手。'
+  },
+  medium: {
+    label: '5–14 人', grouping: '每組 2–3 人。先讓每個人有一輪操作，再請孩子示範給同組看。',
+    adjust: {60:{},90:{}},
+    observe: '每次一組看盒，其餘先看圖卡。當天只有圖卡，各組就同時開始。',
+    build: '同組分找件、組裝，有第三人就負責對圖。每裝完一個部位換手。',
+    closing: '老師收好觀察盒，各組依序洗手。'
+  },
+  large: {
+    label: '15 人以上', grouping: '每桌約 4–5 人。尾段觀察時每桌先看圖卡，老師帶同一盒活體巡桌。',
+    adjust: {60:{knowledge:-3,observe:1,closing:2},90:{knowledge:-4,observe:2,closing:2}},
+    observe: '全桌先用圖卡找線索，老師帶觀察盒到桌時再核對。當天只有圖卡，就翻到另一張找同一個部位。',
+    build: '每桌先分出零件盤，照座位順序輪流動手；等待的孩子對照步驟圖，指出下一個接點。',
+    closing: '老師收好觀察盒，按桌分批洗手，洗好回座再拿作品。'
+  }
+};
+const phaseOrder = Object.keys(phases);
+const activityLinks = {
+  build: {href:'./index.html#workshop', label:'選今天的積木，開組裝圖解'},
+  knowledge: {href:'./materials.html#c01/knowledge/project/1', label:'投影《大自然的清道夫》'},
+  observe: {href:'./materials.html#c01/animals', label:'選今天的生物或觀察圖卡'}
+};
+
+function directionsFor(id, grade, size, extended) {
+  switch (id) {
+    case 'opening':
+      return '第一堂課先自我介紹、訂班規：「零件放盤裡，觀察輪流看。」之後上課簡短問好、複習約定即可。展示今天的成品，有標本也拿給孩子看一眼。' + grade.opening;
+    case 'build':
+      return [grade.build, size.build, extended ? grade.extend : ''].join(' ').trim();
+    case 'knowledge':
+      return '讓孩子把完成的作品放好，拿出落葉圖問：「樹下天天掉葉子，落葉都去哪裡了？」' + grade.knowledge;
+    case 'observe':
+      return [grade.observe, size.observe, extended ? grade.again : ''].join(' ').trim();
+    case 'closing':
+      return size.closing + grade.closing;
+  }
+}
+
+function render() {
+  const duration = Number(document.querySelector('[name="length"]:checked').value);
+  const grade = grades[document.querySelector('[name="grade"]:checked').value];
+  const size = classSizes[document.querySelector('[name="size"]:checked').value];
+  const extended = duration === 90;
+  const amounts = phaseOrder.map(id => grade.time[duration][id] + (size.adjust[duration][id] ?? 0));
+  document.querySelector('#plan-title').textContent = [duration+' 分鐘', grade.label, size.label].join(' · ');
+  document.querySelector('#approach').textContent = grade.ages+'｜'+grade.focus;
+  document.querySelector('#grouping').textContent = size.grouping;
+  let elapsed = 0;
+  const rows = phaseOrder.map((id, index) => {
+    const mins = amounts[index], start = elapsed;
+    elapsed += mins;
+    const text = directionsFor(id, grade, size, extended);
+    const checkpoint = id === 'build'
+      ? '<p class="checkpoint"><strong>第 '+(elapsed - 5)+' 分鐘巡桌</strong>，先幫卡在接點的孩子。若組裝延後，知識段只講一張重點圖，留下最後的互動和洗手時間。</p>'
+      : '';
+    const tool = activityLinks[id];
+    const link = tool ? '<a class="activity-link" href="'+tool.href+'" target="_blank" rel="noopener">'+tool.label+'</a>' : '';
+    return '<li class="row" data-phase="'+id+'" style="--color:'+phases[id][1]+'"><span class="time">'+start+'–'+elapsed+' 分</span><span class="pin" aria-hidden="true"></span><div class="action"><h3>'+phases[id][0]+'</h3><p>'+text+'</p>'+checkpoint+link+'</div><span class="minutes">'+mins+' 分鐘</span></li>';
+  });
+  document.querySelector('.rows').innerHTML = rows.join('');
+  document.querySelector('.ruler').innerHTML = phaseOrder.map((id,i)=>'<i style="--color:'+phases[id][1]+';flex:'+amounts[i]+'"></i>').join('');
+}
+document.querySelector('.choices').addEventListener('change',render);
+render();
+</script>
+</body>
+</html>

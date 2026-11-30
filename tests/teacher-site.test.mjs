@@ -33,7 +33,7 @@ function serveBuild() {
   });
 }
 
-test('teacher home, all eight lesson links, projection and 3D assembly', { timeout: 90_000 }, async t => {
+test('teacher home, lesson links, projection, 3D assembly and teaching timeline', { timeout: 90_000 }, async t => {
   const server = serveBuild();
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
@@ -93,5 +93,44 @@ test('teacher home, all eight lesson links, projection and 3D assembly', { timeo
   await page.waitForFunction(() => window.kitDraws > 0);
   await page.locator('#kNext').click();
   assert.ok(await page.locator('#kCap .kpart').count() > 0);
+
+  await t.test('all 24 class profiles finish the project before knowledge and observation', async () => {
+    await page.goto(home);
+    await page.getByRole('navigation', { name: '備課教材' })
+      .getByRole('link', { name: '帶課時間表', exact: true }).click();
+    const groups = page.locator('.choices fieldset');
+    const optionCounts = await groups.evaluateAll(items =>
+      items.map(group => group.querySelectorAll('input[type="radio"]').length)
+    );
+    assert.deepEqual(optionCounts, [2, 4, 3]);
+    const phases = ['opening', 'build', 'knowledge', 'observe', 'closing'];
+
+    for (const duration of [60, 90]) {
+      await groups.nth(0).getByText(duration + ' 分鐘', { exact: true }).click();
+      for (const grade of ['低年級', '中年級', '高年級', '混齡']) {
+        await groups.nth(1).getByText(grade, { exact: true }).click();
+        for (const size of ['未滿 5 人', '5–14 人', '15 人以上']) {
+          await groups.nth(2).getByText(size, { exact: true }).click();
+          const profile = [duration + ' 分鐘', grade, size];
+          const title = await page.locator('#plan-title').innerText();
+          assert.ok(profile.every(option => title.includes(option)), title);
+          const rows = await page.locator('.row').evaluateAll(items => items.map(row => ({
+            phase: row.dataset.phase,
+            range: row.querySelector('.time').textContent.match(/\d+/g).map(Number),
+            minutes: Number.parseInt(row.querySelector('.minutes').textContent, 10)
+          })));
+          assert.deepEqual(rows.map(row => row.phase), phases, title);
+          assert.ok(rows[0].minutes >= 5 && rows[0].minutes <= 10, title);
+          let elapsed = 0;
+          for (const row of rows) {
+            assert.ok(row.minutes > 0, title);
+            assert.deepEqual(row.range, [elapsed, elapsed + row.minutes], title);
+            elapsed += row.minutes;
+          }
+          assert.equal(elapsed, duration, title);
+        }
+      }
+    }
+  });
   assert.deepEqual(errors, []);
 });
