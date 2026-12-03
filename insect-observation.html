@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2d4437">
+<title>你為什麼會怕昆蟲？｜備課昆蟲架</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--forest:#2d4437;--leaf:#536d53;--ink:#252e28;--muted:#535f55;--cream:#fbf8ef;--sand:#d8ceae;--line:#d5d5c3;--amber:#875d27}
+html{scroll-behavior:smooth;scroll-padding-top:15px}
+body{margin:0;background:#ebe8dc;color:var(--ink);font:17px/1.72 system-ui,"Microsoft JhengHei",sans-serif;overflow-wrap:break-word}
+a{color:#315944;text-decoration-thickness:1px;text-underline-offset:4px}
+a:focus-visible{outline:3px solid #b67722;outline-offset:4px}
+h1,h2,h3,p,ol,dl,dd,figure,blockquote{margin:0}
+h1,h2{font-family:"Noto Serif TC","PMingLiU",serif;line-height:1.25;letter-spacing:.015em}
+h1{font-size:clamp(2.45rem,6vw,4.2rem);text-wrap:balance}
+h2{font-size:clamp(1.65rem,3.2vw,2.2rem)}
+h3{font-size:1.05rem;line-height:1.45}
+.top{background:#302d24;color:#fff1cf}
+.top nav{max-width:940px;margin:auto;padding:10px 26px;display:flex;gap:18px;align-items:center}
+.top a{color:inherit;font-weight:650}.top a:first-child{text-decoration:none}
+.top a:last-child{margin-left:auto}
+main{width:min(940px,100%);margin:28px auto 45px}
+.sheet{background:var(--cream);padding:clamp(24px,5.8vw,68px);margin-bottom:18px;box-shadow:0 2px 8px #2d44370c}
+.running{color:var(--leaf);font-size:.83rem;letter-spacing:.08em;font-weight:750;border-bottom:1px solid var(--line);padding-bottom:9px;margin-bottom:24px}
+.hero,.split{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(180px,1fr);gap:30px;align-items:center}
+.hero h1{color:var(--forest);margin:.14em 0 .26em}
+.hero-tag,.kind,.folio{font-size:.8rem;font-weight:750;color:var(--amber);letter-spacing:.06em}
+.hero p{color:#48554b}
+.specimen{display:grid;place-items:center;text-align:center;padding:15px 14px 11px;background:#e7ebdb;border:1px solid #ccd1be;border-radius:90px 90px 10px 10px}
+.specimen svg,.specimen img{display:block;width:100%;height:150px;object-fit:contain;mix-blend-mode:multiply}
+.specimen figcaption{font-size:.86rem;color:#425746;font-weight:650;line-height:1.4;margin-top:3px}
+.specimen small{display:block;font-size:.76rem;font-weight:480}
+.field{margin-top:29px}.field h2{margin-bottom:9px}
+.field p+p{margin-top:8px}.kind{display:block;margin-bottom:4px}
+.say{border-left:4px solid #738865;background:#edf0e3;padding:11px 17px;margin:11px 0 9px;color:#293f30}
+.say b,.note b{color:#3d5941}
+.note{margin-top:8px;font-size:.94rem;color:var(--muted)}
+.split{grid-template-columns:minmax(0,1fr) 156px}
+.split .specimen svg{height:100px}
+.plates{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:13px 0}
+.plate{border:1px solid var(--line);display:grid;grid-template-columns:82px minmax(0,1fr);align-items:center;gap:8px;padding:10px;background:#f5f2e7;border-radius:8px}
+.plate svg,.plate img{width:82px;height:85px;display:block;object-fit:contain;mix-blend-mode:multiply}
+.plate figcaption{font-size:.86rem;line-height:1.5;color:var(--muted)}.plate strong{display:block;color:var(--ink)}
+.sequence{list-style:none;padding:0;counter-reset:step;margin:17px 0}
+.sequence li{counter-increment:step;display:grid;grid-template-columns:38px 1fr;gap:13px;border-top:1px solid var(--line);padding:13px 0}
+.sequence li:last-child{border-bottom:1px solid var(--line)}
+.sequence li:before{content:counter(step);font-variant-numeric:tabular-nums;display:grid;place-items:center;align-self:start;width:34px;height:34px;border:1px solid #84947b;color:var(--forest);border-radius:50%;font-weight:750}
+.sequence p{font-size:.95rem;color:#4f594e}
+.sources{border-top:1px solid var(--line);padding-top:12px;margin-top:22px;color:var(--muted);font-size:.83rem}
+.sources h3{font-size:.9rem}.sources ul{padding-left:1.2em;margin:5px 0}
+.part-end{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);margin-top:22px;padding-top:7px;color:var(--muted);font-size:.75rem}
+@media(max-width:650px){body{font-size:16px}.top nav{padding:10px 16px;gap:8px}.top span{display:none}main{margin:0 auto}.sheet{padding:24px 18px}.hero,.split{gap:14px}.hero{grid-template-columns:minmax(0,1fr) 112px}.hero h1{font-size:clamp(1.9rem,6.6vw,2.6rem)}.hero-tag{font-size:.73rem}.specimen{padding:10px 6px 8px}.specimen svg,.specimen img{height:92px}.specimen small{display:none}.split{grid-template-columns:minmax(0,1fr) 98px}.split .specimen svg{height:76px}.plates{gap:7px}.plate{display:block;text-align:center;padding:8px}.plate img,.plate svg{margin:auto;width:70px;height:65px}.field{margin-top:24px}}
+@media(max-width:400px){.hero{grid-template-columns:minmax(0,1fr) 90px}.specimen figcaption{font-size:.73rem}.split{display:block}.split .specimen{margin:12px 0 4px;display:flex;align-items:center;justify-content:center;border-radius:8px;gap:7px}.split .specimen svg{width:55px;height:56px}.split .specimen small{display:block}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@page{size:A4;margin:14mm 17mm}
+@media print{
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{background:white;font:12pt/1.55 "Microsoft JhengHei","Noto Sans CJK TC",sans-serif}
+ .top{display:none}main{width:auto;margin:0}.sheet{padding:0;margin:0;box-shadow:none;background:white;break-after:page}.sheet:last-child{break-after:auto}
+ .running{font-size:9pt;margin-bottom:4mm;padding-bottom:2mm}.hero{grid-template-columns:minmax(0,1fr) 42mm;gap:7mm}.hero h1{font-size:29pt}
+ .hero-tag,.kind,.folio{font-size:9pt}.specimen{padding:2mm}.specimen svg,.specimen img{height:29mm}.specimen figcaption{font-size:9pt}.specimen small{display:block;font-size:8pt}
+ h2{font-size:18pt}h3{font-size:12pt}.field{margin-top:5mm}.field h2{margin-bottom:2mm}.field p+p{margin-top:1.5mm}
+ .say{padding:2.5mm 4mm;margin:2.5mm 0}.note,.sequence p{font-size:11pt}.split{grid-template-columns:minmax(0,1fr) 38mm;gap:5mm}.split .specimen svg{height:24mm}
+ .plates{margin:3mm 0;gap:3mm}.plate{grid-template-columns:25mm 1fr;gap:2mm;padding:2mm}.plate img,.plate svg{width:25mm;height:26mm}.plate figcaption{font-size:10pt}
+ .sequence{margin:4mm 0}.sequence li{padding:2.5mm 0;grid-template-columns:8mm 1fr;gap:3mm}.sequence li:before{width:7mm;height:7mm}
+ .sources{margin-top:4mm;padding-top:2mm;font-size:9pt}.sources h3{font-size:10pt}.part-end{margin-top:5mm;font-size:8pt;padding-top:2mm}
+ figure,blockquote,.sequence li,.part-end{break-inside:avoid}a{color:var(--ink)}
+}
+</style>
+</head>
+<body>
+<header class="top"><nav aria-label="備課導覽"><a href="./index.html">← 備課昆蟲架</a><span>／　教師備課資料庫</span><a href="insect-observation.pdf" download>下載列印版 PDF</a></nav></header>
+<main>
+<article aria-label="陪孩子觀察昆蟲的教師圖解">
+<section class="sheet" aria-labelledby="title">
+  <p class="running">備課昆蟲架　／　活體觀察</p>
+  <div class="hero">
+    <div><p class="hero-tag">羊羊老師的帶班筆記</p><h1 id="title">你為什麼會怕昆蟲？</h1><p>碰到孩子把手縮回去，我會先把觀察盒留在自己這邊，問問他在擔心什麼。願意站遠一點，看清楚一個小地方，就已經在做生態觀察了。</p></div>
+    <figure class="specimen"><svg role="img" aria-label="馬達加斯加嘶嘶蟑螂的俯視圖，可見長觸角和分節的腹部" viewBox="-60 -60 120 120" xmlns="http://www.w3.org/2000/svg"><g><path d="M-12 -12 L-24 -18 L-29 -31" fill="none" stroke="#3a2214" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g><g><path d="M12 -12 L24 -18 L29 -31" fill="none" stroke="#3a2214" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g><g><path d="M-14 0 L-28 -2 L-35 8" fill="none" stroke="#3a2214" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g><g><path d="M14 0 L28 -2 L35 8" fill="none" stroke="#3a2214" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g><g><path d="M-14 10 L-26 21 L-31 37" fill="none" stroke="#3a2214" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g><g><path d="M14 10 L26 21 L31 37" fill="none" stroke="#3a2214" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g><g><path d="M-3 -27 L-13 -46 L-22 -57" fill="none" stroke="#2c170c" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g><g><path d="M3 -27 L13 -46 L22 -57" fill="none" stroke="#2c170c" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g><ellipse cx="0" cy="12" rx="17" ry="27" fill="#4b2a16" stroke="#a8662f" stroke-width="1.6"/><path d="M-16 -2 Q0 3 16 -2" fill="none" stroke="#2a150a" stroke-width="1.4"/><path d="M-16 5 Q0 10 16 5" fill="none" stroke="#2a150a" stroke-width="1.4"/><path d="M-16 12 Q0 17 16 12" fill="none" stroke="#2a150a" stroke-width="1.4"/><path d="M-16 19 Q0 24 16 19" fill="none" stroke="#2a150a" stroke-width="1.4"/><path d="M-16 26 Q0 31 16 26" fill="none" stroke="#2a150a" stroke-width="1.4"/><path d="M-17 -10 C-17 -24 -8 -28 0 -28 C8 -28 17 -24 17 -10 C10 -6 -10 -6 -17 -10Z" fill="#3b2112" stroke="#b97a3a" stroke-width="1.6"/><ellipse cx="-5" cy="-19" rx="3.2" ry="2.6" fill="#2a160a"/><ellipse cx="5" cy="-19" rx="3.2" ry="2.6" fill="#2a160a"/><ellipse cx="-7" cy="6" rx="4" ry="12" fill="#fff" opacity=".1"/></svg><figcaption>馬達加斯加嘶嘶蟑螂<small>先找找牠長長的觸角</small></figcaption></figure>
+  </div>
+  <div class="field"><h2>先聽孩子怎麼說</h2>
+    <blockquote class="say">「大家有沒有想過，自己為什麼會怕昆蟲？有人怕牠突然跑過來，有人擔心手會髒。你呢？想說就說，也可以先聽大家講。」</blockquote>
+    <p>我上課最常聽到三種答案：「我覺得牠很髒」、「牠會不會有毒？」還有人很直接：「沒有，我就是看著不喜歡，感覺就是討厭。」先回他一句：「原來你擔心這個呀。」</p>
+  </div>
+  <div class="field"><h2>從一隻蟑螂說起</h2>
+    <p>說到蟑螂，你會想到廚房，還是森林？馬達加斯加嘶嘶蟑螂會吃掉落、腐爛的果實和植物殘屑，也參與森林裡的養分循環。</p>
+    <p>北海道有位作者回憶，自己第一次看到蟑螂時，還以為牠跟鍬形蟲或獨角仙是親戚呢！講到這裡，可以問問孩子：「如果我還沒告訴你牠叫蟑螂，你第一眼會注意到什麼？」</p>
+    <p class="note">過去的經驗和身邊人的反應，都可能影響我們怎麼看昆蟲。讓孩子自己選距離，今天願意多看一眼，就是一個發現的機會。</p>
+  </div>
+  <div class="field"><span class="kind">孩子說</span><h2>「可是牠很髒耶！」</h2>
+    <p>我會從孩子熟悉的生活講起：「我們吃的菜也從土裡長出來呀。看到菜葉上的泥巴，我們知道回家要洗菜。那今天看完蟲，拿點心以前，我們一起做什麼？」</p>
+    <p class="note"><b>老師接著做</b>　先把點心和水壺留在另一區。碰過飼養盒或動物後，用肥皂和流動清水洗手，再去吃東西。老師照顧的動物也可能帶有微生物。</p>
+  </div>
+  <footer class="part-end"><span>羊羊老師的帶班筆記</span><span>先聽孩子說</span></footer>
+</section>
+<section class="sheet" aria-labelledby="risks">
+  <p class="running">備課昆蟲架　／　活體觀察</p>
+  <span class="kind">孩子說</span><h2 id="risks">「牠會不會夾我？有沒有毒？」</h2>
+  <blockquote class="say">「你擔心牠會夾你呀。手先放桌上，我們隔著盒子看。你指的是哪個部位？」</blockquote>
+  <p>我會指給孩子看：「鍬形蟲頭前面那一對是大顎，會夾。雄的長戟大兜蟲有角，可以把對手抬起來。再看腳尖，能在樹皮上攀牢的爪，也可能勾到手。」</p>
+  <p>有些椿象受到干擾會釋放氣味，有些節肢動物則會分泌刺激性物質。遇到這些動物，我們用圖卡、標本或蓋好的盒子來觀察。</p>
+  <div class="plates">
+    <figure class="plate"><svg role="img" aria-label="彩虹鍬形蟲的俯視圖，頭部前方有一對彎曲的大顎" viewBox="-60 -60 120 120" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="rb1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22c97a"/><stop offset=".3" stop-color="#f2cf3b"/><stop offset=".55" stop-color="#ff5f6d"/><stop offset=".8" stop-color="#8a5cff"/><stop offset="1" stop-color="#21b3e6"/>
+      </linearGradient></defs><g transform="scale(0.9 0.92)"><g><path d="M-9 -8 L-20 -16 L-24 -30" fill="none" stroke="#1a120c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g><g><path d="M9 -8 L20 -16 L24 -30" fill="none" stroke="#1a120c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g><g><path d="M-11 3 L-25 0 L-32 9" fill="none" stroke="#1a120c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g><g><path d="M11 3 L25 0 L32 9" fill="none" stroke="#1a120c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g><g><path d="M-11 14 L-23 23 L-27 37" fill="none" stroke="#1a120c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g><g><path d="M11 14 L23 23 L27 37" fill="none" stroke="#1a120c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g><g><path d="M-4 -26 L-9 -31 L-12 -30" fill="none" stroke="#1a120c" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></g><g><path d="M4 -26 L9 -31 L12 -30" fill="none" stroke="#1a120c" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M0 -4 C-20 -4 -21 18 -17 30 C-13 40 -4 42 0 42 C4 42 13 40 17 30 C21 18 20 -4 0 -4Z" fill="url(#rb1)" stroke="#1b2c24" stroke-width="1"/><path d="M0 -3 L0 41" stroke="#1b2c24" stroke-width="1" opacity=".7"/><ellipse cx="-8" cy="10" rx="4" ry="11" fill="#fff" opacity=".18"/><path d="M-15 -6 C-16 -16 -10 -20 0 -20 C10 -20 16 -16 15 -6 C10 -2 -10 -2 -15 -6Z" fill="url(#rb1)" stroke="#1b2c24" stroke-width="1"/><ellipse cx="-6" cy="-13" rx="4" ry="2.5" fill="#fff" opacity=".2"/><ellipse cx="0" cy="-23" rx="7" ry="5" fill="#1d6b4a"/></g><path d="M-4 -26 C-13 -30 -15 -39 -9 -46 C-10 -39 -7 -33 -1 -28Z" fill="#3b2a6b"/><g transform="scale(-1 1)"><path d="M-4 -26 C-13 -30 -15 -39 -9 -46 C-10 -39 -7 -33 -1 -28Z" fill="#3b2a6b"/></g></svg><figcaption><strong>彩虹鍬形蟲</strong>找頭部前方一對大顎。可以請孩子在空中比出它們的位置。</figcaption></figure>
+    <figure class="plate"><img src="images/a05.webp" alt="雨林蠍前方的大螯與上彎的尾部"><figcaption><strong>雨林蠍</strong>沿著尾部找尾刺。蠍子屬於蛛形類，觀察時保持盒蓋關好。</figcaption></figure>
+  </div>
+  <p class="note"><b>老師先確認</b>　課前核對當天物種、個體狀況與課程的接觸規則。孩子在野外看到陌生生物，可以退開觀察、畫下特徵。外形光滑、顏色漂亮，都不足以判定可以觸摸。</p>
+  <div class="field split">
+    <div><span class="kind">孩子說</span><h2>「我就是不喜歡牠。」</h2>
+    <p>美醜自在人心。我當昆蟲老師之後，越看越覺得昆蟲好看。可是孩子今天覺得不好看，也可以有自己的眼光。我會換個問題問他：「那你第一眼注意到哪裡？能指給我看嗎？」</p></div>
+    <figure class="specimen"><svg role="img" aria-label="螞蟻的俯視圖，可見頭部觸角、胸部的六隻腳和腹部" xmlns="http://www.w3.org/2000/svg" viewBox="-21 -31 42 53"><g><path d="M-3 -5 L-11 -10 L-15 -17" fill="none" stroke="#24140b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g><g><path d="M3 -5 L11 -10 L15 -17" fill="none" stroke="#24140b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g><g><path d="M-3 -2 L-13 -1 L-17 5" fill="none" stroke="#24140b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g><g><path d="M3 -2 L13 -1 L17 5" fill="none" stroke="#24140b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g><g><path d="M-3 1 L-11 7 L-15 16" fill="none" stroke="#24140b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g><g><path d="M3 1 L11 7 L15 16" fill="none" stroke="#24140b" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g><g><path d="M-2 -17 L-4 -24 L-10 -28" fill="none" stroke="#24140b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g><g><path d="M2 -17 L4 -24 L10 -28" fill="none" stroke="#24140b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g><ellipse cx="0" cy="13" rx="6.5" ry="8.5" fill="#24140b"/><path d="M-6 11 Q0 13 6 11 M-6 16 Q0 18 6 16" stroke="#5a3a26" stroke-width=".8" fill="none"/><circle cx="0" cy="5" r="1.8" fill="#24140b"/><ellipse cx="0" cy="-3" rx="3" ry="6" fill="#7a3a1d"/><ellipse cx="0" cy="-13" rx="5.4" ry="5.4" fill="#24140b"/><path d="M-2 -18 L-1 -21 M2 -18 L1 -21" stroke="#24140b" stroke-width="1.6"/></svg><figcaption>螞蟻<small>兩根觸角從哪裡伸出來？</small></figcaption></figure>
+  </div>
+  <blockquote class="say">「你看螞蟻前面這兩根會動的東西。跟著圖從頭、胸看到腹部，再找找看，六隻腳是從哪一段長出來的？」</blockquote>
+  <p>孩子可能還是覺得牠長得奇怪，卻已經發現觸角長在頭上、腳長在胸部。遇到愛做東西的孩子，還能再問：「如果你要設計一台會探路的小機器，你想借用牠哪個構造？」從一個發現出發，就有機會談到仿生。</p>
+  <footer class="part-end"><span>羊羊老師的帶班筆記</span><span>把擔心變成觀察題</span></footer>
+</section>
+<section class="sheet" aria-labelledby="steps">
+  <p class="running">備課昆蟲架　／　活體觀察</p>
+  <h2 id="steps">今天想看多近，由孩子選</h2>
+  <p>我希望孩子知道，對陌生的小生物多一分警覺是好事。下次他也許願意再靠近一點，也可能還是喜歡畫圖。老師可以把下面幾種方式擺出來，讓孩子隨時換。</p>
+  <ol class="sequence">
+    <li><div><h3>在座位看圖，找一個特徵</h3><p>「你坐這裡就看得到。用手在自己的圖上指一指，哪一個地方最特別？」想當記錄員的孩子，也可以畫下來。</p></div></li>
+    <li><div><h3>靠近閉合的觀察盒，看牠怎麼動</h3><p>老師把盒子放穩，不突然把動物帶到孩子面前。「你看到牠先動觸角，還是先移動腳？」孩子往後退時，就把距離留給他。</p></div></li>
+    <li><div><h3>想試試的孩子，先看老師示範</h3><p>先確認今天的物種和這隻動物都適合接觸，老師也能在旁照看。依圖鑑示範，把手放低、讓牠有地方攀附。再問孩子：「你想試試，還是繼續看？」孩子說停、動物想走，就停下來。</p></div></li>
+    <li><div><h3>收好觀察盒，洗完手再說發現</h3><p>帶大家用肥皂和流動清水洗手。回座時問：「今天有沒有哪個小地方，是你原本沒注意到的？」看圖和隔盒觀察的孩子也能分享。</p></div></li>
+  </ol>
+  <blockquote class="say">「你今天願意告訴我你怕什麼，還找到了牠的觸角。這就是你自己的觀察。」</blockquote>
+  <section class="sources" aria-label="延伸查證"><h3>備課出處</h3><ul>
+    <li><a href="https://domingo.ne.jp/zh-hant/article/21275/1">北海道作者的初次相遇（Domingo，第七則）</a></li>
+    <li><a href="https://www.bpzoo.org/animals/invertebrates/cockroach/">嘶嘶蟑螂在森林吃什麼？（Buttonwood Park Zoo）</a></li>
+    <li><a href="https://www.nhm.ac.uk/discover/stag-beetles.html">鍬形蟲的大顎（倫敦自然史博物館）</a> · <a href="https://animals.sandiegozoo.org/animals/scorpion">蠍子的尾刺（聖地牙哥動物園）</a></li>
+    <li><a href="https://www.cdc.gov/healthy-pets/schools-daycares/index.html">校園動物觀察與洗手（美國 CDC）</a></li>
+    <li><a href="https://pubmed.ncbi.nlm.nih.gov/17651688/">別人的表情會怎麼影響孩子對陌生動物的反應？（Askew 與 Field）</a></li>
+  </ul></section>
+  <footer class="part-end"><span>羊羊老師的帶班筆記</span><span>陪孩子照自己的步調觀察</span></footer>
+</section>
+</article>
+</main>
+</body>
+</html>

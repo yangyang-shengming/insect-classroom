@@ -111,7 +111,7 @@
 
   function animalMenu(lesson) {
     return modulePage(lesson,'animals',
-      moduleHead('animals','昆蟲互動','拿到觀察盒後，打開對應的任務。也可以直接使用圖卡。','')+
+      moduleHead('animals','昆蟲互動','拿到觀察盒後，打開對應的任務。也可以直接使用圖卡。',action('./insect-observation.html','孩子怕蟲怎麼帶？',true))+
       `<h2 class="picker-q">今天現場有什麼？</h2><div class="field-animals-choice">${Object.entries(observations).map(([key,o])=>
         `<a class="field-animal" href="${pathFor('animals',key)}">${animalArt(key,o)}
         <div><strong>${esc(o.label)}</strong><span>${esc(o.clue)}</span></div>${arrow}</a>`).join('')}</div>`);
