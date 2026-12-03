@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const output = join(root, 'dist');
-const assets = ['index.html', 'materials.html', 'lesson-timeline.html', 'styles.css', 'lessons.js', 'sample.js', 'hub.css', 'hub.js', 'library.js', 'app.js', 'schools.css'];
+const assets = ['index.html', 'materials.html', 'lesson-timeline.html', 'insect-observation.html', 'insect-observation.pdf', 'styles.css', 'lessons.js', 'sample.js', 'hub.css', 'hub.js', 'library.js', 'app.js', 'schools.css'];
 const builds = [
   { name: 'snail', course: 'c01', image: 'snail/p02' },
   { name: 'mosquito', course: 'c02', image: 'mosq/p02' },

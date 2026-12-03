@@ -23,6 +23,7 @@ node build.mjs
 | 八堂教案與知識投影 | `lessons.js`、`app.js`、`library.js` |
 | 《大自然的清道夫》示範教案與補給站 | `sample.js`、`hub.js` |
 | 《大自然的清道夫》新手帶課時間表（課長、年級、人數） | `lesson-timeline.html` |
+| 陪孩子觀察昆蟲的教師手冊（網頁與列印版） | `insect-observation.html`、`insect-observation.pdf` |
 | 蝸牛與蚊子的另一套課堂圖解 | `kits/` 內的模型資料、照片，以及 `brick-geometry.js`、`brick-guide.js`、`brick-orbit.js`、`brick-workshop.*` |
 | 補習班選課與課程洽詢入口 | `schools.template.html` |
 

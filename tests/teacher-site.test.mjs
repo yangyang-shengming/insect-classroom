@@ -11,7 +11,7 @@ const mount = '/insect-classroom/';
 const dist = resolve(fileURLToPath(new URL('../dist/', import.meta.url)));
 const mime = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript',
-  '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp'
+  '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.pdf': 'application/pdf'
 };
 
 // Mount like GitHub Pages so a link accidentally rooted at "/" fails the test.
@@ -131,6 +131,17 @@ test('teacher home, lesson links, projection, 3D assembly and teaching timeline'
         }
       }
     }
+  });
+  await t.test('observation guide and its printable PDF are available with the classroom materials', async () => {
+    for (const entry of [home, home + 'materials.html#animals', home + 'materials.html#c01/animals']) {
+      await page.goto(entry);
+      await page.locator('a[href$="insect-observation.html"]').click();
+      assert.equal(page.url(), home + 'insect-observation.html');
+    }
+    const href = await page.locator('a[href$="insect-observation.pdf"]').first().getAttribute('href');
+    const pdf = await page.request.get(new URL(href, page.url()).href);
+    assert.equal(pdf.status(), 200);
+    assert.equal((await pdf.body()).subarray(0, 5).toString(), '%PDF-');
   });
   assert.deepEqual(errors, []);
 });
