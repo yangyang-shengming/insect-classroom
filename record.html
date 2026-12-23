@@ -15,6 +15,12 @@
 .rc-sheet header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 30px;align-items:baseline}.rc-sheet h2{font-size:1.35rem}.rc-sheet header p{font-size:.95rem}
 .rc-sheet table{width:100%;margin-top:10px;border-collapse:collapse;table-layout:fixed}.rc-sheet th,.rc-sheet td{border:1px solid #888;padding:6px 5px;vertical-align:top;font-size:.82rem;line-height:1.4;text-align:left}.rc-sheet th b{display:block;font-size:1rem}.rc-sheet th{font-weight:400}.rc-sheet .who{width:15%}.rc-sheet .more{width:13%}.rc-sheet tbody td{height:34px}
 .rc-key{margin-top:10px;line-height:1.7;font-size:.95rem}.rc-key b{margin-right:.2em}.rc-sheet,.rc-sheet header p,.rc-key{color:#111}
+.rc-tell{margin-top:44px;max-width:900px}.rc-tell h2{font-size:1.5rem}.rc-tell>p{margin-top:6px;line-height:1.75}
+.rc-tell fieldset{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0;padding:10px 0;border:0;border-top:1px solid var(--rule)}.rc-tell legend{float:left;flex:1 1 320px;padding:0;font-weight:700;line-height:1.5}
+.rc-tell label{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:4px 14px;border:1px solid var(--rule);border-radius:22px;background:#fff;cursor:pointer}.rc-tell label:has(:checked){border-color:var(--leaf);box-shadow:inset 0 0 0 1px var(--leaf);font-weight:700}.rc-tell label:has(:focus-visible){outline:3px solid var(--leaf);outline-offset:2px}.rc-tell input{width:18px;height:18px;margin:0;accent-color:var(--leaf)}
+.rc-tell textarea{display:block;width:100%;margin-top:18px;padding:14px 16px;border:1px solid var(--rule);border-radius:12px;background:#fff;color:#111;font:inherit;line-height:1.7;resize:vertical}.rc-tell .rc-tools{align-items:center;margin:12px 0 0}
+.rc-tell label:has([value=""]:checked){border-color:var(--rule);background:transparent;box-shadow:none;font-weight:400}
+@media (max-width:600px){.rc-tell legend{flex-basis:100%}.rc-tell fieldset{gap:6px 8px}.rc-tell label{position:relative;padding:4px 13px}.rc-tell label:has(:checked){background:#e1ecd9}.rc-tell input{position:absolute;opacity:0}}@media print{.rc-tell{display:none}}
 @media print{@page{size:A4;margin:10mm}html:root,body{background:#fff;color:#000}.top,.site-header,.footer,.site-footer,footer,.skip,.rc>h1,.rc-lead,.rc-num,.rc-tools{display:none!important}
  .rc{width:auto;max-width:none;margin:0;padding:0}.rc-view{overflow:visible}.rc-sheet{min-width:0;padding:0;border:0;break-inside:avoid}.rc-sheet+.rc-sheet{margin:0;break-before:page}.rc-sheet h2{font-size:15pt;color:#000}.rc-sheet header p{font-size:10pt;color:#000}.rc-key{color:#000}
  .rc-sheet table{width:calc(100% - 1mm);margin-top:2mm}.rc-sheet th,.rc-sheet td{padding:1.2mm;font-size:8.4pt;color:#000}.rc-sheet th b{font-size:10.5pt}.rc-sheet tbody td{height:9.4mm;padding:0}.rc-key{margin-top:2.5mm;font-size:9.6pt;line-height:1.55}}
@@ -33,12 +39,27 @@
   <label class="rc-num">班上有 <input type="number" id="kids" min="1" max="60" inputmode="numeric" value="12"> 個孩子</label>
   <div class="rc-tools"><button type="button" class="button solid" id="print">列印</button><a class="button" href="prep.html">開課準備</a></div>
   <div class="rc-view" id="sheets" tabindex="0" aria-label="紀錄表預覽"></div>
+  <section class="rc-tell" aria-labelledby="tell"><h2 id="tell">寫給一位家長</h2><p>看著紀錄表點 ○ 或 △，下面就寫好一段話。傳之前加一句你親眼看到的事。</p>
+    <div id="picks"></div>
+    <textarea id="message" rows="12" aria-label="寫給家長的話" placeholder="先在上面點一項"></textarea>
+    <div class="rc-tools"><button type="button" class="button solid" id="copy">複製</button><span role="status" id="copied"></span></div></section>
 </main>
 <footer class="footer"><div><span>國王才藝</span><span>昆蟲教學手冊</span></div><a href="materials.html#courses">回到課程總覽</a></footer>
 <script src="lesson-plans.js"></script>
+<script src="first-time.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const list = Object.values(window.LESSON_PLANS).map(({can}, i) => [i + 1, can]);
+const letterTo = (marks) => {
+  const pick = kind => list.filter(([no]) => marks[no] === kind);
+  const yes = pick('yes'), help = pick('help');
+  if (!yes.length && !help.length) return '';
+  const lines = rows => rows.map(([, can]) => '・' + can).join('\n');
+  return ['您好，跟您分享孩子在昆蟲探險課的學習。',
+    yes.length && '現在自己做得到：\n' + lines(yes),
+    help.length && '提醒一下就做得到：\n' + lines(help),
+    '回家可以一起玩：' + Object.values(window.FIRST_TIME)[(help[0] || list.at(-1))[0] - 1].home].filter(Boolean).join('\n\n');
+};
 const size = 20;
 const sheet = rows => `<article class="rc-sheet"><header><h2>昆蟲探險課　全班學習紀錄</h2><p>班級＿＿＿＿＿＿　老師＿＿＿＿＿＿　開始日期＿＿＿＿＿</p></header>
   <table><thead><tr><th class="who"><b>名字</b></th>${list.map(([no, can]) => `<th><b>${no}</b>${can}</th>`).join('')}<th class="more"><b>想記住的事</b></th></tr></thead>
@@ -52,6 +73,19 @@ try { $('kids').value = JSON.parse(localStorage.getItem('insect-prep'))?.kids ||
 $('kids').oninput = draw;
 $('print').onclick = () => print();
 draw();
+// 一次寫一位孩子。選了什麼不會存起來。
+$('picks').innerHTML = list.map(([no, can]) => `<fieldset><legend>${no}　${can}</legend>${[['yes', '○ 自己會'], ['help', '△ 提醒後會'], ['', '還沒看到']].map(([value, text]) => `<label><input type="radio" name="p${no}" value="${value}"${value ? '' : ' checked'}>${text}</label>`).join('')}</fieldset>`).join('');
+$('picks').onchange = () => {
+  const marks = Object.fromEntries(list.map(([no]) => [no, document.querySelector(`[name=p${no}]:checked`).value]));
+  $('message').value = letterTo(marks);
+  $('copied').textContent = '';
+};
+$('copy').onclick = async () => {
+  const box = $('message');
+  if (!box.value.trim()) { $('copied').textContent = '先在上面點一項。'; return; }
+  try { await navigator.clipboard.writeText(box.value); $('copied').textContent = '複製好了，貼給那一位家長。'; }
+  catch { box.focus(); box.select(); $('copied').textContent = '文字已經選好，長按或按 Ctrl+C 複製。'; }
+};
 </script>
 </body>
 </html>

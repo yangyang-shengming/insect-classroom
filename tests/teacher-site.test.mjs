@@ -657,3 +657,19 @@ test('全班學習紀錄：八堂各看一件事，二十人一張，下課畫�
   }
   assert.deepEqual(await page.evaluate(() => [localStorage.length, document.querySelectorAll('#sheets input').length]), [0, 0]);
 });
+
+test('寫給一位家長：先說做得到的，再說提醒後做得到的，沒點就沒有內容', async t => {
+  const browser = await chromium.launch({executablePath: process.env.CHROME_PATH});
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.goto(new URL('../dist/record.html', import.meta.url).href);
+  await page.locator('[name=p5][value=help]').check({force: true});
+  await page.locator('[name=p1][value=yes]').check({force: true});
+  const text = await page.inputValue('#message');
+  assert.ok(text.indexOf('說出落葉變成養分的三步') < text.indexOf('數腳，說出蜘蛛為什麼不是昆蟲'));
+  assert.ok(text.includes(await page.evaluate(() => window.FIRST_TIME.c05.home)));
+  await page.locator('[name=p5][value=""]').check({force: true});
+  assert.ok(!(await page.inputValue('#message')).includes('提醒一下'));
+  await page.locator('[name=p1][value=""]').check({force: true});
+  assert.equal(await page.inputValue('#message'), '');
+});
