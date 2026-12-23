@@ -78,7 +78,8 @@ test('teacher home, lesson links, projection, 3D assembly and teaching timeline'
     assert.deepEqual(links, [
       home + 'first-time.html#c' + id,
       material + (number === 1 ? 'c01/reference' : 'c' + id),
-      material + (number === 1 ? 'c01/knowledge' : 'knowledge/c' + id) + '/project/1'
+      material + (number === 1 ? 'c01/knowledge' : 'knowledge/c' + id) + '/project/1',
+      home + 'review.html#c' + id
     ]);
   }
   await page.getByRole('link', { name: '投影知識簡報' }).click();

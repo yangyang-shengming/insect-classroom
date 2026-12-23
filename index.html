@@ -1438,7 +1438,7 @@ function applyHighlight(){
     ok=sp=>L.ids.includes(sp.id);
     info.classList.add('show');
     info.innerHTML=`<p><strong>${L.no}｜${L.t}</strong>　${L.theme}</p>
-      <div class="lesson-actions"><a href="first-time.html#${course}">第一次教這堂</a><a href="materials.html#${course==='c01' ? 'c01/reference' : course}">本堂教案</a><a class="project" href="materials.html#${slides}/project/1">投影知識簡報</a></div>
+      <div class="lesson-actions"><a href="first-time.html#${course}">第一次教這堂</a><a href="materials.html#${course==='c01' ? 'c01/reference' : course}">本堂教案</a><a class="project" href="materials.html#${slides}/project/1">投影知識簡報</a><a href="review.html#${course}">蟲蟲偵探複習</a></div>
       <p>可搭配觀察的生物有${L.ids.map(id=>byId(id).name).join('、')}。點選今天拿到的生物。架上找不到時，可用<a href="materials.html#animals">其他活體與圖卡教材</a>。</p>
       ${L.note?`<p>${L.note}</p>`:''}`;
   } else {
@@ -1940,7 +1940,7 @@ const TOUR=[
    text:'點一個課名，就能開啟教案或直接投影。木櫃會照亮能搭配的生物，今天拿到其他生物也可以點。',
    before:()=>{ensureHome(); curLesson='04'; curFilter='all'; applyHighlight();}},
   {sel:'#lessonInfo .lesson-actions', title:'備課看教案，上課開投影',
-   text:'「第一次教這堂」五分鐘看完重點和開場白；「本堂教案」有老師的帶課內容；「投影知識簡報」直接從第一張開始。臨時多出三到五分鐘，清道夫知識補給站還有一題「觀察還是猜想？」。',
+   text:'「第一次教這堂」五分鐘看完重點和開場白；「本堂教案」有老師的帶課內容；「投影知識簡報」直接從第一張開始；「蟲蟲偵探複習」給孩子課後玩。臨時多出三到五分鐘，清道夫知識補給站還有一題「觀察還是猜想？」。',
    before:()=>{ensureHome(); curLesson='04'; curFilter='all'; applyHighlight();}},
   {sel:'#filters', title:'也可以快速篩選',
    text:'想找「不是昆蟲」「台灣本土」或「可以上手」的？點這一排就能一次篩出來。',

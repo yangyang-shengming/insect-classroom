@@ -2,7 +2,7 @@
 
 [開啟教師網站](https://yangyang-shengming.github.io/insect-classroom/) · [新手帶課時間表](https://yangyang-shengming.github.io/insect-classroom/lesson-timeline.html) · [手作工坊](https://yangyang-shengming.github.io/insect-classroom/#workshop) · [補習班選課](https://yangyang-shengming.github.io/insect-classroom/schools.html)
 
-老師可從木櫃首頁選八堂課的教案與投影，點選當天拿到的生物，或依材料包進入手作工坊。首次備課可按「使用說明」。工坊收錄 11 款可旋轉的 3D 積木，並附原廠說明書照片。
+老師可從木櫃首頁選八堂課的教案與投影，點選當天拿到的生物，或依材料包進入手作工坊。第一次教某一堂，先看該堂的「第一次教」小抄。首次使用可按「使用說明」。孩子課後可以玩「蟲蟲偵探」複習，紀錄只存在自己的裝置。工坊收錄 11 款可旋轉的 3D 積木，並附原廠說明書照片。
 
 ## 本機預覽
 
@@ -23,6 +23,8 @@ node build.mjs
 | 八堂教案與知識投影 | `lessons.js`、`app.js`、`library.js` |
 | 《大自然的清道夫》示範教案與補給站 | `sample.js`、`hub.js` |
 | 《大自然的清道夫》新手帶課時間表（課長、年級、人數） | `lesson-timeline.html` |
+| 八堂「第一次教」小抄（給沒有昆蟲背景的老師） | `first-time.html`、`first-time.js` |
+| 學生課後複習「蟲蟲偵探」（題目、音效、偵探章） | `review.js`（題目）、`review-play.js`、`review.html` |
 | 陪孩子觀察昆蟲的教師手冊（網頁與列印版） | `insect-observation.html`、`insect-observation.pdf` |
 | 蝸牛與蚊子的另一套課堂圖解 | `kits/` 內的模型資料、照片，以及 `brick-geometry.js`、`brick-guide.js`、`brick-orbit.js`、`brick-workshop.*` |
 | 補習班選課與課程洽詢入口 | `schools.template.html` |

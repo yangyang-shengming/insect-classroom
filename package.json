@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "build": "node build.mjs",
-    "test": "node --test tests/teacher-site.test.mjs"
+    "test": "node --test"
   },
   "devDependencies": {
     "playwright-core": "1.65.1"

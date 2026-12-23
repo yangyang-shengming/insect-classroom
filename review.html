@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f3a2d">
+<meta name="description" content="上完昆蟲探險課，回家當蟲蟲偵探。每堂三個小任務，兩分鐘玩完，還有一題可以考倒家人。">
+<title>蟲蟲偵探｜昆蟲探險課複習</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#1c2821;--deep:#1f3a2d;--leaf:#2f6b46;--paper:#f6f3ea;--card:#fffdf8;--rule:#d8d1be;--sun:#f0be45;--warm:#fbedc6;--quiet:#54625a;--no:#a4431c;
+ font-size:18px}
+body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);font:400 1rem/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+h1,h2,h3,p,ol,ul,dl,dd{margin:0;padding:0}ol,ul{list-style:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:4px solid #c07a12;outline-offset:3px}
+main:focus,h1:focus,h2:focus{outline:none}
+.wrap{width:min(760px,calc(100% - 32px));margin-inline:auto}
+.bar{background:var(--deep);color:#fff}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;min-height:58px;gap:12px}
+.bar a{color:inherit;text-decoration:none;font-weight:800;font-size:1.12rem;padding:8px 0}
+.bar button{border:1px solid #ffffff66;background:none;color:#fff;border-radius:99px;padding:6px 15px;font-size:.9rem;min-height:44px}
+main{padding:24px 0 60px}
+h1{font-size:clamp(1.7rem,6vw,2.4rem);line-height:1.3;font-weight:900;color:var(--deep)}
+.lead{color:var(--quiet);margin-top:4px}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.case{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center;padding:14px 16px;min-height:112px;border:2px solid var(--rule);border-radius:18px;background:var(--card);color:inherit;text-decoration:none}
+.case:hover{border-color:var(--leaf)}
+.case small{display:block;color:var(--quiet);font-size:.84rem}.case strong{font-size:1.12rem;line-height:1.4;display:block}
+.stamp{width:84px;height:84px;border-radius:50%;border:3px dashed #c6bfa9;display:grid;place-items:center;overflow:hidden;background:#fff;color:#a9a28c;font-weight:800;font-size:1.5rem}
+.stamp img,.stamp svg{width:78%;height:78%;object-fit:contain}
+.done .stamp{border:3px solid var(--leaf);transform:rotate(-6deg)}
+.done small{color:var(--leaf);font-weight:700}
+.steps{display:flex;gap:8px;margin-bottom:14px}
+.steps i{flex:1;height:10px;border-radius:9px;background:#dfd9c7}.steps i.on{background:var(--sun)}.steps i.past{background:var(--leaf)}
+.ask{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.ask h2{font-size:clamp(1.3rem,4.8vw,1.75rem);line-height:1.45;font-weight:900}
+.read{flex:none;width:50px;height:50px;border-radius:50%;border:2px solid var(--rule);background:var(--card);display:grid;place-items:center}
+.read svg{width:24px;height:24px}
+.stage{margin-top:18px}
+.choices{display:grid;gap:12px}
+.choice{min-height:62px;padding:12px 18px;border:2px solid var(--rule);border-bottom-width:5px;border-radius:16px;background:var(--card);text-align:left;font-weight:700;font-size:1.1rem}
+.choice:hover:not(:disabled){border-color:var(--leaf)}
+.choice:disabled{cursor:default}
+.choice.right{background:#e1ecd9;border-color:var(--leaf);color:var(--ink)}
+.choice b{display:inline-grid;place-items:center;width:32px;height:32px;margin-right:12px;border-radius:50%;background:var(--leaf);color:#fff}
+.nope{animation:nope .34s}
+@keyframes nope{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.picture{position:relative;background:#fff;border:2px solid var(--rule);border-radius:18px;overflow:hidden}
+.picture img{display:block;width:100%}
+.spot{position:absolute;width:62px;height:62px;margin:-31px 0 0 -31px;padding:0;border-radius:50%;border:5px solid var(--sun);background:none;box-shadow:0 0 0 2px #fff,inset 0 0 0 2px #fff;color:#3a2a00}
+.spot span{position:absolute;left:-12px;top:-12px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--sun);box-shadow:0 0 0 2px #fff;font-weight:900}
+.spot.right{border-color:var(--leaf)}.spot.right span{background:var(--leaf);color:#fff}
+.card{display:grid;justify-items:center;gap:8px;padding:16px;border:2px solid var(--rule);border-radius:18px;background:#fff;text-align:center}
+.card img{height:150px;max-width:100%;object-fit:contain}
+.card strong{font-size:1.5rem;line-height:1.4}.card.plain{padding-block:42px}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:14px}
+.bins.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bins .choice{text-align:center;padding-inline:8px}
+.left{color:var(--quiet);font-size:.9rem;text-align:center;margin-top:8px}
+.label{background:#fff;border:2px solid #7b6b4c;padding:12px 18px;margin-bottom:16px;max-width:340px}
+.label div{display:flex;gap:14px;border-bottom:1px solid #ddd4bf;padding:5px 0}.label div:last-child{border:0}
+.label dt{color:var(--quiet);width:5.2em}.label dd{font-weight:700}
+.label .gap{display:inline-block;width:6em;border-bottom:3px dotted var(--no)}
+.play{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:92px;border:0;border-radius:18px;background:var(--deep);color:#fff;font-weight:800;font-size:1.25rem;margin-bottom:14px}
+.play svg{width:34px;height:34px}
+.thicket{position:relative;aspect-ratio:4/3;border-radius:18px;border:2px solid var(--rule);background:#e9efd8;overflow:hidden}
+.thicket button{position:absolute;width:29%;aspect-ratio:1;border:0;background:none;padding:0;mix-blend-mode:multiply}
+.thicket img,.thicket svg{width:100%;height:100%;object-fit:contain;display:block}
+.thicket .right{border-radius:50%;box-shadow:0 0 0 6px var(--leaf)}
+.say{margin-top:16px;min-height:3.4em;font-weight:700;font-size:1.08rem}
+.say.yes{color:#205236}.say.no{color:var(--no)}
+.next{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:62px;border:0;border-bottom:5px solid #1d482e;border-radius:16px;background:var(--leaf);color:#fff;font-size:1.2rem;font-weight:800;text-decoration:none;padding:8px 20px}
+.next.second{background:var(--card);color:var(--deep);border:2px solid var(--rule);border-bottom-width:5px;margin-top:10px}
+.finish{text-align:center}.finish .stamp{width:150px;height:150px;margin:4px auto 14px;border:5px solid var(--leaf);transform:rotate(-6deg);animation:press .5s}
+@keyframes press{0%{transform:scale(1.8) rotate(8deg);opacity:0}70%{transform:scale(.94) rotate(-6deg);opacity:1}}
+.marks{font-weight:800;color:var(--leaf);margin-top:4px}
+.panel{margin-top:16px;padding:18px 20px;border-radius:18px;background:var(--card);border:2px solid var(--rule);text-align:left}
+.panel h2{font-size:1.2rem;font-weight:900;color:var(--deep);margin-bottom:4px}
+.panel.dare{background:var(--warm);border-color:#e4c566}
+.panel.dare p{font-size:1.15rem;font-weight:700}
+.panel details{margin-top:10px}.panel summary{cursor:pointer;font-weight:800;color:var(--leaf);min-height:44px;display:flex;align-items:center}
+.panel.grown{background:none}.panel.grown p+p{margin-top:8px}
+.panel .q{font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:620px){.cases{grid-template-columns:1fr}.case{grid-template-columns:72px 1fr;min-height:96px}.stamp{width:72px;height:72px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap"><a href="#">蟲蟲偵探</a><button type="button" id="all" hidden>選別的案子</button></div></header>
+<main class="wrap" id="main" tabindex="-1"><noscript>請開啟 JavaScript 來玩複習任務。</noscript></main>
+<script src="lessons.js"></script>
+<script src="review.js"></script>
+<script src="review-play.js"></script>
+</body>
+</html>
