@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const output = join(root, 'dist');
-const assets = ['index.html', 'materials.html', 'lesson-timeline.html', 'lesson-plans.js', 'class-plan.js', 'class.html', 'back-to-class.js', 'first-time.html', 'first-time.js', 'moments.html', 'prep.html', 'start.html', 'record.html', 'review.html', 'review.js', 'review-play.js', 'recheck.js', 'review-codes.js', 'take-home.html', 'worksheet.html', 'worksheets.js', 'specimen.html', 'cards.html', 'insect-observation.html', 'insect-observation.pdf', 'styles.css', 'lessons.js', 'slide-art.js', 'sample.js', 'hub.css', 'hub.js', 'library.js', 'app.js', 'schools.css'];
+const assets = ['index.html', 'materials.html', 'lesson-timeline.html', 'lesson-plans.js', 'class-plan.js', 'class.html', 'back-to-class.js', 'first-time.html', 'first-time.js', 'moments.html', 'prep.html', 'start.html', 'record.html', 'certificate.html', 'review.html', 'review.js', 'review-play.js', 'recheck.js', 'review-codes.js', 'take-home.html', 'worksheet.html', 'worksheets.js', 'specimen.html', 'cards.html', 'insect-observation.html', 'insect-observation.pdf', 'styles.css', 'lessons.js', 'slide-art.js', 'sample.js', 'hub.css', 'hub.js', 'library.js', 'app.js', 'schools.css'];
 const builds = [
   { name: 'snail', course: 'c01', image: 'snail/p02' },
   { name: 'mosquito', course: 'c02', image: 'mosq/p02' },
@@ -151,7 +151,7 @@ async function stampVersions() {
   const version = hash.digest('hex').slice(0, 10);
   const local = assets.filter(name => /\.(css|js)$/.test(name)).map(name => name.replace('.', '\\.'));
   const pattern = new RegExp('((?:href|src)=")(' + local.join('|') + ')(")', 'g');
-  for (const page of ['lesson-timeline.html', 'class.html', 'materials.html', 'schools.html', 'first-time.html', 'moments.html', 'prep.html', 'start.html', 'record.html', 'review.html', 'take-home.html', 'worksheet.html', 'specimen.html', 'cards.html']) {
+  for (const page of ['lesson-timeline.html', 'class.html', 'materials.html', 'schools.html', 'first-time.html', 'moments.html', 'prep.html', 'start.html', 'record.html', 'certificate.html', 'review.html', 'take-home.html', 'worksheet.html', 'specimen.html', 'cards.html']) {
     const file = join(output, page);
     await writeFile(file, (await readFile(file, 'utf8')).replace(pattern, '$1$2?v=' + version + '$3'));
   }

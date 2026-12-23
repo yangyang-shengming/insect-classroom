@@ -26,7 +26,8 @@ node build.mjs
 | 八堂新手帶課時間表（課長、年級、人數），分鐘數和帶法和一鍵上課共用 | `lesson-timeline.html`、`class-plan.js`、`lesson-plans.js` |
 | 臨場怎麼說：十種上課狀況 | `moments.html` |
 | 八堂「第一次教」小抄（給沒有昆蟲背景的老師），下方有可以改、一鍵複製的家長訊息 | `first-time.html`、`first-time.js`，家長訊息取自 `review.js` 的 `parent` 和 `home` |
-| 學生課後複習「蟲蟲偵探」（題目、難字注音、音效、偵探章、集滿八章的證書） | `review.js`（題目）、`review-play.js`、`recheck.js`（舊案重查和蟲蟲祕密）、`review.html`，選項小圖在 `slide-art.js` 的 `cards`，名字要和選項一樣 |
+| 學生課後複習「蟲蟲偵探」（題目、難字注音、音效、偵探章、集滿八章的破案獎狀） | `review.js`（題目）、`review-play.js`、`recheck.js`（舊案重查和蟲蟲祕密）、`review.html`，選項小圖在 `slide-art.js` 的 `cards`，名字要和選項一樣 |
+| 小小昆蟲家證書：貼上名單，一人印一張，老師蓋章 | `certificate.html`，八項取自 `lesson-plans.js` |
 | 八堂投影的圖解和「動一動」 | `slide-art.js` |
 | 孩子的學習單（每堂一張 A4，附解答版） | `worksheets.js`（題目）、`worksheet.html` |
 | 八張動物圖卡（正面圖和問題，背面答案） | `cards.html` |

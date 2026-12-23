@@ -746,3 +746,26 @@ test('第一次打開首頁：先帶沒教過的老師去從零開始，用鍵�
   await page.locator('.tt-next').click();
   assert.match(await page.locator('.tour-tip h4').innerText(), /先選這堂/);
 });
+
+test('小小昆蟲家證書：貼名單一人一張，八項和學習紀錄相同，不先打勾也不存名字', async t => {
+  const browser = await chromium.launch({executablePath: process.env.CHROME_PATH});
+  t.after(() => browser.close());
+  const page = await browser.newPage(), url = new URL('../dist/certificate.html', import.meta.url).href;
+  const sheets = async () => ((await page.pdf({preferCSSPageSize: true, printBackground: true})).toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
+  await page.goto(url);
+  const plans = await page.evaluate(() => Object.values(window.LESSON_PLANS).map(plan => plan.can));
+  assert.deepEqual(await page.locator('.ce-page li span').allInnerTexts(), plans);
+  assert.equal(await page.locator('.ce-page li :is(img, svg)').count(), 8);
+  assert.equal(await page.locator('.ce-page li i').evaluateAll(all => all.map(x => x.textContent).join('')), '');
+  assert.equal(await sheets(), 1);
+  await page.fill('#names', '小安\n小魚、小樹');
+  await page.fill('#group', '<b>週三班</b>');
+  assert.deepEqual(await page.locator('.ce-name strong').allInnerTexts(), ['小安', '小魚', '小樹']);
+  assert.match(await page.locator('.ce-top').first().innerText(), /<b>週三班<\/b>/);
+  assert.equal(await page.locator('#print').innerText(), '列印 3 張');
+  assert.equal(await sheets(), 3);
+  assert.ok(!(await page.evaluate(() => JSON.stringify(localStorage))).includes('小安'));
+  await page.goto(new URL('../dist/prep.html', import.meta.url).href);
+  await page.fill('#kids', '9');
+  assert.match(await page.locator('#paper').innerText(), /小小昆蟲家證書[^\n]*\s+9 張/);
+});

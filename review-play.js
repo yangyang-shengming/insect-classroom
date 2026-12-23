@@ -18,12 +18,7 @@
   const solvedIds = () => lessons.map(l => l.id).filter(id => saved[id]);
 
   const speaker = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.500zM15.5 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg>';
-  const drawings = {
-    bee: '<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#dfeef5" stroke="#6d8b99" stroke-width="2"><ellipse cx="38" cy="32" rx="13" ry="22" transform="rotate(-28 38 32)"/><ellipse cx="60" cy="30" rx="12" ry="21" transform="rotate(16 60 30)"/></g><ellipse cx="48" cy="60" rx="31" ry="20" fill="#f0be45"/><path d="M38 42q-6 18 0 36M52 40q-6 20 0 40M66 44q-5 16 0 31" stroke="#3b2a12" stroke-width="8" fill="none"/><circle cx="82" cy="56" r="12" fill="#3b2a12"/><circle cx="86" cy="53" r="3" fill="#fff"/><path d="M86 45q4-10 10-9M80 44q0-11 7-14" stroke="#3b2a12" stroke-width="3" fill="none"/></svg>',
-    amber: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8c26 0 38 22 36 44S68 92 48 92 14 74 14 50 26 8 50 8Z" fill="#f0b23c" stroke="#a8691a" stroke-width="3"/><path d="M28 30q8-12 22-13" stroke="#fff3c9" stroke-width="5" fill="none" stroke-linecap="round"/><g stroke="#4a2c10" stroke-width="2.500" fill="none" stroke-linecap="round"><path d="M44 50 30 42M43 56H28M44 62l-12 9M58 50l13-8M59 56h14M58 62l12 9M47 40q-4-7-10-8M55 40q4-7 10-8"/></g><g fill="#4a2c10"><circle cx="51" cy="42" r="5.500"/><ellipse cx="51" cy="54" rx="6" ry="8"/><ellipse cx="51" cy="70" rx="8" ry="11"/></g></svg>',
-    label: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="12" y="24" width="76" height="54" rx="4" fill="#fffdf2" stroke="#7b6b4c" stroke-width="4"/><path d="M24 40h34M24 52h50M24 64h26" stroke="#7b6b4c" stroke-width="5" stroke-linecap="round"/><circle cx="76" cy="38" r="5" fill="#a4431c"/></svg>'
-  };
-  const stamp = id => drawings[id] || art[id] || `<img src="images/${id}.webp" alt="">`;
+  const stamp = id => art[id] || `<img src="images/${id}.webp" alt="">`;
   const leaf = tone => `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M12 90Q6 34 46 10q10 14 40 12 8 46-40 56-18 4-34 12Z" fill="${tone}" stroke="#4d7c2b" stroke-width="2"/><path d="M12 90Q36 60 66 34M34 66 30 40M46 54l2-28M44 57l28 2" fill="none" stroke="#e4eebb" stroke-width="2.5"/></svg>`;
   const shuffle = list => { const a = [...list]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
@@ -77,8 +72,8 @@
         return `<a class="case${done ? ' done' : ''}" href="#${l.id}"><span class="stamp" aria-hidden="true">${done ? stamp(c.stamp) : l.no}</span>
           <span><small>第 ${l.no} 堂　${esc(l.title)}${done ? '　已破案' : ''}</small><strong>${esc(c.name)}</strong></span></a>`;
       }).join('')}</div>
-      <section class="goal${solved === lessons.length ? ' won' : ''}"><div><h2>昆蟲偵探證書</h2><p>${solved === lessons.length ? '八個章都到手了！寫上名字，把證書印出來。' : '再破 ' + (lessons.length - solved) + ' 個案子就能領。'}</p></div>
-        ${solved === lessons.length ? '<a class="next" href="#cert">領取證書</a>' : `<progress max="${lessons.length}" value="${solved}" aria-label="已經破了 ${solved} 個案子，共 ${lessons.length} 個"></progress>`}</section>`;
+      <section class="goal${solved === lessons.length ? ' won' : ''}"><div><h2>昆蟲偵探破案獎狀</h2><p>${solved === lessons.length ? '八個章都到手了！寫上名字，把獎狀印出來。' : '再破 ' + (lessons.length - solved) + ' 個案子就能領。'}</p></div>
+        ${solved === lessons.length ? '<a class="next" href="#cert">領取獎狀</a>' : `<progress max="${lessons.length}" value="${solved}" aria-label="已經破了 ${solved} 個案子，共 ${lessons.length} 個"></progress>`}</section>`;
   }
 
   function recheckPanel() {
@@ -120,11 +115,11 @@
   // 八個案子都破了才看得到。名字只印在這張紙上，不存進瀏覽器。
   function certificate() {
     all.hidden = false;
-    document.title = '昆蟲偵探證書';
+    document.title = '昆蟲偵探破案獎狀';
     const now = new Date();
-    main.innerHTML = `<div class="cert-tools"><h1 tabindex="-1">你的偵探證書</h1><label>寫上你的名字<input id="who" maxlength="12" autocomplete="off"></label>
-        <button type="button" class="next">印出證書</button><p class="lead">沒有印表機，截圖也可以。名字不會存起來。</p></div>
-      <section class="cert" aria-label="昆蟲偵探證書"><p class="cert-top">昆蟲探險課</p><h2>昆蟲偵探證書</h2><p class="cert-name"><strong id="name"></strong>解開了八個昆蟲謎案</p>
+    main.innerHTML = `<div class="cert-tools"><h1 tabindex="-1">你的破案獎狀</h1><label>寫上你的名字<input id="who" maxlength="12" autocomplete="off"></label>
+        <button type="button" class="next">印出獎狀</button><p class="lead">沒有印表機，截圖也可以。名字不會存起來。</p></div>
+      <section class="cert" aria-label="昆蟲偵探破案獎狀"><p class="cert-top">昆蟲探險課</p><h2>昆蟲偵探破案獎狀</h2><p class="cert-name"><strong id="name"></strong>解開了八個昆蟲謎案</p>
         <ol>${lessons.map(l => `<li><span class="stamp" aria-hidden="true">${stamp(cases[l.id].stamp)}</span><span>我會${esc(cases[l.id].can)}</span></li>`).join('')}</ol>
         <p class="cert-end"><span>${now.getFullYear()} 年 ${now.getMonth() + 1} 月 ${now.getDate()} 日</span><span>老師 <u></u></span><span>家人 <u></u></span></p></section>`;
     main.querySelector('#who').oninput = event => { main.querySelector('#name').textContent = event.target.value.trim(); };
@@ -190,7 +185,7 @@
         <section class="panel dare"><h2>考考你的家人</h2><p>${zh(c.dare[0])}</p><details><summary>偷看答案</summary><p>${zh(c.dare[1])}</p></details></section>
         <section class="panel"><h2>偵探的下一個任務</h2><p>${zh(c.home)}</p></section>
         <section class="panel grown"><h2>給爸爸媽媽</h2><p>孩子解開的三件事：</p><ul class="learned">${c.learned.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="q">可以這樣問：「${esc(c.parent[1])}」</p><p>參考答案：${esc(c.parent[2])}</p>${c.homeAnswer ? `<p>${esc(c.homeAnswer.join(''))}</p>` : ''}</section>
-        <div style="margin-top:20px"><a class="next" href="${next ? '#' : '#cert'}">${next ? '看我的偵探章' : '全部破案！領偵探證書'}</a><button type="button" class="next second">再玩一次</button></div>`;
+        <div style="margin-top:20px"><a class="next" href="${next ? '#' : '#cert'}">${next ? '看我的偵探章' : '全部破案！領破案獎狀'}</a><button type="button" class="next second">再玩一次</button></div>`;
       main.querySelector('.second').onclick = () => { begin(); scrollTo(0, 0); main.querySelector('h2').focus({ preventScroll: true }); };
       scrollTo(0, 0); main.querySelector('h1').focus({ preventScroll: true });
     }

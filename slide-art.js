@@ -95,6 +95,12 @@ window.SLIDE_ART = (() => {
     胡蜂的黃黑條紋: at(64, 72, .66, `<g fill="#e8d3a6" stroke="${brown}" stroke-width="3"><ellipse cx="-20" cy="-34" rx="13" ry="44" transform="rotate(-50 -20 -34)"/><ellipse cx="-2" cy="-38" rx="13" ry="44" transform="rotate(-22 -2 -38)"/></g><path d="M-92 14Q-60-24-14-2Q-10 12-20 20-62 34-92 14Z" fill="${gold}"/>${line('M-66-4q-6 14 0 28M-46-9q-6 18 0 34M-28-7q-4 14 0 28', dark, 9)}<ellipse cx="14" cy="4" rx="26" ry="20" fill="${dark}"/><circle cx="50" cy="2" r="16" fill="${gold}"/><ellipse cx="54" cy="-2" rx="6" ry="9" fill="${dark}"/>${line('M52-12q6-18 24-20M4 22l-8 24M18 22l4 24M30 20l14 20', dark, 4)}`)
   };
   for (const key in cards) cards[key] = `<svg viewBox="0 0 120 120" aria-hidden="true">${cards[key]}</svg>`;
+  // 偵探章上的圖，畫布是 100×100。
+  Object.assign(cards, {
+    bee: '<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#dfeef5" stroke="#6d8b99" stroke-width="2"><ellipse cx="38" cy="32" rx="13" ry="22" transform="rotate(-28 38 32)"/><ellipse cx="60" cy="30" rx="12" ry="21" transform="rotate(16 60 30)"/></g><ellipse cx="48" cy="60" rx="31" ry="20" fill="#f0be45"/><path d="M38 42q-6 18 0 36M52 40q-6 20 0 40M66 44q-5 16 0 31" stroke="#3b2a12" stroke-width="8" fill="none"/><circle cx="82" cy="56" r="12" fill="#3b2a12"/><circle cx="86" cy="53" r="3" fill="#fff"/><path d="M86 45q4-10 10-9M80 44q0-11 7-14" stroke="#3b2a12" stroke-width="3" fill="none"/></svg>',
+    amber: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8c26 0 38 22 36 44S68 92 48 92 14 74 14 50 26 8 50 8Z" fill="#f0b23c" stroke="#a8691a" stroke-width="3"/><path d="M28 30q8-12 22-13" stroke="#fff3c9" stroke-width="5" fill="none" stroke-linecap="round"/><g stroke="#4a2c10" stroke-width="2.500" fill="none" stroke-linecap="round"><path d="M44 50 30 42M43 56H28M44 62l-12 9M58 50l13-8M59 56h14M58 62l12 9M47 40q-4-7-10-8M55 40q4-7 10-8"/></g><g fill="#4a2c10"><circle cx="51" cy="42" r="5.500"/><ellipse cx="51" cy="54" rx="6" ry="8"/><ellipse cx="51" cy="70" rx="8" ry="11"/></g></svg>',
+    label: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="12" y="24" width="76" height="54" rx="4" fill="#fffdf2" stroke="#7b6b4c" stroke-width="4"/><path d="M24 40h34M24 52h50M24 64h26" stroke="#7b6b4c" stroke-width="5" stroke-linecap="round"/><circle cx="76" cy="38" r="5" fill="#a4431c"/></svg>'
+  });
 
   return {
     cards,

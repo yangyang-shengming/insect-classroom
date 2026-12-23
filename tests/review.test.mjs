@@ -117,7 +117,7 @@ test('a child can finish all eight cases on a phone, including after a wrong ans
   assert.deepEqual(errors, []);
 });
 
-test('the certificate appears only after all eight cases, prints on one page and never stores the name', async t => {
+test('the award appears only after all eight cases, prints on one page and never stores the name', async t => {
   const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH, channel: process.env.CHROME_PATH ? undefined : 'chrome', headless: true });
   t.after(() => browser.close());
   const page = await browser.newPage({ viewport: { width: 360, height: 740 } }), url = new URL('review.html', dist).href;
@@ -130,7 +130,7 @@ test('the certificate appears only after all eight cases, prints on one page and
   assert.equal(await page.locator('.cert').count(), 0);
   assert.match(await page.locator('.goal').innerText(), /再破 1 個案子/);
   await visit(8);
-  await page.getByRole('link', { name: '領取證書' }).click();
+  await page.getByRole('link', { name: '領取獎狀' }).click();
   await page.locator('#who').fill('小安');
   assert.equal(await page.locator('#name').innerText(), '小安');
   assert.deepEqual(await page.locator('.cert li').allInnerTexts(), Object.values(cases).map(c => '我會' + c.can));

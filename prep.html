@@ -23,9 +23,9 @@
 @media screen and (max-width:760px){.pp-when{grid-template-columns:minmax(0,1fr)}.pp-kit thead{display:none}.pp-kit tr{display:block;border-top:1px solid var(--rule);padding:12px 0}.pp-kit th,.pp-kit td{display:block;width:auto!important;padding:0!important;border:0}}
 @media print{@page{size:A4;margin:10mm 12mm}html:root,body{background:#fff;color:#000;font-size:9.6pt}.top,.footer,.skip,.pp-tools{display:none!important}
  .pp{width:auto;max-width:none;margin:0;padding:0}.pp h1{margin:0;font-size:18pt;line-height:1.3}.pp-lead{display:none}.pp-num{margin:0;font-size:11pt}.pp-num input{width:2.6em;min-height:0;padding:0;border:0;border-bottom:1px solid #000;border-radius:0;outline:0;appearance:textfield;font-size:12pt}.pp-num input::-webkit-inner-spin-button{appearance:none}
- .pp section{margin-top:4mm}.pp h2{font-size:12.5pt}.pp-when{gap:0 7mm;margin-top:1.5mm}.pp-when h3{font-size:10.4pt;padding-bottom:1mm;border-color:#000}.pp ul{margin-top:.5mm}.pp li label,.pp td label{gap:2mm;padding:.8mm 0;line-height:1.4}
+ .pp section{margin-top:3mm}.pp h2{font-size:12.5pt}.pp-when{gap:0 7mm;margin-top:1.5mm}.pp-when h3{font-size:10.4pt;padding-bottom:1mm;border-color:#000}.pp ul{margin-top:.5mm}.pp li label,.pp td label{gap:2mm;padding:.55mm 0;line-height:1.35}
  .pp input[type=checkbox]{appearance:none;width:3.4mm;height:3.4mm;margin-top:.5mm;border:1px solid #000}.pp input:checked{background:#000}.pp input:checked+span{color:#000;text-decoration:none}
- .pp table{margin-top:1mm}.pp th,.pp td{padding:.4mm 4mm .4mm 0;line-height:1.4;border-color:#aaa}.pp tbody th{padding-top:1.2mm;width:42mm}.pp tbody th small{display:none}.pp td b,.pp a:not(.brand){color:#000;text-decoration:none}.pp a:not(.brand){font-weight:400}.pp-print td:last-child{padding-top:1.2mm}.pp-note{margin-top:2mm;color:#000}}
+ .pp table{margin-top:1mm}.pp th,.pp td{padding:.2mm 4mm .2mm 0;line-height:1.35;border-color:#aaa}.pp tbody th{padding-top:1.2mm;width:42mm}.pp tbody th small{display:none}.pp td b,.pp a:not(.brand){color:#000;text-decoration:none}.pp a:not(.brand){font-weight:400}.pp-print td:last-child{padding-top:1.2mm}.pp-note{margin-top:2mm;color:#000}}
 </style>
 </head>
 <body>
@@ -79,7 +79,8 @@
       ['p3', '<a href="first-time.html">老師小抄</a>　一堂一張', 8],
       ['p4', '<a href="lesson-timeline.html">帶課時間表</a>　一堂一張', 8],
       ['p5', '<a href="moments.html">臨場怎麼說</a>　放在講桌', 1],
-      ['p6', '<a href="record.html">全班學習紀錄</a>　八堂用同一張', Math.ceil(kids / 20)]
+      ['p6', '<a href="record.html">全班學習紀錄</a>　八堂用同一張', Math.ceil(kids / 20)],
+      ['p7', '<a href="certificate.html">小小昆蟲家證書</a>　最後一堂發，每人一張', kids]
     ];
     $('paper').innerHTML = paper.map(([id, name, count]) => `<tr><td>${box(id, name)}</td><td>${count} 張</td></tr>`).join('');
     $('sheets').textContent = paper.reduce((sum, row) => sum + row[2], 0) + ' 張 A4';
