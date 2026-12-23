@@ -472,3 +472,19 @@ test('一鍵上課：八堂都能從開場走到下課，分鐘數和時間表�
   assert.deepEqual(errors, []);
   await context.close();
 });
+
+test('帶課時間表不管選哪種班級，都印成一張 A4', async t => {
+  const browser = await chromium.launch({executablePath: process.env.CHROME_PATH});
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  for (const no of [1, 6]) {
+    await page.goto('about:blank'); await page.goto(new URL('../dist/lesson-timeline.html', import.meta.url).href + '#c0' + no);
+    await page.locator('[name="length"][value="90"]').check({force: true});
+    for (const grade of ['low', 'middle', 'high', 'mixed']) {
+      await page.locator(`[name="grade"][value="${grade}"]`).check({force: true});
+      await page.locator('[name="size"][value="large"]').check({force: true});
+      const pages = (await page.pdf({preferCSSPageSize: true})).toString('latin1').match(/\/Type\s*\/Page[^s]/g).length;
+      assert.equal(pages, 1, `第 ${no} 堂 ${grade}`);
+    }
+  }
+});
