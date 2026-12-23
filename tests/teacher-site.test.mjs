@@ -507,3 +507,16 @@ test('積木步驟投影時字夠大、不用捲動；完成後先問問題，�
   await page.locator('.compare summary').click();
   assert.match(await answer.innerText(), /平衡棒/);
 });
+
+test('每個 3D 積木做完都有一題和真的動物比一比，問題裡不先說答案', async () => {
+  const {readFile} = await import('node:fs/promises');
+  const page = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  const ends = [...page.matchAll(/fin:'([^']+)',\n  vs:\['([^']+)','([^']+)'\]/g)];
+  assert.equal(ends.length, 11);
+  for (const [, , ask, answer] of ends) {
+    assert.match(ask, /？$/);
+    assert.ok(answer.length > 5 && !ask.includes(answer), ask);
+  }
+  assert.match(page, /積木蜜蜂有 2 片翅膀。真的蜜蜂有幾片？','4 片。/);
+  assert.match(page, /真的蠍子有幾隻？牠是昆蟲嗎？','8 隻腳/);
+});
