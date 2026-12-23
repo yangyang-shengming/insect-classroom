@@ -771,3 +771,21 @@ test('小小昆蟲家證書：貼名單一人一張，八項和學習紀錄相�
   await page.fill('#kids', '9');
   assert.match(await page.locator('#paper').innerText(), /小小昆蟲家證書[^\n]*\s+9 張/);
 });
+
+test('手機打橫上課，照著唸的第一段看得到，不會被下面的按鈕蓋住', async t => {
+  const browser = await chromium.launch({executablePath: process.env.CHROME_PATH});
+  t.after(() => browser.close());
+  const page = await browser.newPage({viewport: {width: 740, height: 360}});
+  for (const id of ['c01', 'c03', 'c06']) {
+    await page.goto(new URL('../dist/class.html#' + id, import.meta.url).href);
+    await page.locator('#begin').click();
+    const [top, bottom, foot, wide] = await page.evaluate(() => {
+      const say = document.querySelector('.cl-say p').getBoundingClientRect();
+      return [say.top, say.bottom, document.querySelector('.cl-foot').getBoundingClientRect().top, document.documentElement.scrollWidth - innerWidth];
+    });
+    assert.ok(top > 0 && bottom < foot, `${id} 第一段在 ${Math.round(top)} 到 ${Math.round(bottom)}，按鈕從 ${Math.round(foot)} 開始`);
+    assert.equal(wide, 0);
+    await page.evaluate(() => localStorage.clear());
+    await page.goto('about:blank');
+  }
+});

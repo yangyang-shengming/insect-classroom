@@ -40,10 +40,17 @@
 .cl-open{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}.cl .cl-open a{display:inline-flex;align-items:center;min-height:52px;padding:9px 24px;border:2px solid var(--leaf);border-radius:99px;background:var(--card);text-decoration:none}
 .cl-help{margin-top:22px;border-top:1px solid var(--rule);padding-top:6px}.cl-help summary{min-height:46px;display:flex;align-items:center;font-weight:700;cursor:pointer}.cl-help summary::after{content:"";width:9px;height:9px;margin:-4px 0 0 12px;border:solid var(--leaf);border-width:0 2px 2px 0;transform:rotate(45deg)}.cl-help[open] summary::after{margin-top:4px;transform:rotate(225deg)}.cl-help p{margin-top:6px;line-height:1.75}
 .cl-foot{position:fixed;inset:auto 0 0;z-index:5;background:var(--paper);border-top:1px solid var(--rule);padding:10px max(var(--gutter),calc((100vw - 1120px)/2)) calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;gap:12px}
-.cl-foot button{min-height:56px;border-radius:99px;font-weight:700;font-size:1.08rem;padding:8px 22px}.cl-foot .back{border:1px solid var(--rule-strong);background:var(--card)}.cl-foot .back:disabled{visibility:hidden}.cl-foot .cl-big{flex:0 1 460px}
+.cl-foot button{min-height:56px;border-radius:99px;font-weight:700;font-size:1.08rem;padding:8px 22px}.cl-foot .back{margin:0;border:1px solid var(--rule-strong);background:var(--card)}.cl-foot .back:disabled{visibility:hidden}.cl-foot .cl-big{flex:0 1 460px}
 .cl-done textarea{display:block;width:100%;margin-top:12px;padding:14px 16px;border:1px solid var(--rule-strong);border-radius:var(--radius-s);background:#fff;color:inherit;font:inherit;line-height:1.7;resize:vertical;field-sizing:content;min-height:12em}
 .cl-done .cl-start{margin-top:14px}.cl-done section{margin-top:26px}.cl-done li{padding:11px 0;border-top:1px solid var(--rule)}.cl-done ul{margin:8px 0 0;padding:0;list-style:none}
 @media (max-width:760px){.cl-two,.cl-body{grid-template-columns:minmax(0,1fr)}.cl-steps button{font-size:.82rem;line-height:1.3}.cl-say{padding:16px 20px 20px}.cl-foot button{padding:8px 16px}.cl-foot .cl-big{flex:1}.cl-body{gap:18px}.cl-steps{margin-bottom:14px}}
+/* 手機打橫：標題、倒數和下課排成一列，把高度留給「照著唸」。 */
+@media (max-height:480px) and (min-width:560px){
+.top{display:none}.cl{padding-top:8px}#view:has(.cl-now){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:center}#view:has(.cl-now)>*{grid-column:1/-1}
+#view>.cl-now{grid-column:1;grid-row:1;align-items:center;flex-wrap:nowrap}#view>.cl-now h1{font-size:1.5rem}#view>.cl-now~*{margin-top:0}#view>.cl-bar:has(~.cl-now){grid-column:2;grid-row:1}.cl-bar:has(~.cl-now) p{display:none}
+.cl-clock b{font-size:2.1rem}.cl-clock small{display:none}.over .cl-clock small{display:block}.cl-steps{margin:4px 0 8px}.cl-steps button{min-height:34px;font-size:.85rem}.cl-steps i{height:5px;margin-bottom:3px}
+.cl-body{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:14px 24px}.cl-say{padding:12px 18px 14px}.cl-say p{margin-top:4px;font-size:1.15rem;line-height:1.6}
+.cl-foot{padding-block:5px calc(5px + env(safe-area-inset-bottom))}.cl-foot button,.cl-foot .cl-big{height:44px;min-height:0;font-size:1rem;padding:4px 18px}}
 </style>
 </head>
 <body>

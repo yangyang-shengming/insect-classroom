@@ -329,6 +329,22 @@ p, li { text-wrap: pretty; }
   .slide-figure.slide-art { width: min(100%, 56vh); height: auto; justify-self: center; }
   .slide-text { max-width: none; }
 }
+/* 手機打橫時，圖和字左右並排，不用捲就看得到整頁。 */
+@media screen and (min-width: 560px) and (max-width: 950px) and (max-height: 480px) {
+  .slide-page { width: calc(100% - 32px); }
+  .slide-page.has-figure, .slide-page.has-figure:has(.slide-art) { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 18px; }
+  .slide-figure, .slide-figure.slide-art { order: 0; max-height: calc(100vh - 162px); }
+  .slide-figure.slide-art { width: min(100%, calc((100vh - 162px) * 4 / 3)); }
+  .project-stage { padding-block: 4px; }
+  .project-top button, .slide-controls button, .slide-controls .button { min-height: 44px; padding-block: 4px; }
+  .slide-page h1, .slide-page:has(.slide-art) h1 { font-size: 1.5rem; }
+  .slide-page:not(.has-figure) h1 { font-size: 1.7rem; }
+  .slide-text > .button { min-height: 44px; margin-top: .6em; }
+  .slide-page h1 { line-height: 1.25; }
+  .project-top { padding-top: 2px; }
+  .slide-lead, .slide-page .lines, .slide-answer, .slide-page:has(.slide-art) .slide-lead { font-size: 1.05rem; line-height: 1.5; }
+  .slide-label { margin-bottom: .3em; font-size: .85rem; }
+}
 @media (max-width: 720px) {
   .brand-sub { display: none; }
   .course-head { grid-template-columns: 1fr; }
