@@ -142,7 +142,7 @@
     const dir = slideDirection; slideDirection = '';
     current = { index, slides, back, base };
     return `<section class="project" data-area="${escape(s.area || area)}"${dir ? ' data-dir="'+dir+'"' : ''}>
-      <div class="project-top"><a href="${back}">返回備課</a><span>${escape(title)}</span>
+      <div class="project-top"><a href="${back}" data-exit>${window.backToClass ? '回到上課畫面' : '返回備課'}</a><span>${escape(title)}</span>
       <button type="button" data-action="full" ${document.documentElement.requestFullscreen ? '' : 'hidden'}>${document.fullscreenElement ? '離開全螢幕' : '全螢幕'}</button></div>
       <div class="project-stage">
       <button type="button" class="stage-zone prev" data-action="prev" tabindex="-1" aria-hidden="true" ${index===0?'disabled':''}></button>
@@ -156,7 +156,7 @@
       <button type="button" class="stage-zone next" data-action="next" tabindex="-1" aria-hidden="true" ${last?'disabled':''}></button></div>
       <nav class="slide-controls" aria-label="投影片控制"><button type="button" data-action="prev" ${index===0?'disabled':''}>上一頁</button>
       <div class="slide-center"><ol class="slide-progress" aria-hidden="true">${progress}</ol><span class="slide-count" aria-live="polite">${index+1} / ${slides.length}</span></div>
-      ${last ? button(back,'結束投影','light') : '<button type="button" data-action="next">下一頁</button>'}</nav></section>`;
+      ${last ? button(back,window.backToClass ? '回到上課畫面' : '結束投影','light').replace('<a ', '<a data-exit ') : '<button type="button" data-action="next">下一頁</button>'}</nav></section>`;
   }
 
   function goSlide(delta) {
@@ -278,6 +278,7 @@
     if (event.target.closest('.skip')) {
       event.preventDefault(); main.focus(); return;
     }
+    if (window.backToClass && event.target.closest('[data-exit]')) { event.preventDefault(); window.backToClass(); return; }
     const control = event.target.closest('[data-action]');
     if (!control) return;
     switch (control.dataset.action) {
@@ -318,7 +319,7 @@
     if (event.key==='ArrowLeft' || event.key==='ArrowRight') {
       event.preventDefault(); goSlide(event.key==='ArrowRight'?1:-1);
     } else if (event.key==='Escape' && !document.fullscreenElement) {
-      location.hash = current.back;
+      if (window.backToClass) window.backToClass(); else location.hash = current.back;
     }
   });
   window.addEventListener('hashchange',render);

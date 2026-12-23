@@ -30,7 +30,7 @@
   // 用合成音示意三種節奏，沒有網路也能播放。
   let audio, playing = [];
   function quiet() { playing.forEach(node => { try { node.stop(); } catch { /* 已經停止 */ } }); playing = []; }
-  function play(kind) {
+  function play(kind, times = 1) {
     quiet();
     audio ||= new (window.AudioContext || window.webkitAudioContext)();
     audio.resume();
@@ -42,7 +42,7 @@
       osc.connect(gain); gain.connect(out); osc.start(start); osc.stop(end); playing.push(osc);
       return [osc, gain.gain];
     };
-    if (kind === 'cricket') for (let chirp = 0; chirp < 4; chirp++) for (let pulse = 0; pulse < 3; pulse++) {
+    if (kind === 'cricket') for (let chirp = 0; chirp < 4 * times; chirp++) for (let pulse = 0; pulse < 3; pulse++) {
       const at = t + chirp * .55 + pulse * .045, [, gain] = tone('sine', 4700, at, at + .04);
       gain.setValueAtTime(0, at); gain.linearRampToValueAtTime(.8, at + .01); gain.linearRampToValueAtTime(0, at + .035);
     }
@@ -279,7 +279,7 @@
     all.hidden = false;
     document.title = '聽一聽｜蟲蟲偵探';
     main.innerHTML = `<div class="ask"><h2 tabindex="-1">閉上眼睛，仔細聽。</h2></div><div class="stage"><button type="button" class="play">${speaker}<span>播放聲音</span></button><p class="quiet-tip">可以重複播放。上課前先按一次，坐在最後面也要聽得到。</p></div>`;
-    main.querySelector('.play').onclick = event => { play('cricket'); event.currentTarget.querySelector('span').textContent = '再播一次'; };
+    main.querySelector('.play').onclick = event => { play('cricket', 5); event.currentTarget.querySelector('span').textContent = '再播一次'; };
   }
 
   function route(moved) {

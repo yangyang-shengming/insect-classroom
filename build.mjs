@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const output = join(root, 'dist');
-const assets = ['index.html', 'materials.html', 'lesson-timeline.html', 'lesson-plans.js', 'class-plan.js', 'class.html', 'first-time.html', 'first-time.js', 'moments.html', 'review.html', 'review.js', 'review-play.js', 'recheck.js', 'review-codes.js', 'take-home.html', 'worksheet.html', 'worksheets.js', 'specimen.html', 'cards.html', 'insect-observation.html', 'insect-observation.pdf', 'styles.css', 'lessons.js', 'slide-art.js', 'sample.js', 'hub.css', 'hub.js', 'library.js', 'app.js', 'schools.css'];
+const assets = ['index.html', 'materials.html', 'lesson-timeline.html', 'lesson-plans.js', 'class-plan.js', 'class.html', 'back-to-class.js', 'first-time.html', 'first-time.js', 'moments.html', 'review.html', 'review.js', 'review-play.js', 'recheck.js', 'review-codes.js', 'take-home.html', 'worksheet.html', 'worksheets.js', 'specimen.html', 'cards.html', 'insect-observation.html', 'insect-observation.pdf', 'styles.css', 'lessons.js', 'slide-art.js', 'sample.js', 'hub.css', 'hub.js', 'library.js', 'app.js', 'schools.css'];
 const builds = [
   { name: 'snail', course: 'c01', image: 'snail/p02' },
   { name: 'mosquito', course: 'c02', image: 'mosq/p02' },

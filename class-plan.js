@@ -43,7 +43,7 @@ const grades = {
     time: {60:{opening:7,build:30,knowledge:9,observe:9,closing:5},90:{opening:10,build:40,knowledge:15,observe:17,closing:8}},
     opening: '舉起成品問「你最先注意到什麼？」孩子可以用手指，也可以說出特徵。',
     observe: '請孩子選一個起點：「指出你看到的部位」或「用線索推測它的用途」。看同一張圖，也能提出不同深度的答案。',
-    build: '先讓孩子自己選「找出下一件」或「對準接點」。裝完一處交換工作，確定每人都親手接過一件。',
+    build: '大小孩子坐在一起，大的幫忙找下一件，小的自己接上去。每個人都要親手拼自己的作品。',
     closing: '拿回作品後，孩子可以說「我發現……」，也可以補一句「我的線索是……」。',
     again: '第二輪由剛才聽描述的人先指出新線索，再請搭檔接著說。',
     extend: '拼好後把作品轉向，讓剛才找件的人示範怎麼核對接點。'
@@ -62,14 +62,14 @@ const classSizes = {
     label: '5–14 人', grouping: '每組 2–3 人。先讓每個人有一輪操作，再請孩子示範給同組看。',
     adjust: {60:{},90:{}},
     observe: '每次一組看盒，其餘先看圖卡。當天只有圖卡，各組就同時開始。',
-    build: '同組分找件、組裝，有第三人就負責對圖。每裝完一個部位換手。',
+    build: '每人拼自己的一份，旁邊的人幫忙對圖。都裝好這一步，再一起做下一步。',
     closing: '老師收好觀察盒，各組依序洗手。'
   },
   large: {
     label: '15 人以上', grouping: '每桌約 4–5 人。尾段觀察時每桌先看圖卡，老師帶同一盒活體巡桌。',
     adjust: {60:{knowledge:-3,observe:1,closing:2},90:{knowledge:-4,observe:2,closing:2}},
     observe: '全桌先用圖卡找線索，老師帶觀察盒到桌時再核對。當天只有圖卡，就翻到另一張找同一個部位。',
-    build: '每桌先分出零件盤，照座位順序輪流動手；等待的孩子對照步驟圖，指出下一個接點。',
+    build: '每人拼自己的一份。先裝好的幫旁邊的人對圖，全桌都跟上，再做下一步。',
     closing: '老師收好觀察盒，按桌分批洗手，洗好回座再拿作品。'
   }
 };
@@ -79,8 +79,8 @@ function linksFor(id) {
   return {
     opening: ['./first-time.html#' + id, '開場白照著唸'],
     build: plan.make ? plan.make.link : ['./index.html#workshop/' + id, '開' + kitOf(id).title + '的組裝圖解'],
-    knowledge: ['./materials.html#' + (id === 'c01' ? 'c01/knowledge' : 'knowledge/' + id) + '/project/1', '投影這一堂的簡報'],
-    observe: id === 'c01' ? ['./materials.html#c01/animals', '選今天的生物或觀察圖卡'] : ['./materials.html#' + id, '看這一堂的觀察任務和安全提醒']
+    knowledge: ['./materials.html#' + (id === 'c01' ? 'c01/knowledge' : 'knowledge/' + id) + '/project/' + plan.page, '投影第 ' + plan.page + ' 頁'],
+    observe: id === 'c01' ? ['./materials.html#c01/animals', '選今天的生物或觀察圖卡'] : ['./materials.html#' + id + '/live', '看這一堂的觀察任務和安全提醒']
   };
 }
 
@@ -94,9 +94,9 @@ function stepsFor(id, {level, group, duration, lesson}) {
     case 'build':
       return [make ? make[level] : '帶孩子唸一次口訣：「' + kitOf(lesson.id).chant + '」。', make ? '' : kitOf(lesson.id).real, make ? '' : grade.build, make ? '' : size.build, extended ? (make ? make.extend : grade.extend) : ''].filter(Boolean);
     case 'knowledge':
-      return ['讓孩子把完成的作品放好。', plan.ask, plan[level]];
+      return ['讓孩子把完成的作品放好。', plan.ask, plan.check, plan[level]].filter(Boolean);
     case 'observe':
-      return [plan.look, grade.observe, size.observe, '每人發一張學習單，輪到自己看時先畫下來。下面的小任務寫不完，就帶回家。', extended ? grade.again : ''].filter(Boolean);
+      return [plan.look, grade.observe, size.observe, '每人發一張學習單，輪到自己看時先畫下來。沒印就畫在白紙上，下面的小任務帶回家寫。', extended ? grade.again : ''].filter(Boolean);
     case 'closing':
       return [size.closing, grade.closing];
   }

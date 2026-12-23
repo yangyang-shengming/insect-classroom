@@ -666,6 +666,7 @@ body[data-view="workshop"] .kit .board::after{background:linear-gradient(#9a6332
 </style>
 </head>
 <body>
+<script src="back-to-class.js"></script>
 <header>
   <div class="wrap">
     <div class="mast-line"><div class="eyebrow">昆蟲探險課・教師備課專用</div><a href="schools.html">補習班選課</a></div>
@@ -1821,7 +1822,7 @@ function openKit(id){
       <div class="meta">${stepsN?`<span class="m">${stepsN} 個小步驟</span>`:''}${k.mode==='3d'?`<span class="m">${Object.keys(k.b3d.parts).length} 個零件</span>`:''}</div>
       <span class="sp"></span>
       <button class="kbtn" id="kProj" ${stepsN?'':'disabled'}>投影模式</button>
-      <button class="kbtn brass kclose" id="kClose" aria-label="關閉">×</button></div>
+      <button class="kbtn brass kclose" id="kClose" aria-label="${window.backToClass?'回到上課畫面':'關閉'}">${window.backToClass?'回到上課':'×'}</button></div>
     <nav class="klist" id="kList" aria-label="步驟清單"></nav>
     <div class="kstage" id="kStage"></div>`;
   $('#kClose').onclick=closeKit;
@@ -1829,7 +1830,7 @@ function openKit(id){
   renderKitList(); renderKitStage();
   $('#kitModal').classList.add('open'); document.body.style.overflow='hidden';
 }
-function closeKit(){ if(document.fullscreenElement){try{document.exitFullscreen();}catch(e){}} v3Dispose(); $('#kitModal').classList.remove('open'); document.body.style.overflow=''; }
+function closeKit(){ if(document.fullscreenElement){try{document.exitFullscreen();}catch(e){}} v3Dispose(); $('#kitModal').classList.remove('open'); document.body.style.overflow=''; window.backToClass?.(); }
 function renderKitList(){
   const pages=kitPages(curKit), is3=curKit.mode==='3d';
   $('#kList').innerHTML=pages.map((p,i)=>{

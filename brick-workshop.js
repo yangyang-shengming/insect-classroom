@@ -16,6 +16,14 @@
     'c01/bricks' + (params.get('view') === 'project' ? '/project/1' : '');
   $('return-link').href = './index.html#' + returnRoute;
   if (!modular) $('return-link').innerHTML = '<span aria-hidden="true">‹</span> 回到這堂課的備課頁';
+  // 從「一鍵上課」開過來的，返回鍵直接回上課畫面。
+  if (window.name === 'insect-show') $('return-link').innerHTML = '<span aria-hidden="true">‹</span> 回到上課畫面';
+  if (window.name === 'insect-show') $('return-link').onclick = event => {
+    event.preventDefault();
+    try { window.opener?.focus(); } catch { /* 上課那一頁已經關了 */ }
+    window.close();
+    setTimeout(() => { location.href = './class.html'; }, 300);
+  };
 
   const chapters = [];
   guide.steps.forEach((frame, i) => {

@@ -34,7 +34,7 @@
 .cl-tip{margin-top:14px;padding:12px 18px;border-radius:var(--radius-s);background:var(--amber-tint);font-weight:700;line-height:1.6}.cl-tip:empty{display:none}
 .cl-body{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:22px 40px;margin-top:20px;align-items:start}
 .cl-say{padding:20px 26px 24px;border-radius:var(--radius);background:var(--deep);color:#fff}.cl-say h2{font-size:1rem;color:#d9e6c8}.cl-say p{margin-top:8px;font-size:clamp(1.25rem,2.7vw,1.6rem);line-height:1.7;font-weight:700}
-.cl-say small{display:block;margin-top:10px;color:#d9e6c8;font-size:.98rem}.cl .cl-say a{color:#fff}
+.cl-say summary{min-height:44px;display:flex;align-items:center;margin-top:6px;color:#f5d98a;font-weight:700;cursor:pointer}.cl-two-screens{margin-top:14px;color:var(--quiet);line-height:1.7}.cl-say small{display:block;margin-top:10px;color:#d9e6c8;font-size:.98rem}.cl .cl-say a{color:#fff}
 .cl-do ul{margin:8px 0 0;padding:0;list-style:none}.cl-do li{padding:11px 0 11px 28px;position:relative;border-top:1px solid var(--rule);line-height:1.7}.cl-do li::before{content:"";position:absolute;left:2px;top:19px;width:11px;height:11px;border-radius:50%;background:var(--leaf)}
 .cl-open{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}.cl .cl-open a{display:inline-flex;align-items:center;min-height:52px;padding:9px 24px;border:2px solid var(--leaf);border-radius:99px;background:var(--card);text-decoration:none}
 .cl-help{margin-top:22px;border-top:1px solid var(--rule);padding-top:6px}.cl-help summary{min-height:46px;display:flex;align-items:center;font-weight:700;cursor:pointer}.cl-help summary::after{content:"";width:9px;height:9px;margin:-4px 0 0 12px;border:solid var(--leaf);border-width:0 2px 2px 0;transform:rotate(45deg)}.cl-help[open] summary::after{margin-top:4px;transform:rotate(225deg)}.cl-help p{margin-top:6px;line-height:1.75}
@@ -75,13 +75,19 @@
     group: Object.hasOwn(classSizes, saved.group) ? saved.group : 'medium'
   };
   // run：哪一堂、第幾段、每段在第幾毫秒開始、暫停前累積多久、這次從什麼時候開始跑
-  let run = read(sessionStorage, 'insect-class');
-  if (!run || !lessons.some(l => l.id === run.id) || Date.now() - run.touched > 6 * 36e5) run = null;
+  // 存在這台裝置上，另一個分頁打開也是同一堂課；上完二十分鐘後再打開，就是下一班的準備畫面。
+  let run;
+  const load = () => {
+    run = read(localStorage, 'insect-class');
+    if (!run || !lessons.some(l => l.id === run.id) || Date.now() - run.touched > (run.done ? 12e5 : 6 * 36e5)) run = null;
+  };
+  load();
+  if (!location.hash && run && !run.done) history.replaceState(null, '', '#' + run.id);
   const lessonNow = () => lessons.find(l => '#' + l.id === location.hash) || lessons[0];
   const titleOf = (id, lesson) => id === 'observe' && lesson.no === 6 ? '看標本' : titles[id];
   const total = () => run.spent + (run.since ? Date.now() - run.since : 0);
   const clock = ms => { const s = Math.floor(Math.abs(ms) / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
-  const store = () => { if (run) run.touched = Date.now(); keep(sessionStorage, 'insect-class', run); };
+  const store = () => { if (run) run.touched = Date.now(); keep(localStorage, 'insect-class', run); };
   const setup = () => ({...run.choice, lesson: lessons.find(l => l.id === run.id)});
   let awake;
   async function stayAwake() { try { awake = await navigator.wakeLock?.request('screen'); } catch { /* 省電模式不給，照樣計時 */ } }
@@ -89,17 +95,17 @@
   function speech(id, lesson) {
     const n = notes[lesson.id], plan = window.LESSON_PLANS[lesson.id];
     switch (id) {
-      case 'opening': return esc(n.open).split('……').map(part => `<p>${part}</p>`).join('<small>等孩子回答</small>') + (n.without ? `<small>${esc(n.without)}</small>` : '');
+      case 'opening': return esc(n.open).split('……').map(part => `<p>${part}</p>`).join(`<small>${plan.cue || '等孩子回答'}</small>`) + (n.without ? `<small>${esc(n.without)}</small>` : '');
       case 'build': return plan.make ? '<p>標本又乾又脆，輕輕放，不要捏腳。昆蟲針由老師來拿。</p>' : `<p>跟我唸一次：${esc(kitOf(lesson.id).chant)}。</p>`;
-      case 'knowledge': return `<p>${plan.ask.match(/「([^」]+)」$/)[1]}</p><small>問完，心裡數三下，等孩子想</small>`;
+      case 'knowledge': return `<p>${plan.ask.match(/「([^」]+)」$/)[1]}</p><small>問完，心裡數三下，等孩子想</small><details><summary>看答案</summary><p>${plan.tell}</p></details>`;
       case 'observe': return lesson.no === 2 ? '<p>先安靜聽一分鐘。聽到什麼，用手比給我看。</p>' : '<p>先安靜看十秒。看到什麼，用「我看到」開頭告訴我。</p>';
       case 'closing': return `<p>${esc(n.close)}</p>`;
     }
   }
   function tasks(id, options) {
-    const list = stepsFor(id, options), plan = window.LESSON_PLANS[options.lesson.id];
+    const list = stepsFor(id, options).map(item => item.replace('target="_blank" rel="noopener"', 'target="insect-show"')), plan = window.LESSON_PLANS[options.lesson.id];
     if (id === 'build' && !plan.make) return list.slice(1);
-    if (id === 'knowledge') return list.map(item => item === plan.ask ? item.replace(/：「[^」]+」$/, '上面這一句。').replace('問上面', '，問上面').replace('再，問', '再問') : item);
+    if (id === 'knowledge') return list.map(item => item.includes(plan.ask.slice(-9)) ? item.replace(/：「[^」]+」$/, '上面這一句。').replace('問上面', '，問上面').replace(/(先|再)，問/, '$1問') : item);
     return options.lesson.no === 2 && id === 'observe' ? list.map(item => item.replace('先安靜聽一分鐘。', '')) : list;
   }
 
@@ -112,7 +118,7 @@
       <form class="cl-set">${pick('duration', '課長', [[60, '60 分鐘'], [90, '90 分鐘']])}${pick('level', '年級', Object.entries(grades).map(([k, v]) => [k, v.label]))}${pick('group', '人數', Object.entries(classSizes).map(([k, v]) => [k, v.label]))}</form>
       <div class="cl-start"><button type="button" class="cl-big" id="begin">開始上課</button><a href="first-time.html#${lesson.id}">第一次教？先看五分鐘小抄</a></div>
       <div class="cl-two"><section><h2>今天的順序</h2><ol class="cl-plan">${ids.map((id, i) => `<li><strong>${titleOf(id, lesson)}</strong><span>${minutes[i]} 分</span></li>`).join('')}</ol></section>
-      <section><h2>先放在手邊</h2><ul>${window.bringList(lesson)}</ul></section></div>`;
+      <section><h2>先放在手邊</h2><ul>${window.bringList(lesson)}<li><strong>先印好</strong><span><a href="worksheet.html#${lesson.id}" target="_blank" rel="noopener">學習單</a>一人一張，<a href="cards.html" target="_blank" rel="noopener">動物圖卡</a>兩組一份。</span></li></ul><p class="cl-two-screens">有兩台裝置時，手機看這一頁，接投影的電腦開<a href="${linksFor(lesson.id).knowledge[0]}" target="_blank" rel="noopener">課堂投影</a>。</p></section></div>`;
     view.querySelector('.cl-set').onchange = event => {
       const {name, value} = event.target;
       choice[name] = name === 'duration' ? Number(value) : value;
@@ -137,15 +143,15 @@
   function showStep(focus) {
     document.body.classList.add('on');
     const options = setup(), {lesson} = options, id = ids[run.step], n = notes[lesson.id], next = ids[run.step + 1], minutes = minutesFor(options);
-    const link = {...linksFor(lesson.id), opening: null}[id];
+    const plan = window.LESSON_PLANS[lesson.id], links = [{...linksFor(lesson.id), opening: plan.start}[id], id === 'observe' && lesson.no === 2 && plan.start].filter(Boolean);
     view.innerHTML = `<div class="cl-bar"><p>第 ${lesson.no} 堂　${esc(lesson.title)}</p><button type="button" id="end">下課</button></div>
       <nav class="cl-steps" aria-label="整堂課的五段">${ids.map((x, i) => `<button type="button" data-step="${i}" class="${i < run.step ? 'past' : ''}"${i === run.step ? ' aria-current="step"' : ''}><i></i>${titleOf(x, lesson)}</button>`).join('')}</nav>
       <div class="cl-now"><h1 tabindex="-1">${titleOf(id, lesson)}</h1><div class="cl-clock"><div role="timer"><b></b><small></small></div><button type="button" id="pause"></button></div></div>
       <p class="cl-tip" role="status"></p>
       <div class="cl-body"><div><section class="cl-say"><h2>照著唸</h2>${speech(id, lesson)}</section>
-          ${link ? `<div class="cl-open"><a href="${link[0]}" target="insect-show">${link[1]}</a></div>` : ''}</div>
+          ${links.length ? `<div class="cl-open">${links.map(([href, name]) => `<a href="${href}" target="insect-show">${name}</a>`).join('')}</div>` : ''}</div>
         <section class="cl-do"><h2>你要做的事</h2><ul>${tasks(id, options).map(item => `<li>${item}</li>`).join('')}</ul></section></div>
-      <details class="cl-help"><summary>卡住了，或有孩子先做完</summary><p>${esc(n.rescue)}</p><p>先做完的孩子，兩人一台平板玩<a href="review.html#${lesson.id}" target="insect-show">蟲蟲偵探</a>，或畫<a href="worksheet.html#${lesson.id}" target="insect-show">學習單</a>。</p><p>孩子哭了、怕了、動物跑出來，看<a href="moments.html" target="insect-show">臨場怎麼說</a>。</p></details>
+      <details class="cl-help"><summary>卡住了，或有孩子先做完</summary><p>${esc(n.rescue)}</p>${id === 'build' && !plan.make ? '<p>積木不夠一人一份，就兩人合拼一份，裝完一個部位換手。</p>' : ''}<p>先做完的孩子，兩人一台平板玩<a href="review.html#${lesson.id}" target="insect-show">蟲蟲偵探</a>，或畫<a href="worksheet.html#${lesson.id}" target="insect-show">學習單</a>。</p><p>孩子哭了、怕了、動物跑出來，看<a href="moments.html" target="insect-show">臨場怎麼說</a>。</p></details>
       <div class="cl-foot"><button type="button" class="back" id="back"${run.step ? '' : ' disabled'}>上一段</button><button type="button" class="cl-big" id="next">${next ? `下一段：${titleOf(next, lesson)}　${minutes[run.step + 1]} 分` : '下課'}</button></div>`;
     view.querySelector('#next').onclick = () => goTo(run.step + 1);
     view.querySelector('#back').onclick = () => goTo(run.step - 1);
@@ -185,12 +191,13 @@
       <section><h2>趁還記得，傳給家長</h2><p>加一句今天看到的事，家長會更有感覺。傳到群組時，不寫個別孩子的名字。</p>
         <textarea id="message" rows="13" aria-label="傳給家長的訊息">${esc(window.parentMessage(lesson, new URL('review.html#' + lesson.id, location.href).href))}</textarea>
         <div class="cl-start"><button type="button" class="cl-big" id="copy">複製訊息</button><span role="status"></span></div></section>
-      <section><h2>接下來</h2><ul><li><a href="take-home.html#${lesson.id}">印聯絡簿小卡</a>　給沒有用 LINE 的家長</li>${next ? `<li><a href="first-time.html#${next.id}">看第 ${next.no} 堂的小抄</a>　${esc(next.title)}</li>` : ''}<li><button type="button" class="link" id="again">回到課堂</button>　按錯了，課還沒上完</li></ul></section></div>`;
+      <section><h2>接下來</h2><ul><li><a href="take-home.html#${lesson.id}">印聯絡簿小卡</a>　給沒有用 LINE 的家長</li>${next ? `<li><a href="first-time.html#${next.id}">看第 ${next.no} 堂的小抄</a>　${esc(next.title)}</li>` : ''}<li><button type="button" class="link" id="fresh">再上一次這一堂</button>　換下一班，從開場重新計時</li><li><button type="button" class="link" id="again">回到課堂</button>　按錯了，課還沒上完</li></ul></section></div>`;
     view.querySelector('#copy').onclick = async () => {
       const box = view.querySelector('#message'), status = view.querySelector('.cl-done .cl-start span');
       try { await navigator.clipboard.writeText(box.value); status.textContent = '複製好了，到 LINE 或聯絡簿貼上。'; }
       catch { box.focus(); box.select(); status.textContent = '文字已經選好，長按或按 Ctrl+C 複製。'; }
     };
+    view.querySelector('#fresh').onclick = () => { run = null; store(); showSetup(true); };
     view.querySelector('#again').onclick = () => { run.since = Date.now(); stayAwake(); goTo(run.step); };
     document.title = '第 ' + lesson.no + ' 堂上完了｜一鍵上課';
     scrollTo(0, 0); view.querySelector('h1').focus({preventScroll: true});
@@ -201,6 +208,7 @@
     showSetup(focus);
   };
   addEventListener('hashchange', () => show(true));
+  addEventListener('storage', event => { if (event.key === 'insect-class') { load(); show(false); } });
   addEventListener('visibilitychange', () => { if (!document.hidden && run?.since) { stayAwake(); tick(); } });
   document.querySelector('.skip').onclick = event => { event.preventDefault(); document.querySelector('#main').focus(); };
   setInterval(tick, 500);

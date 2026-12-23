@@ -442,8 +442,8 @@ test('一鍵上課：八堂都能從開場走到下課，分鐘數和時間表�
       assert.ok((await page.locator('.cl-say p').first().innerText()).length > 5);
       assert.ok(await page.locator('.cl-do li').count() >= 1);
       if (step > 0 && step < 4) {
-        const box = await page.locator('.cl-open a').boundingBox();
-        assert.ok(box.y + box.height < 844 - 77, `第 ${no} 堂第 ${step + 1} 段要打開的頁面，手機第一個畫面就要看得到`);
+        const lowest = await page.locator('.cl-open a').evaluateAll(links => Math.max(...links.map(link => link.getBoundingClientRect().bottom)));
+        assert.ok(lowest > 0 && lowest < 844 - 77, `第 ${no} 堂第 ${step + 1} 段要打開的頁面，手機第一個畫面就要看得到`);
       }
       await page.click('#next');
     }
@@ -519,4 +519,32 @@ test('每個 3D 積木做完都有一題和真的動物比一比，問題裡不�
   }
   assert.match(page, /積木蜜蜂有 2 片翅膀。真的蜜蜂有幾片？','4 片。/);
   assert.match(page, /真的蠍子有幾隻？牠是昆蟲嗎？','8 隻腳/);
+});
+
+test('一鍵上課：每段打開對的頁面、按一下回得來，第二班可以重上同一堂', async t => {
+  const browser = await chromium.launch({executablePath: process.env.CHROME_PATH});
+  t.after(() => browser.close());
+  const context = await browser.newContext({viewport: {width: 1280, height: 720}});
+  const page = await context.newPage();
+  await page.goto(new URL('../dist/class.html', import.meta.url).href + '#c02');
+  assert.match(await page.locator('.cl-two').innerText(), /先印好[\s\S]*學習單[\s\S]*動物圖卡/);
+  await page.locator('#begin').click();
+  const visit = async name => {
+    const [opened] = await Promise.all([context.waitForEvent('page'), page.getByRole('link', {name}).first().click()]);
+    await opened.waitForLoadState('load');
+    return opened;
+  };
+  const sound = await visit('播放蟋蟀的聲音');
+  assert.match(sound.url(), /review\.html#cricket$/);
+  await Promise.all([sound.waitForEvent('close'), sound.locator('#back-to-class').click()]);
+  await page.locator('#next').click();
+  await page.locator('#next').click();
+  assert.equal(await page.locator('.cl-say details p').isVisible(), false);
+  const slide = await visit('投影第 3 頁');
+  assert.match(slide.url(), /knowledge\/c02\/project\/3$/);
+  await Promise.all([slide.waitForEvent('close'), slide.locator('.project-top [data-exit]').click()]);
+  assert.equal(await page.locator('h1').innerText(), '投影講解');
+  await page.locator('#end').click();
+  await page.locator('#fresh').click();
+  assert.equal(await page.locator('#begin').count(), 1);
 });
