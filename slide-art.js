@@ -43,7 +43,60 @@ window.SLIDE_ART = (() => {
   const tag = (x, y, w, h, rows, size = 26) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#fffdf2" stroke="${brown}" stroke-width="5"/>` + rows.map((r, i) => text(x + 22, y + 26 + size * .5 + (i * (h - 30)) / rows.length + 6, r, size, ink, 'start')).join('');
   const step = (n, x, y) => `<circle cx="${x}" cy="${y}" r="24" fill="${green}"/>` + text(x, y + 10, n, 28, '#fff');
 
+  // 蟲蟲偵探的小圖，120×120。名字要和 review.js 裡的選項一樣，圖只幫忙看懂字，不透露答案。
+  const leafy = (x, y, s = 1, turn = 0, fill = '#8dc04a', vein = '#e4eebb') => at(x, y, s, `<path d="M-46 0Q-16-40 46 0Q-16 40-46 0Z" fill="${fill}" stroke="#5d6b2b" stroke-width="3"/>${line('M-58 0H36M-14 0l14-14M-14 0l14 14', vein, 3)}`, turn);
+  const soil = (y = 92) => `<rect x="6" y="${y}" width="108" height="${116 - y}" rx="8" fill="#a87b52"/>`;
+  const apple = (x, y, s = 1) => at(x, y, s, `<path d="M0-20C-22-36-42-18-36 10S-12 38 0 30 30 38 36 10 22-36 0-20Z" fill="#d9483b"/>${line('M0-20q-2-14 8-22', brown, 6)}<path d="M8-32q12-14 26-2-12 12-26 2Z" fill="${green}"/>`);
+  const cards = {
+    葉子掉到地上: soil() + leafy(62, 70, .9, 24, '#d99a3f', '#f6e2b8') + line('M34 14q14 8 2 20M84 10q-14 10 0 24', blue, 5),
+    鼠婦咬成小碎片: soil() + leafy(52, 48, .9, -14, '#d99a3f', '#f6e2b8') + '<circle cx="78" cy="30" r="13" fill="#fff"/><circle cx="70" cy="62" r="10" fill="#fff"/><circle cx="34" cy="64" r="8" fill="#fff"/>' + [[24, 88], [46, 92], [68, 86], [92, 90]].map(([x, y]) => `<path d="M${x} ${y}l9-8 6 9z" fill="#d99a3f" stroke="#5d6b2b" stroke-width="2"/>`).join(''),
+    真菌和細菌繼續分解: soil() + [[40, 88, 1], [74, 90, .75], [94, 90, .5]].map(([x, y, s]) => at(x, y, s, `<rect x="-7" y="-34" width="14" height="36" rx="6" fill="#f3e6cc" stroke="${brown}" stroke-width="3"/><path d="M-28-30Q-22-64 0-64T28-30Z" fill="${red}" stroke="${brown}" stroke-width="3"/><circle cx="-8" cy="-46" r="4" fill="#fff"/><circle cx="9" cy="-42" r="5" fill="#fff"/>`)).join(''),
+    樹根吸收養分: `<circle cx="60" cy="28" r="25" fill="${green}"/><rect x="52" y="44" width="16" height="30" fill="#8d6b4c"/>` + soil(70) + line('M60 70V104M60 78Q40 82 28 106M60 78Q80 82 92 106', '#f3dcc0', 6) + arrow(42, 100, 50, 82, gold, 4) + arrow(80, 100, 70, 82, gold, 4),
+    公蟬: at(60, 62, .86, `<ellipse rx="22" ry="44" cy="4" fill="#5f7d4b"/><circle cy="-42" r="19" fill="#456136"/><circle cx="-18" cy="-47" r="7" fill="${red}"/><circle cx="18" cy="-47" r="7" fill="${red}"/><path d="M-10-22Q-54 10-40 62-14 50-6-12Z" fill="#e3f0f6" stroke="${blue}" stroke-width="3" opacity=".92"/><path d="M10-22Q54 10 40 62 14 50 6-12Z" fill="#e3f0f6" stroke="${blue}" stroke-width="3" opacity=".92"/>`),
+    蚊子: at(58, 60, .9, `<g fill="#e3f0f6" stroke="${blue}" stroke-width="3"><ellipse cx="-14" cy="-26" rx="9" ry="30" transform="rotate(-44 -14 -26)"/><ellipse cx="6" cy="-30" rx="9" ry="30" transform="rotate(-8 6 -30)"/></g><ellipse cx="-20" cy="12" rx="32" ry="8" fill="#6d6259" transform="rotate(-14 -20 12)"/><circle cx="12" cy="2" r="13" fill="${dark}"/><circle cx="31" cy="4" r="8" fill="${dark}"/>${line('M37 9l22 22M8 12l-8 20-14 22M14 14l4 22-6 20M20 12l14 18 0 24', dark, 3)}`),
+    飛行的蜜蜂: bee(54, 74, .68) + line('M6 40h18M2 58h14M8 100h20', blue, 4),
+    產很多很多卵: [[34, 34], [62, 26], [90, 36], [26, 62], [54, 56], [82, 64], [40, 90], [70, 92], [98, 92]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="11" ry="15" fill="#fffdf4" stroke="#b8a77c" stroke-width="3" transform="rotate(12 ${x} ${y})"/>`).join(''),
+    採花蜜: flower(60, 48, 1.05) + line('M60 84V116M60 104q22-18 34 0', green, 7),
+    餵幼蟲吃東西: larva(54, 68, 1.2) + `<path d="M94 14q-15 21 0 28q15-7 0-28Z" fill="${gold}" stroke="#c98f22" stroke-width="3"/>`,
+    當寶寶的爸爸: heart(60, 40, 1.5) + larva(60, 96, .62),
+    打掃巢房: cell(38, 76, 28) + cell(86, 76, 28) + line('M92 12L64 50', brown, 7) + `<path d="M54 44l20 14-14 26-26-20Z" fill="${gold}" stroke="${brown}" stroke-width="3"/>`,
+    餵幼蟲: cell(60, 62, 50) + larva(58, 66, .9),
+    在門口守衛: `<path d="M10 112V56Q10 10 60 10T110 56V112Z" fill="#c9954f"/><path d="M34 112V72Q34 46 60 46T86 72V112Z" fill="${dark}"/>` + bee(56, 98, .5),
+    飛出去採蜜: bee(38, 46, .5) + flower(88, 78, .8) + line('M10 96q24 14 44-12', red, 4, 'stroke-dasharray="2 9"'),
+    聞到同伴留下的氣味: line('M4 84Q40 52 70 80T118 66', '#e3cfa4', 22) + ant(34, 66, .62) + ant(88, 66, .62) + line('M20 34q7-9 0-18M42 34q7-9 0-18M64 34q7-9 0-18', '#9b7bb0', 4),
+    蟻后用喊的叫大家排隊: ant(40, 78, .95) + wave(72, 66, .8) + `<path d="M52 64l2-20 8 10 6-14 6 14 9-9 0 20Z" fill="${gold}" stroke="#b57a17" stroke-width="3"/>`,
+    地上有畫線: soil(20).replace('#a87b52', '#dcd6cb') + line('M14 92Q50 40 106 46', '#fff', 11) + ant(46, 92, .6),
+    卵: eggs(60, 52, 1.35), 白白胖胖的幼蟲: larva(62, 62, 1.32), 不吃不走的蛹: pupa(60, 60, .92), 有盔甲的成蟲: beetle(60, 62, .48, { horn: true }),
+    鍬形蟲前面的大夾子: beetle(60, 70, .44, { jaw: true, color: '#3f3029' }),
+    會一開一合: line('M44 78L88 14M76 78L32 14', '#8a979d', 9) + `<circle cx="38" cy="92" r="15" fill="none" stroke="${red}" stroke-width="8"/><circle cx="82" cy="92" r="15" fill="none" stroke="${red}" stroke-width="8"/><circle cx="60" cy="54" r="5" fill="${ink}"/>`,
+    是嘴巴的一部分: `<circle cx="60" cy="60" r="50" fill="#f6cf8d"/><circle cx="42" cy="44" r="6" fill="${dark}"/><circle cx="78" cy="44" r="6" fill="${dark}"/><path d="M30 66H90Q86 98 60 98T30 66Z" fill="#8c2f24"/><path d="M36 66H84V75H36Z" fill="#fff"/>`,
+    '脫掉舊外套，再等新的變硬': at(36, 66, .56, `<ellipse rx="42" ry="72" fill="none" stroke="#b8a77c" stroke-width="8" stroke-dasharray="12 9"/>`) + at(82, 60, .56, `<ellipse rx="48" ry="82" fill="#f3dcc0" stroke="#d9a873" stroke-width="7"/>${line('M-46-22h92M-48 8h96M-42 38h84', '#d9a873', 6)}`),
+    硬外套會自己變大: at(30, 72, .34, `<ellipse rx="48" ry="80" fill="#8a5a38" stroke="${dark}" stroke-width="12"/>`) + arrow(50, 66, 66, 62, red, 5) + at(92, 60, .5, `<ellipse rx="48" ry="88" fill="#8a5a38" stroke="${dark}" stroke-width="9"/>${line('M-46-22h92M-48 8h96M-42 38h84', dark, 7)}`),
+    一輩子都不長大: [30, 90].map(x => at(x, 60, .38, `<ellipse rx="48" ry="80" fill="#8a5a38" stroke="${dark}" stroke-width="11"/>${line('M-46-22h92M-48 8h96M-42 38h84', dark, 8)}`)).join('') + line('M54 52h12M54 66h12', red, 5),
+    '寫下哪天、在哪裡找到': `<rect x="14" y="18" width="78" height="86" rx="7" fill="#fffdf2" stroke="${brown}" stroke-width="5"/>` + line('M28 42h50M28 60h50M28 78h28', '#b9ae90', 5) + line('M108 34L74 88', red, 9),
+    放進潮濕的盒子變軟: `<rect x="12" y="44" width="96" height="58" rx="9" fill="#dcecf1" stroke="${blue}" stroke-width="5"/>` + beetle(60, 76, .24) + [26, 94].map(x => `<path d="M${x} 56q-10 16 0 22q10-6 0-22Z" fill="${blue}"/>`).join('') + line('M8 32h104', blue, 9),
+    '擺好姿勢，固定住': `<rect x="10" y="90" width="100" height="18" rx="5" fill="#d9c48f"/>` + beetle(60, 50, .42) + [34, 86].map(x => line(`M${x} 14v78`, '#8d8d8d', 4) + `<circle cx="${x}" cy="12" r="6" fill="${red}"/>`).join(''),
+    '慢慢乾燥，裝進盒子': `<rect x="10" y="14" width="100" height="92" rx="7" fill="${cream}" stroke="${brown}" stroke-width="8"/>` + beetle(46, 54, .36) + `<rect x="62" y="72" width="38" height="24" fill="#fffdf2" stroke="${brown}" stroke-width="3"/>` + line('M69 80h24M69 88h16', '#b9ae90', 3),
+    飛到花上找食物: flower(82, 74, .9) + bee(38, 48, .52),
+    花粉沾到身上: bee(56, 76, .74) + [[22, 66], [36, 96], [50, 62], [62, 98], [72, 70], [14, 86]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6" fill="#ffe57a" stroke="#c98f22" stroke-width="2"/>`).join(''),
+    飛到另一朵花: flower(20, 88, .46) + bee(56, 52, .46) + flower(98, 84, .56, '#a98bd0') + line('M24 60q4-14 12-18M78 52q12 2 18 12', red, 4, 'stroke-dasharray="2 8"'),
+    花慢慢變成果實: flower(26, 64, .58) + arrow(48, 64, 62, 64, red, 5) + apple(90, 66, .68),
+    蘋果: apple(60, 66, 1.25),
+    玉米: `<path d="M60 8Q88 26 84 72 80 104 60 108 40 104 36 72 32 26 60 8Z" fill="${gold}" stroke="#c98f22" stroke-width="4"/>` + line('M48 26v70M60 14v88M72 26v70M40 40h40M38 56h44M38 72h44M42 88h36', '#c98f22', 2.5) + `<path d="M58 114Q14 96 24 48 46 66 58 114ZM62 114Q106 96 96 48 74 66 62 114Z" fill="${green}"/>`,
+    南瓜: `<g fill="#e88a35" stroke="#b7601c" stroke-width="4"><ellipse cx="30" cy="70" rx="23" ry="33"/><ellipse cx="90" cy="70" rx="23" ry="33"/><ellipse cx="46" cy="70" rx="23" ry="37"/><ellipse cx="74" cy="70" rx="23" ry="37"/><ellipse cx="60" cy="70" rx="17" ry="38"/></g>` + line('M60 34q-2-16 12-22', green, 10),
+    稻米: line('M58 116Q52 70 72 22M58 116Q36 92 18 90M58 116Q82 96 106 100', green, 5) + [[72, 20, 10], [82, 34, 40], [60, 34, -30], [80, 50, 40], [56, 50, -30], [74, 66, 40], [51, 66, -30], [70, 80, 40]].map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="6" ry="11" fill="#e6c464" stroke="#b38e2d" stroke-width="2" transform="rotate(${r} ${x} ${y})"/>`).join(''),
+    蠶絲: `<ellipse cx="56" cy="64" rx="46" ry="28" fill="#fffdf4" stroke="#cdbb8a" stroke-width="5"/>` + line('M22 54q34 18 70 0M20 70q40 20 74 2M98 52q18-10 12-34', '#cdbb8a', 4),
+    棉花: line('M60 118V84M60 96l-24 10M60 96l24 10', brown, 6) + '<g fill="#fff" stroke="#c9ced1" stroke-width="3"><circle cx="38" cy="58" r="21"/><circle cx="82" cy="58" r="21"/><circle cx="60" cy="38" r="23"/><circle cx="60" cy="68" r="21"/></g>',
+    蜂蜜: `<rect x="24" y="34" width="72" height="76" rx="15" fill="${gold}" stroke="#b57a17" stroke-width="5"/><rect x="20" y="16" width="80" height="22" rx="6" fill="${brown}"/><rect x="36" y="58" width="48" height="30" rx="5" fill="#fffdf2"/>` + cell(60, 73, 10),
+    羊毛: '<g fill="#fff" stroke="#c9ced1" stroke-width="3"><circle cx="34" cy="50" r="19"/><circle cx="54" cy="38" r="19"/><circle cx="76" cy="44" r="19"/><circle cx="40" cy="72" r="19"/><circle cx="66" cy="74" r="19"/><circle cx="56" cy="56" r="20" stroke="none"/></g>' + `<ellipse cx="96" cy="56" rx="14" ry="19" fill="${dark}"/><circle cx="99" cy="50" r="3" fill="#fff"/>` + line('M40 90v20M66 92v18', dark, 7),
+    蛾的顏色跟樹皮一樣: tree(4, 4, 112, 112) + moth(60, 56, .5, '#8a6849', '#6b4e36'),
+    竹節蟲像一根樹枝: line('M4 104Q60 84 116 98', '#7a6a3f', 9) + stick(54, 62, .46, -8),
+    胡蜂的黃黑條紋: at(64, 72, .66, `<g fill="#e8d3a6" stroke="${brown}" stroke-width="3"><ellipse cx="-20" cy="-34" rx="13" ry="44" transform="rotate(-50 -20 -34)"/><ellipse cx="-2" cy="-38" rx="13" ry="44" transform="rotate(-22 -2 -38)"/></g><path d="M-92 14Q-60-24-14-2Q-10 12-20 20-62 34-92 14Z" fill="${gold}"/>${line('M-66-4q-6 14 0 28M-46-9q-6 18 0 34M-28-7q-4 14 0 28', dark, 9)}<ellipse cx="14" cy="4" rx="26" ry="20" fill="${dark}"/><circle cx="50" cy="2" r="16" fill="${gold}"/><ellipse cx="54" cy="-2" rx="6" ry="9" fill="${dark}"/>${line('M52-12q6-18 24-20M4 22l-8 24M18 22l4 24M30 20l14 20', dark, 4)}`)
+  };
+  for (const key in cards) cards[key] = `<svg viewBox="0 0 120 120" aria-hidden="true">${cards[key]}</svg>`;
+
   return {
+    cards,
     c02: [
       { title: '唱歌是在說話', lead: '有的在找女朋友，有的在說「這裡是我的」。唱歌的多半是男生。', act: '猜猜看：牠現在想說什麼？',
         alt: '蟋蟀唱歌的三種意思：找伴、趕走對手、警告危險',

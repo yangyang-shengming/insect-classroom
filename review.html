@@ -40,6 +40,7 @@ h1{font-size:clamp(1.7rem,6vw,2.4rem);line-height:1.3;font-weight:900;color:var(
 .stage{margin-top:18px}
 .choices{display:grid;gap:12px}
 .choice{text-wrap:balance;min-height:62px;padding:12px 18px;border:2px solid var(--rule);border-bottom-width:5px;border-radius:16px;background:var(--card);text-align:left;font-weight:700;font-size:1.1rem}
+.choice:has(svg){display:flex;align-items:center;gap:14px;padding-block:8px}.choice svg{flex:none;width:68px;height:68px}.choice:has(svg) b{flex:none;margin-right:0}
 .choice:hover:not(:disabled){border-color:var(--leaf)}
 .choice:disabled{cursor:default}
 .choice.right{background:#e1ecd9;border-color:var(--leaf);color:var(--ink)}
@@ -59,7 +60,7 @@ h1{font-size:clamp(1.7rem,6vw,2.4rem);line-height:1.3;font-weight:900;color:var(
 .spot span{position:absolute;left:-12px;top:-12px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--sun);box-shadow:0 0 0 2px #fff;font-weight:900}
 .spot.right{border-color:var(--leaf)}.spot.right span{background:var(--leaf);color:#fff}
 .card{display:grid;justify-items:center;gap:8px;padding:16px;border:2px solid var(--rule);border-radius:18px;background:#fff;text-align:center}
-.card img{height:150px;max-width:100%;object-fit:contain}
+.card img,.card svg{height:150px;max-width:100%;object-fit:contain}
 .card strong{font-size:1.5rem;line-height:1.4}.card.plain{padding-block:42px}
 .bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:14px}
 .bins.three{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -99,6 +100,7 @@ h1{font-size:clamp(1.7rem,6vw,2.4rem);line-height:1.3;font-weight:900;color:var(
 <main class="wrap" id="main" tabindex="-1"><noscript>請開啟 JavaScript 來玩複習任務。</noscript></main>
 <script src="lessons.js"></script>
 <script src="review.js"></script>
+<script src="slide-art.js"></script>
 <script src="review-play.js"></script>
 </body>
 </html>

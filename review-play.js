@@ -6,6 +6,8 @@
   // 難字旁邊的注音。只標小一小二可能還不會的字，字本身的文字不變，朗讀和搜尋都不受影響。
   const sounds = Object.fromEntries('鼠ㄕㄨˇ 婦ㄈㄨˋ 觸ㄔㄨˋ 菌ㄐㄩㄣˋ 壤ㄖㄤˇ 蟋ㄒㄧ 蟀ㄕㄨㄞˋ 蟬ㄔㄢˊ 蚊ㄨㄣˊ 摩ㄇㄛˊ 擦ㄘㄚ 翅ㄔˋ 膀ㄅㄤˇ 巢ㄔㄠˊ 蜂ㄈㄥ 雄ㄒㄩㄥˊ 幼ㄧㄡˋ 衛ㄨㄟˋ 獨ㄉㄨˊ 仙ㄒㄧㄢ 盔ㄎㄨㄟ 鞘ㄑㄧㄠˋ 蛹ㄩㄥˇ 鍬ㄑㄧㄠ 顎ㄜˋ 蠍ㄒㄧㄝ 蝦ㄒㄧㄚ 蟹ㄒㄧㄝˋ 蜈ㄨˊ 蚣ㄍㄨㄥ 蜘ㄓ 蛛ㄓㄨ 肢ㄓ 籤ㄑㄧㄢ 誠ㄔㄥˊ 潮ㄔㄠˊ 稻ㄉㄠˋ 棉ㄇㄧㄢˊ 蠶ㄘㄢˊ 蜜ㄇㄧˋ 脩ㄒㄧㄡ 螳ㄊㄤˊ 螂ㄌㄤˊ 蛾ㄜˊ 獵ㄌㄧㄝˋ 餵ㄨㄟˋ 殼ㄎㄜˊ 蘋ㄆㄧㄥˊ'.split(' ').map(x => [x[0], x.slice(1).match(/^([^ˊˇˋ]+)([ˊˇˋ]?)$/).slice(1)]));
   const zh = s => esc(s).replace(/[\u4e00-\u9fff]/g, c => sounds[c] ? `<span class="zy" data-z="${sounds[c][0]}" data-t="${sounds[c][1]}">${c}</span>` : c);
+  const art = window.SLIDE_ART.cards;
+  const label = name => (art[name] || '') + `<span>${zh(name)}</span>`;
   const names = { a01: '鼠婦', a02: '蟋蟀', a03: '蟋蟀', a04: '獨角仙', a05: '蠍子', a06: '馬陸', a09: '葉脩', a10: '螳螂' };
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem(key)) || {}; } catch { /* 這次玩的結果仍會顯示在畫面上。 */ }
@@ -15,7 +17,7 @@
     bee: '<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#dfeef5" stroke="#6d8b99" stroke-width="2"><ellipse cx="38" cy="32" rx="13" ry="22" transform="rotate(-28 38 32)"/><ellipse cx="60" cy="30" rx="12" ry="21" transform="rotate(16 60 30)"/></g><ellipse cx="48" cy="60" rx="31" ry="20" fill="#f0be45"/><path d="M38 42q-6 18 0 36M52 40q-6 20 0 40M66 44q-5 16 0 31" stroke="#3b2a12" stroke-width="8" fill="none"/><circle cx="82" cy="56" r="12" fill="#3b2a12"/><circle cx="86" cy="53" r="3" fill="#fff"/><path d="M86 45q4-10 10-9M80 44q0-11 7-14" stroke="#3b2a12" stroke-width="3" fill="none"/></svg>',
     label: '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="12" y="24" width="76" height="54" rx="4" fill="#fffdf2" stroke="#7b6b4c" stroke-width="4"/><path d="M24 40h34M24 52h50M24 64h26" stroke="#7b6b4c" stroke-width="5" stroke-linecap="round"/><circle cx="76" cy="38" r="5" fill="#a4431c"/></svg>'
   };
-  const stamp = id => drawings[id] || `<img src="images/${id}.webp" alt="">`;
+  const stamp = id => drawings[id] || art[id] || `<img src="images/${id}.webp" alt="">`;
   const leaf = tone => `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M12 90Q6 34 46 10q10 14 40 12 8 46-40 56-18 4-34 12Z" fill="${tone}" stroke="#4d7c2b" stroke-width="2"/><path d="M12 90Q36 60 66 34M34 66 30 40M46 54l2-28M44 57l28 2" fill="none" stroke="#e4eebb" stroke-width="2.5"/></svg>`;
   const shuffle = list => { const a = [...list]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
@@ -136,7 +138,7 @@
   function order(t, stage, { wrong, solve, line }) {
     let next = 0, mix = shuffle(t.items);
     if (mix.every((x, i) => x === t.items[i])) mix.reverse();
-    stage.innerHTML = `<div class="choices">${mix.map(x => `<button type="button" class="choice">${zh(x)}</button>`).join('')}</div>`;
+    stage.innerHTML = `<div class="choices">${mix.map(x => `<button type="button" class="choice">${label(x)}</button>`).join('')}</div>`;
     stage.querySelectorAll('.choice').forEach((b, i) => {
       b.onclick = () => {
         if (mix[i] !== t.items[next]) return wrong(b, next ? '「' + t.items[next - 1] + '」之後，會先發生什麼？' : '再想想看，最先發生的是哪一個？');
@@ -149,8 +151,8 @@
     const pile = shuffle(t.items); let at = 0;
     const draw = () => {
       const [name, , image] = pile[at];
-      stage.querySelector('.card').className = 'card' + (image ? '' : ' plain');
-      stage.querySelector('.card').innerHTML = (image ? `<img src="images/${image}.webp" alt="">` : '') + `<strong>${zh(name)}</strong>`;
+      stage.querySelector('.card').className = 'card' + (image || art[name] ? '' : ' plain');
+      stage.querySelector('.card').innerHTML = (image ? `<img src="images/${image}.webp" alt="">` : art[name] || '') + `<strong>${zh(name)}</strong>`;
       stage.querySelector('.left').textContent = '第 ' + (at + 1) + ' 張，共 ' + pile.length + ' 張';
     };
     stage.innerHTML = `<div class="card" aria-live="polite"></div><p class="left"></p><div class="bins${t.bins.length === 3 ? ' three' : ''}">${t.bins.map(x => `<button type="button" class="choice">${zh(x)}</button>`).join('')}</div>`;
@@ -167,7 +169,7 @@
   function pick(t, stage, { wrong, solve, line }) {
     const options = shuffle(t.options); let left = options.filter(o => o[1]).length;
     stage.innerHTML = (t.label ? `<dl class="label">${t.label.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}<div><dt>？</dt><dd><span class="gap"></span></dd></div></dl>` : '')
-      + `<div class="choices">${options.map(([x]) => `<button type="button" class="choice">${zh(x)}</button>`).join('')}</div>`;
+      + `<div class="choices">${options.map(([x]) => `<button type="button" class="choice">${label(x)}</button>`).join('')}</div>`;
     stage.querySelectorAll('.choice').forEach((b, i) => {
       b.onclick = () => {
         if (!options[i][1]) return wrong(b);

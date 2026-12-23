@@ -6,7 +6,7 @@ import { chromium } from 'playwright-core';
 
 const dist = new URL('../dist/', import.meta.url);
 const context = { window: {} };
-for (const file of ['lessons.js', 'review.js']) runInNewContext(await readFile(new URL(file, dist), 'utf8'), context);
+for (const file of ['lessons.js', 'review.js', 'slide-art.js']) runInNewContext(await readFile(new URL(file, dist), 'utf8'), context);
 const { DETECTIVE: cases, TEACHER_DATA: { lessons } } = context.window;
 
 test('every lesson has three solvable tasks, a family question and a note for parents', async () => {
@@ -22,6 +22,22 @@ test('every lesson has three solvable tasks, a family question and a note for pa
       if (t.type === 'sort') t.items.forEach(([name, bin, , hint]) => assert.ok(t.bins[bin] && (hint || t.bins.length === 2 && t.no), t.ask + name));
     }
   }
+});
+
+test('children who cannot read yet get a picture on every card and choice', () => {
+  const { cards } = context.window.SLIDE_ART, used = new Set();
+  const drawn = (name, where) => { used.add(name); assert.match(cards[name] ?? '', /^<svg /, where + '：' + name); };
+  for (const [id, c] of Object.entries(cases)) {
+    for (const t of c.tasks) {
+      if (t.type === 'order') t.items.forEach(name => drawn(name, t.ask));
+      if (t.type === 'sort') t.items.forEach(([name, , image]) => image || drawn(name, t.ask));
+      // 標籤的題目要讀字，整題都不放圖。其他題每個選項都有圖，圖才不會洩漏答案。
+      if (t.type === 'pick' && id !== 'c06') t.options.forEach(([name]) => drawn(name, t.ask));
+      if (t.type === 'pick' && id === 'c06') t.options.forEach(([name]) => assert.equal(cards[name], undefined));
+    }
+    if (cards[c.stamp]) used.add(c.stamp);
+  }
+  assert.deepEqual(Object.keys(cards).filter(name => !used.has(name)), []);
 });
 
 test('a child can finish all eight cases on a phone, including after a wrong answer', async t => {
