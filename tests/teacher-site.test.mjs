@@ -404,3 +404,19 @@ test('每堂都有能直接傳給家長的訊息，改過再複製也帶得走�
   await page.emulateMedia({ media: 'print' });
   assert.equal(await page.locator('#tell').isVisible(), false);
 });
+
+test('臨場怎麼說：十種狀況各有一句短話和一件事，連結都在，備課頁找得到', async () => {
+  const read = name => readFile(resolve(dist, name), 'utf8');
+  const page = await read('moments.html');
+  const rows = page.match(/<article class="mo-row"[\s\S]*?<\/article>/g);
+  assert.equal(rows.length, 10);
+  rows.forEach((row, i) => {
+    assert.ok(row.includes(`id="m${i + 1}"`) && page.includes(`href="#m${i + 1}"`));
+    const said = row.match(/<b>先說<\/b>「(.+?)」<\/p>/)[1];
+    assert.ok(said.length <= 32, said + ' 太長，現場說不出口');
+    assert.match(row, /<b>再做<\/b>.{10,}/);
+  });
+  assert.match(page, /馬上打 119/);
+  for (const [, link] of page.matchAll(/href="(?!https?:|#|styles)(?:\.\/)?([^"#?]+)/g)) await read(link);
+  for (const name of ['index.html', 'first-time.html', 'app.js']) assert.match(await read(name), /moments\.html/);
+});

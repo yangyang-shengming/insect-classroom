@@ -44,6 +44,7 @@
     return `<div class="page narrow motion"><a href="#courses" class="back">課程總覽</a>
       <header class="doc-title"><h1>教師通識</h1><p>開始備課前，先對齊帶孩子觀察、提問和輪流操作的做法。</p></header>
       <div class="guide-grid">${principles.map(p => `<article class="guide-note"><h2>${escape(p.t)}</h2><p>${escape(p.d)}</p></article>`).join('')}</div>
+      <p>遇到狀況不知道怎麼開口，看 <a class="text-link" href="moments.html">臨場怎麼說</a></p>
       ${button('#courses','選擇課程','solid')}</div>`;
   }
 

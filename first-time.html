@@ -116,7 +116,7 @@
           <textarea id="message" rows="13" aria-label="傳給家長的訊息">${esc(window.parentMessage(lesson, new URL('review.html#' + lesson.id, location.href).href))}</textarea>
           <div class="ft-copy"><button type="button" id="copy">複製訊息</button><span role="status"></span></div></section>
       </div>
-      <nav class="ft-next" aria-label="接著準備"><a class="main" href="${slides}">開課堂投影</a><a href="materials.html#${lesson.id}">看完整教案</a><button type="button" id="print">印成一張 A4</button></nav>`;
+      <nav class="ft-next" aria-label="接著準備"><a class="main" href="${slides}">開課堂投影</a><a href="materials.html#${lesson.id}">看完整教案</a><a href="moments.html">臨場怎麼說</a><button type="button" id="print">印成一張 A4</button></nav>`;
     document.title = '第一次教｜第 ' + lesson.no + ' 堂 ' + lesson.title;
     sheet.querySelector('#print').onclick = () => print();
     sheet.querySelector('#copy').onclick = async () => {
