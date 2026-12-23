@@ -137,7 +137,7 @@
         ${kept ? '' : '<p class="lead">這個瀏覽器沒辦法記住偵探章，可以先截圖留念。</p>'}</section>
         <section class="panel dare"><h2>考考你的家人</h2><p>${zh(c.dare[0])}</p><details><summary>偷看答案</summary><p>${zh(c.dare[1])}</p></details></section>
         <section class="panel"><h2>偵探的下一個任務</h2><p>${zh(c.home)}</p></section>
-        <section class="panel grown"><h2>給爸爸媽媽</h2><p>孩子解開的三件事：</p><ul class="learned">${c.learned.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="q">可以這樣問：「${esc(c.parent[1])}」</p></section>
+        <section class="panel grown"><h2>給爸爸媽媽</h2><p>孩子解開的三件事：</p><ul class="learned">${c.learned.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="q">可以這樣問：「${esc(c.parent[1])}」</p><p>參考答案：${esc(c.parent[2])}</p></section>
         <div style="margin-top:20px"><a class="next" href="${next ? '#' : '#cert'}">${next ? '看我的偵探章' : '全部破案！領偵探證書'}</a><button type="button" class="next second">再玩一次</button></div>`;
       main.querySelector('.second').onclick = () => { step = 0; clean = 0; task(); };
       scrollTo(0, 0); main.querySelector('h1').focus({ preventScroll: true });

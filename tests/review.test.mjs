@@ -13,7 +13,7 @@ test('every lesson has three solvable tasks, a family question and a note for pa
   assert.deepEqual(Object.keys(cases), Array.from(lessons, l => l.id));
   for (const [id, c] of Object.entries(cases)) {
     assert.equal(c.tasks.length, 3, id);
-    assert.ok(c.dare.length === 2 && c.parent.length === 2 && c.home && c.name && c.can && c.learned.length === 3, id);
+    assert.ok(c.dare.length === 2 && c.parent.length === 3 && c.home && c.name && c.can && c.learned.length === 3, id);
     for (const t of c.tasks) {
       if (t.image) await access(new URL('images/' + t.image + '.webp', dist));
       if (t.type === 'spot') assert.ok(t.spots.some(s => s[2]) && t.spots.some(s => !s[2]), t.ask);

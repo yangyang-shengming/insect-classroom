@@ -283,8 +283,8 @@ test('teacher home, lesson links, projection, 3D assembly and teaching timeline'
       const card = await page.evaluate(key => {
         const box = document.querySelector('.th-card').getBoundingClientRect();
         const text = document.querySelector('.th-card dd:last-child').getBoundingClientRect();
-        const note = document.querySelector('.th-note').getBoundingClientRect();
-        return { cards: document.querySelectorAll('.th-card').length, clear: text.bottom <= note.top && note.bottom <= box.bottom, url: window.REVIEW_CODES[key].url };
+        const note = document.querySelector('.th-note').getBoundingClientRect(), answer = document.querySelector('.th-ans').getBoundingClientRect();
+        return { cards: document.querySelectorAll('.th-card').length, clear: text.bottom <= answer.top && answer.bottom <= note.top && note.bottom <= box.bottom, url: window.REVIEW_CODES[key].url };
       }, id);
       assert.deepEqual(card, { cards: 8, clear: true, url: 'https://yangyang-shengming.github.io/insect-classroom/review.html#' + id });
       const pdf = await page.pdf({ preferCSSPageSize: true });
