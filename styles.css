@@ -178,7 +178,7 @@ p, li { text-wrap: pretty; }
 .lines li::marker, .flow li::marker { color: var(--leaf); font-weight: 700; }
 .section-intro { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
 .notice { margin: 16px 0; padding: 14px 20px; background: var(--amber-tint); border-radius: var(--radius-s); }
-.notice h3 { margin: 0; color: var(--amber); }
+.notice h3 { margin: 0; color: #8a4410; }
 .notice .lines { margin-bottom: 0; }
 .concepts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px; }
 .concepts article { padding: 16px 18px; background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius-s); }

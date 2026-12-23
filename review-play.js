@@ -136,7 +136,7 @@
       const t = tasks[step];
       let slips = 0;
       main.innerHTML = `<div class="steps" role="img" aria-label="第 ${step + 1} 個任務，共 ${tasks.length} 個">${tasks.map((_, i) => `<i class="${i < step ? 'past' : i === step ? 'on' : ''}"></i>`).join('')}</div>
-        <div class="ask"><h2 tabindex="-1">${zh(t.ask)}</h2>${'speechSynthesis' in window ? `<button type="button" class="read" aria-label="唸題目給我聽">${speaker}</button>` : ''}</div>
+        <div class="ask"><h2 tabindex="-1" aria-level="1">${zh(t.ask)}</h2>${'speechSynthesis' in window ? `<button type="button" class="read" aria-label="唸題目給我聽">${speaker}</button>` : ''}</div>
         <div class="stage"></div><p class="say" role="status"></p><div class="after"></div>
         ${step ? '' : note}`;
       const stage = main.querySelector('.stage'), line = main.querySelector('.say');

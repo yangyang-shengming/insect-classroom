@@ -701,12 +701,12 @@ body[data-view="workshop"] .kit .board::after{background:linear-gradient(#9a6332
     </nav>
   </div>
 </header>
-<div class="lessonbar">
+<section class="lessonbar" aria-label="選課">
   <div class="lesson-heading"><h2>這堂要上哪一課？</h2><nav class="lesson-links" aria-label="備課教材"><a href="start.html">從零開始</a><a href="prep.html">開課準備</a><a href="lesson-timeline.html">帶課時間表</a><a href="moments.html">臨場怎麼說</a><a href="materials.html#knowledge">八堂知識簡報</a><a href="materials.html#c01/station">清道夫知識補給站</a></nav></div>
   <div class="chips" id="lessonChips"></div>
   <div class="lessoninfo" id="lessonInfo"></div>
   <div class="filters" id="filters"><span class="lab">快速篩選：</span></div>
-</div>
+</section>
 
 <main class="wrap" id="shelves"></main>
 <section class="wrap" id="workshop" aria-label="手作工坊"></section>
@@ -2008,7 +2008,7 @@ function startTour(){
   if(tourSaved.uv) $('#uvbtn').click();
   const catchEl=document.createElement('div'); catchEl.className='tour-catch';
   const spot=document.createElement('div'); spot.className='tour-spot';
-  const tip=document.createElement('div'); tip.className='tour-tip'; tip.setAttribute('role','dialog'); tip.setAttribute('aria-live','polite');
+  const tip=document.createElement('div'); tip.className='tour-tip'; tip.setAttribute('role','dialog'); tip.setAttribute('aria-label','使用導覽'); tip.setAttribute('aria-live','polite');
   document.body.append(catchEl,spot,tip);
   tourEls={catchEl,spot,tip};
   window.addEventListener('resize',placeTour); window.addEventListener('scroll',placeTour,true);
