@@ -39,6 +39,10 @@
 .ft-say .label{display:block;font-size:.92rem;font-weight:700;color:var(--amber)}
 .ft-ask dl{margin:0}.ft-ask dl div{border-top:1px solid var(--rule);padding:11px 0}.ft-ask dl div:first-child{border-top:0;padding-top:0}
 .ft-ask dt{font-weight:700}.ft-ask dd{margin:3px 0 0;color:#37453b}
+.ft-ask header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin-bottom:10px}.ft-ask header h2{margin:0}
+.ft-quiz,.ft-peek{min-height:44px;padding:6px 16px;border:1px solid var(--leaf);border-radius:99px;background:var(--card);color:var(--leaf);font-weight:700}.ft-quiz[aria-pressed=true]{background:var(--leaf);color:#fff}
+.ft-hint,.ft-peek{display:none}.ft-peek{margin-top:6px}
+@media screen{.quiz .hide:not(.seen){display:none}.quiz .hide:not(.seen)+.ft-peek{display:inline-block}.quiz .ft-hint{display:block;margin-bottom:10px;color:var(--quiet);font-size:1rem}}
 .ft-unsure{margin-top:12px;padding:12px 14px;border-radius:var(--radius-s);background:var(--paper-sunk);font-size:.98rem}
 .ft-slip dt{font-size:.92rem;font-weight:700;margin-top:10px}.ft-slip dt:first-child{margin-top:0}
 .ft-slip dd{margin:2px 0 0}.ft-slip .bad{color:#8c3a24;text-decoration:line-through;text-decoration-thickness:1px}
@@ -56,7 +60,7 @@
  .ft-know{gap:12px}.ft-know span,.ft-say p{font-size:9.8pt;line-height:1.45}.ft-know li::before{width:22px;height:22px;margin-bottom:3px}
  .ft-order{gap:5px;margin-top:8px}.ft-order li{padding:5px 8px;background:#fff;border:1px solid #999;font-size:9.4pt;line-height:1.4}.ft-order span{font-size:9pt}.ft-order strong{font-size:10.4pt}.ft-order-note{display:none}
  .ft-bring{gap:12px}.ft-bring span{font-size:9.8pt;line-height:1.45}
- .ft-ask dl div{padding:4px 0}.ft-unsure{margin-top:5px;padding:6px 9px;font-size:9.4pt}.ft-slip dt{margin-top:4px}.ft-play{display:none}
+ .ft-ask dl div{padding:4px 0}.ft-ask header{margin:0 0 3px}.ft-quiz{display:none}.ft-unsure{margin-top:5px;padding:6px 9px;font-size:9.4pt}.ft-slip dt{margin-top:4px}.ft-play{display:none}
 }
 </style>
 </head>
@@ -79,6 +83,8 @@
 (() => {
   const lessons = window.TEACHER_DATA.lessons, notes = window.FIRST_TIME;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+  const peek = '<button type="button" class="ft-peek">看答案</button>';
+  let quiz = false;
   const tabs = document.querySelector('#tabs'), sheet = document.querySelector('#sheet');
   function show(focus) {
     const lesson = lessons.find(l => '#' + l.id === location.hash) || lessons[0], n = notes[lesson.id];
@@ -96,15 +102,26 @@
         <section class="ft-box wide"><h2>你先懂這三件事</h2><ol class="ft-know">${n.know.map(([t, d]) => `<li><strong>${esc(t)}</strong><span>${esc(d)}</span></li>`).join('')}</ol></section>
         <section class="ft-box ft-say"><h2>開場，照著唸就好</h2><p>${esc(n.open).replaceAll('……', '<br><span class="label">等孩子回答</span>')}</p>${n.without ? `<p class="ft-without">${esc(n.without)}</p>` : ''}</section>
         <section class="ft-box ft-say"><h2>收尾，確認有學會</h2><p>${esc(n.close)}</p></section>
-        <section class="ft-box ft-ask"><h2>孩子很可能會問</h2><dl>${n.ask.map(([q, a]) => `<div><dt>${esc(q)}</dt><dd>${esc(a)}</dd></div>`).join('')}</dl>
+        <section class="ft-box ft-ask"><header><h2>孩子很可能會問</h2><button type="button" class="ft-quiz" aria-pressed="${quiz}">先考考自己</button></header><p class="ft-hint">答案先蓋起來了。自己說一次，再打開來對。</p>
+          <dl>${n.ask.map(([q, a]) => `<div><dt>${esc(q)}</dt><dd class="hide">${esc(a)}</dd>${peek}</div>`).join('')}</dl>
           <p class="ft-unsure">不知道答案時就說：「好問題，我也想知道。你覺得要觀察哪裡，才找得到答案？」記下來，下次上課再回答。</p></section>
-        <section class="ft-box"><h2>這句最容易講錯</h2><dl class="ft-slip"><dt>別這樣說</dt><dd class="bad">${esc(n.slip[0])}</dd><dt>這樣說</dt><dd>${esc(n.slip[1])}</dd></dl>
+        <section class="ft-box"><h2>這句最容易講錯</h2><dl class="ft-slip"><dt>別這樣說</dt><dd class="bad">${esc(n.slip[0])}</dd><div><dt>這樣說</dt><dd class="hide">${esc(n.slip[1])}</dd>${peek}</div></dl>
           <h2 style="margin-top:20px">現場卡住了</h2><p>${esc(n.rescue)}</p>
           <h2 style="margin-top:20px">讓孩子帶一個任務回家</h2><p>${esc(n.home)}</p><p class="ft-play"><a href="review.html#${lesson.id}" target="_blank" rel="noopener">打開「蟲蟲偵探」複習</a>　三個小任務，約兩分鐘</p><p class="ft-play"><a href="worksheet.html#${lesson.id}">印學習單</a>　一人一張 A4，看昆蟲時邊看邊畫</p><p class="ft-play"><a href="take-home.html#${lesson.id}">印聯絡簿小卡</a>　一張 A4 剪成八張，給家長看</p></section>
       </div>
       <nav class="ft-next" aria-label="接著準備"><a class="main" href="${slides}">開課堂投影</a><a href="materials.html#${lesson.id}">看完整教案</a><button type="button" id="print">印成一張 A4</button></nav>`;
     document.title = '第一次教｜第 ' + lesson.no + ' 堂 ' + lesson.title;
     sheet.querySelector('#print').onclick = () => print();
+    // 列印時答案一定都在，蓋起來只影響螢幕。
+    const cover = () => {
+      sheet.querySelector('.ft-grid').classList.toggle('quiz', quiz);
+      sheet.querySelector('.ft-quiz').setAttribute('aria-pressed', quiz);
+      sheet.querySelector('.ft-quiz').textContent = quiz ? '顯示全部答案' : '先考考自己';
+      sheet.querySelectorAll('.hide').forEach(x => x.classList.remove('seen'));
+    };
+    sheet.querySelector('.ft-quiz').onclick = () => { quiz = !quiz; cover(); };
+    sheet.querySelectorAll('.ft-peek').forEach(x => { x.onclick = () => { const answer = x.previousElementSibling; answer.classList.add('seen'); answer.tabIndex = -1; answer.focus({preventScroll: true}); }; });
+    cover();
     tabs.querySelector('[aria-current]').scrollIntoView({block: 'nearest', inline: 'center'});
     if (focus) { scrollTo(0, 0); document.querySelector('#main').focus({preventScroll: true}); }
   }

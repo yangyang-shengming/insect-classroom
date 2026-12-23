@@ -209,6 +209,17 @@ test('teacher home, lesson links, projection, 3D assembly and teaching timeline'
       assert.doesNotMatch(await page.locator('#sheet').innerText(), /undefined/);
       assert.equal(await pdfPages(), 1, 'lesson ' + number);
     }
+    // 「先考考自己」蓋住三題和容易講錯的那句，一題一題打開；印出來答案一定都在。
+    const seen = page.locator('.hide:visible');
+    await page.getByRole('button', { name: '先考考自己' }).click();
+    assert.equal(await seen.count(), 0);
+    await page.locator('.ft-peek:visible').first().click();
+    assert.equal(await seen.count(), 1);
+    await page.emulateMedia({ media: 'print' });
+    assert.equal(await seen.count(), 4);
+    await page.emulateMedia({ media: null });
+    await page.getByRole('button', { name: '顯示全部答案' }).click();
+    assert.equal(await seen.count(), 4);
     await page.goto(home + 'materials.html#c03');
     await page.locator('a[href="first-time.html#c03"]').click();
     assert.match(await page.locator('h1').innerText(), /社會性昆蟲/);
