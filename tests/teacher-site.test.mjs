@@ -203,6 +203,33 @@ test('teacher home, lesson links, projection, 3D assembly and teaching timeline'
     await page.locator('a[href="first-time.html#c03"]').click();
     assert.match(await page.locator('h1').innerText(), /社會性昆蟲/);
   });
+  await t.test('the sheet says what to bring, keeps the timeline\'s order and offers a working fallback', async () => {
+    const slides = {};
+    for (let number = 1; number <= 8; number++) {
+      await page.goto(home + 'lesson-timeline.html#c0' + number);
+      await page.locator('input[name="length"][value="60"]').check({ force: true });
+      await page.locator('input[name="grade"][value="middle"]').check({ force: true });
+      await page.locator('input[name="size"][value="medium"]').check({ force: true });
+      const timeline = (await page.locator('.rows .time').allInnerTexts()).map(text => text.trim());
+      await page.goto(home + 'first-time.html#c0' + number);
+      assert.deepEqual((await page.locator('.ft-order li > span').allInnerTexts()).map(text => text.trim()), timeline, 'lesson ' + number);
+      assert.equal(await page.locator('.ft-bring li').count(), 3);
+      assert.ok(await page.locator('.ft-bring .ft-without').count() >= 2, 'lesson ' + number);
+      for (const link of await page.locator('.ft-bring a').all()) slides[await link.getAttribute('href')] = number;
+      const flow = await page.evaluate(n => TEACHER_DATA.lessons[n - 1].flow, number);
+      assert.match(flow[2], /^動手做/, 'the lesson page starts with the model too');
+    }
+    for (const [link, number] of Object.entries(slides)) {
+      await page.goto(home + link);
+      await page.reload();
+      if (link.includes('/project/')) {
+        const wanted = link.split('/').pop();
+        await page.locator('.slide-count', { hasText: wanted + ' / 6' }).waitFor();
+        assert.equal(await page.locator('.slide-figure').count(), 1, 'lesson ' + number + ' ' + link);
+      } else if (link.startsWith('review')) assert.match(await page.locator('h2').first().innerText(), number === 2 ? /聽一聽/ : /找到牠/);
+      else await page.locator('h1').first().waitFor();
+    }
+  });
   await t.test('eight take-home cards fit one A4 page and carry the lesson\'s review link', async () => {
     for (let number = 1; number <= 8; number++) {
       const id = 'c0' + number;

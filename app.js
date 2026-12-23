@@ -121,10 +121,8 @@
       label:'積木與手作', title:kit.title, lead:'看看完成品，找出最能代表這種動物的構造。', kit,
       picture:kit.image, alt:kit.title+'完成品', area:'bricks'
     }));
-    // Follow the sequence in the lesson plan when its observation and activity appear in a different order.
-    const where = regex => { const i = lesson.flow.findIndex(s=>regex.test(s)); return i < 0 ? Infinity : i; };
-    const liveFirst = where(/活體|觀察|找找看/) <= where(/積木|動手做|標本製作|手作/);
-    return [...slides,...knowledge,...(liveFirst ? [...live,...make] : [...make,...live]), prompts[2]].filter(Boolean);
+    // Same order as the class: make the model first, then explain, then watch the animal.
+    return [...slides,...make,...knowledge,...live,prompts[2]].filter(Boolean);
   }
 
   // Projection: text on the left, a large specimen card on the right, read from the back row.
