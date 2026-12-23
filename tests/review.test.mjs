@@ -13,7 +13,7 @@ test('every lesson has three solvable tasks, a family question and a note for pa
   assert.deepEqual(Object.keys(cases), Array.from(lessons, l => l.id));
   for (const [id, c] of Object.entries(cases)) {
     assert.equal(c.tasks.length, 3, id);
-    assert.ok(c.dare.length === 2 && c.parent.length === 2 && c.home && c.name && c.learned.length === 3, id);
+    assert.ok(c.dare.length === 2 && c.parent.length === 2 && c.home && c.name && c.can && c.learned.length === 3, id);
     for (const t of c.tasks) {
       if (t.image) await access(new URL('images/' + t.image + '.webp', dist));
       if (t.type === 'spot') assert.ok(t.spots.some(s => s[2]) && t.spots.some(s => !s[2]), t.ask);
@@ -103,6 +103,8 @@ test('a child can finish all eight cases on a phone, including after a wrong ans
     assert.match(await page.locator('main').innerText(), /考考你的家人[\s\S]*給爸爸媽媽/);
     await page.locator('a.next').click();
   }
+  await page.locator('.cert li').nth(7).waitFor();
+  await page.locator('#all').click();
   await page.locator('.case.done').nth(7).waitFor();
   await page.reload();
   assert.equal(await page.locator('.case.done').count(), 8);
@@ -112,4 +114,27 @@ test('a child can finish all eight cases on a phone, including after a wrong ans
   await page.locator('.next.second').click();
   assert.equal(await page.locator('.ask h2').innerText(), cases.c03.tasks[0].ask);
   assert.deepEqual(errors, []);
+});
+
+test('the certificate appears only after all eight cases, prints on one page and never stores the name', async t => {
+  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH, channel: process.env.CHROME_PATH ? undefined : 'chrome', headless: true });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 360, height: 740 } }), url = new URL('review.html', dist).href;
+  const visit = async (count, hash = '') => {
+    await page.goto(url);
+    await page.evaluate(ids => localStorage.setItem('insect-detective:v1', JSON.stringify(Object.fromEntries(ids.map(id => [id, { clean: 1, date: '2026/1/1' }])))), Object.keys(cases).slice(0, count));
+    await page.goto('about:blank'); await page.goto(url + hash);
+  };
+  await visit(7, '#cert');
+  assert.equal(await page.locator('.cert').count(), 0);
+  assert.match(await page.locator('.goal').innerText(), /再破 1 個案子/);
+  await visit(8);
+  await page.getByRole('link', { name: '領取證書' }).click();
+  await page.locator('#who').fill('小安');
+  assert.equal(await page.locator('#name').innerText(), '小安');
+  assert.deepEqual(await page.locator('.cert li').allInnerTexts(), Object.values(cases).map(c => '我會' + c.can));
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  assert.ok(!(await page.evaluate(() => JSON.stringify(localStorage))).includes('小安'));
+  const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true });
+  assert.equal((pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length, 1);
 });

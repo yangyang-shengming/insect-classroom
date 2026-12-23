@@ -13,7 +13,7 @@ const builds = [
 ];
 const covers = Array.from({ length: 8 }, (_, index) =>
   'course-' + String(index + 1).padStart(2, '0') + '.png');
-const illustrations = ['a01', 'a02', 'a03', 'a04', 'a05', 'a06', 'a09', 'a10', 'preview-sheet', 'preview-time', 'preview-play', 'preview-card'].map(id => id + '.webp');
+const illustrations = ['a01', 'a02', 'a03', 'a04', 'a05', 'a06', 'a09', 'a10', 'preview-sheet', 'preview-time', 'preview-play', 'preview-card', 'preview-work', 'preview-cert'].map(id => id + '.webp');
 const imageNames = [...covers, ...illustrations, ...builds.map(model => model.name + '-finished.jpg')];
 
 // Only these files are ever published. Fail if an old or manually added file

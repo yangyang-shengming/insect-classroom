@@ -69,7 +69,24 @@
         const c = cases[l.id], done = saved[l.id];
         return `<a class="case${done ? ' done' : ''}" href="#${l.id}"><span class="stamp" aria-hidden="true">${done ? stamp(c.stamp) : l.no}</span>
           <span><small>第 ${l.no} 堂　${esc(l.title)}${done ? '　已破案' : ''}</small><strong>${esc(c.name)}</strong></span></a>`;
-      }).join('')}</div>`;
+      }).join('')}</div>
+      <section class="goal${solved === lessons.length ? ' won' : ''}"><div><h2>昆蟲偵探證書</h2><p>${solved === lessons.length ? '八個章都到手了！寫上名字，把證書印出來。' : '再破 ' + (lessons.length - solved) + ' 個案子就能領。'}</p></div>
+        ${solved === lessons.length ? '<a class="next" href="#cert">領取證書</a>' : `<progress max="${lessons.length}" value="${solved}" aria-label="已經破了 ${solved} 個案子，共 ${lessons.length} 個"></progress>`}</section>`;
+  }
+
+  // 八個案子都破了才看得到。名字只印在這張紙上，不存進瀏覽器。
+  function certificate() {
+    all.hidden = false;
+    document.title = '昆蟲偵探證書';
+    const now = new Date();
+    main.innerHTML = `<div class="cert-tools"><h1 tabindex="-1">你的偵探證書</h1><label>寫上你的名字<input id="who" maxlength="12" autocomplete="off"></label>
+        <button type="button" class="next">印出證書</button><p class="lead">沒有印表機，截圖也可以。名字不會存起來。</p></div>
+      <section class="cert" aria-label="昆蟲偵探證書"><p class="cert-top">昆蟲探險課</p><h2>昆蟲偵探證書</h2><p class="cert-name"><strong id="name"></strong>解開了八個昆蟲謎案</p>
+        <ol>${lessons.map(l => `<li><span class="stamp" aria-hidden="true">${stamp(cases[l.id].stamp)}</span><span>我會${esc(cases[l.id].can)}</span></li>`).join('')}</ol>
+        <p class="cert-end"><span>${now.getFullYear()} 年 ${now.getMonth() + 1} 月 ${now.getDate()} 日</span><span>老師 <u></u></span><span>家人 <u></u></span></p></section>`;
+    main.querySelector('#who').oninput = event => { main.querySelector('#name').textContent = event.target.value.trim(); };
+    main.querySelector('button').onclick = () => print();
+    scrollTo(0, 0); main.querySelector('h1').focus({ preventScroll: true });
   }
 
   function startCase(lesson) {
@@ -121,7 +138,7 @@
         <section class="panel dare"><h2>考考你的家人</h2><p>${zh(c.dare[0])}</p><details><summary>偷看答案</summary><p>${zh(c.dare[1])}</p></details></section>
         <section class="panel"><h2>偵探的下一個任務</h2><p>${zh(c.home)}</p></section>
         <section class="panel grown"><h2>給爸爸媽媽</h2><p>孩子解開的三件事：</p><ul class="learned">${c.learned.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="q">可以這樣問：「${esc(c.parent[1])}」</p></section>
-        <div style="margin-top:20px"><a class="next" href="#">${next ? '看我的偵探章' : '八個案子全部破完！'}</a><button type="button" class="next second">再玩一次</button></div>`;
+        <div style="margin-top:20px"><a class="next" href="${next ? '#' : '#cert'}">${next ? '看我的偵探章' : '全部破案！領偵探證書'}</a><button type="button" class="next second">再玩一次</button></div>`;
       main.querySelector('.second').onclick = () => { step = 0; clean = 0; task(); };
       scrollTo(0, 0); main.querySelector('h1').focus({ preventScroll: true });
     }
@@ -203,6 +220,7 @@
   function route(moved) {
     quiet(); window.speechSynthesis?.cancel();
     const lesson = lessons.find(l => '#' + l.id === location.hash);
+    if (location.hash === '#cert' && lessons.every(l => saved[l.id])) return certificate();
     lesson ? startCase(lesson) : home();
     if (moved) { scrollTo(0, 0); main.querySelector('h1, h2').focus({ preventScroll: true }); }
   }

@@ -136,7 +136,7 @@
 .catalog-note { color: var(--quiet); font-size: .94rem; border-top: 1px solid var(--rule); padding-top: 16px; }
 
 #kit { padding-top: 0; }
-.school-kit { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 20px; margin: 26px 0 0; padding: 0; list-style: none; }
+.school-kit { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; margin: 26px 0 0; padding: 0; list-style: none; }
 .school-kit img { display: block; width: 100%; height: auto; border: 1px solid #c6cebd; border-radius: 8px; background: #fff; }
 .school-kit p { color: #425547; font-size: 1rem; text-wrap: pretty; }
 .school-kit img + p { margin-top: 12px; color: var(--ochre); font-size: .9rem; font-weight: 650; }

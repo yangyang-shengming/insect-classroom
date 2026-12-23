@@ -139,7 +139,7 @@ test('teacher home, lesson links, projection, 3D assembly and teaching timeline'
   await t.test('the school page shows what each class includes and every preview opens', async () => {
     await page.goto(home + 'schools.html');
     const kit = page.locator('.school-kit li');
-    assert.equal(await kit.count(), 4);
+    assert.equal(await kit.count(), 6);
     assert.equal(await page.locator('.school-course dt', { hasText: '回家聊聊' }).count(), 8);
     for (const picture of await kit.locator('img').all()) {
       await picture.scrollIntoViewIfNeeded();
