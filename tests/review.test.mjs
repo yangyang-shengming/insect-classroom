@@ -138,3 +138,18 @@ test('the certificate appears only after all eight cases, prints on one page and
   const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true });
   assert.equal((pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length, 1);
 });
+
+test('a parent who scans the code can read what the lesson is about before the child finishes', async t => {
+  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH, channel: process.env.CHROME_PATH ? undefined : 'chrome', headless: true });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 360, height: 740 } });
+  for (const [id, c] of Object.entries(cases)) {
+    await page.goto('about:blank'); await page.goto(new URL('review.html', dist).href + '#' + id);
+    const note = page.locator('#parent-note');
+    assert.equal(await note.evaluate(e => e.open), false, id);
+    await note.locator('summary').click();
+    const text = await note.innerText();
+    for (const line of c.parent) assert.ok(text.includes(line), id + ' ' + line);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), id);
+  }
+});

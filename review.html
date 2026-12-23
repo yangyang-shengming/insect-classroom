@@ -34,7 +34,9 @@ h1{font-size:clamp(1.7rem,6vw,2.4rem);line-height:1.3;font-weight:900;color:var(
 .steps{display:flex;gap:8px;margin-bottom:14px}
 .steps i{flex:1;height:10px;border-radius:9px;background:#dfd9c7}.steps i.on{background:var(--sun)}.steps i.past{background:var(--leaf)}
 .ask{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
-.ask h2{font-size:clamp(1.3rem,4.8vw,1.75rem);line-height:1.45;font-weight:900}
+.ask h2{font-size:clamp(1.3rem,4.8vw,1.75rem);line-height:1.45;font-weight:900;text-wrap:balance}
+.quiet-tip{margin-top:12px;font-size:.95rem;color:#5c6257;text-wrap:pretty}
+.panel.early{margin-top:26px;padding:8px 18px}.panel.early summary{min-height:44px;margin:0;cursor:pointer}.panel.early summary::before{content:'▸';margin-right:.5em}.panel.early[open] summary::before{content:'▾'}.panel.early[open]{padding-bottom:16px}.panel.early p{margin-top:6px}
 .read{flex:none;width:50px;height:50px;border-radius:50%;border:2px solid var(--rule);background:var(--card);display:grid;place-items:center}
 .read svg{width:24px;height:24px}
 .stage{margin-top:18px}

@@ -100,7 +100,8 @@
       let slips = 0;
       main.innerHTML = `<div class="steps" role="img" aria-label="第 ${step + 1} 個任務，共 ${c.tasks.length} 個">${c.tasks.map((_, i) => `<i class="${i < step ? 'past' : i === step ? 'on' : ''}"></i>`).join('')}</div>
         <div class="ask"><h2 tabindex="-1">${zh(t.ask)}</h2>${'speechSynthesis' in window ? `<button type="button" class="read" aria-label="唸題目給我聽">${speaker}</button>` : ''}</div>
-        <div class="stage"></div><p class="say" role="status"></p><div class="after"></div>`;
+        <div class="stage"></div><p class="say" role="status"></p><div class="after"></div>
+        ${step ? '' : `<details class="panel grown early" id="parent-note"><summary>給爸爸媽媽：這堂學什麼？</summary><p>${esc(c.parent[0])}</p><p>孩子解開三個任務後，會出現一題「考考你的家人」，換孩子考你。</p><p class="q">放學路上可以這樣問：「${esc(c.parent[1])}」</p><p>參考答案：${esc(c.parent[2])}</p>${c.homeAnswer ? `<p>${esc(c.homeAnswer.join(''))}</p>` : ''}</details>`}`;
       const stage = main.querySelector('.stage'), line = main.querySelector('.say');
       main.querySelector('.read')?.addEventListener('click', () => speak(line.classList.contains('no') ? line.textContent : t.ask + '。' + [...stage.querySelectorAll('.choice, .card strong')].map(x => x.textContent.trim()).join('。')));
       const wrong = (button, hint = t.no) => {
@@ -137,7 +138,7 @@
         ${kept ? '' : '<p class="lead">這個瀏覽器沒辦法記住偵探章，可以先截圖留念。</p>'}</section>
         <section class="panel dare"><h2>考考你的家人</h2><p>${zh(c.dare[0])}</p><details><summary>偷看答案</summary><p>${zh(c.dare[1])}</p></details></section>
         <section class="panel"><h2>偵探的下一個任務</h2><p>${zh(c.home)}</p></section>
-        <section class="panel grown"><h2>給爸爸媽媽</h2><p>孩子解開的三件事：</p><ul class="learned">${c.learned.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="q">可以這樣問：「${esc(c.parent[1])}」</p><p>參考答案：${esc(c.parent[2])}</p></section>
+        <section class="panel grown"><h2>給爸爸媽媽</h2><p>孩子解開的三件事：</p><ul class="learned">${c.learned.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="q">可以這樣問：「${esc(c.parent[1])}」</p><p>參考答案：${esc(c.parent[2])}</p>${c.homeAnswer ? `<p>${esc(c.homeAnswer.join(''))}</p>` : ''}</section>
         <div style="margin-top:20px"><a class="next" href="${next ? '#' : '#cert'}">${next ? '看我的偵探章' : '全部破案！領偵探證書'}</a><button type="button" class="next second">再玩一次</button></div>`;
       main.querySelector('.second').onclick = () => { step = 0; clean = 0; task(); };
       scrollTo(0, 0); main.querySelector('h1').focus({ preventScroll: true });
@@ -197,14 +198,14 @@
   }
   function sound(t, stage, { wrong, solve, line }) {
     const list = shuffle(t.sounds); let at = 0;
-    stage.innerHTML = `<button type="button" class="play">${speaker}<span>播放第 1 種聲音</span></button><div class="choices">${t.sounds.map(([, name]) => `<button type="button" class="choice" disabled>${zh(name)}</button>`).join('')}</div>`;
+    stage.innerHTML = `<button type="button" class="play">${speaker}<span>播放第 1 種聲音</span></button><div class="choices">${t.sounds.map(([, name]) => `<button type="button" class="choice" disabled>${zh(name)}</button>`).join('')}</div><p class="quiet-tip">沒聽到聲音？請大人把手機的音量和響鈴打開。</p>`;
     const button = stage.querySelector('.play'), answers = [...stage.querySelectorAll('.choice')];
     button.onclick = () => { play(list[at][0]); answers.forEach(b => { b.disabled = false; }); };
     answers.forEach((b, i) => {
       b.onclick = () => {
         if (t.sounds[i] !== list[at]) return wrong(b);
         line.className = 'say yes'; line.innerHTML = zh('答對了，是' + list[at][1] + '！');
-        if (++at === list.length) { button.hidden = true; return solve(); }
+        if (++at === list.length) { button.hidden = true; stage.querySelector('.quiet-tip').hidden = true; return solve(); }
         quiet(); button.querySelector('span').textContent = '播放第 ' + (at + 1) + ' 種聲音';
         answers.forEach(x => { x.disabled = true; }); button.focus();
       };

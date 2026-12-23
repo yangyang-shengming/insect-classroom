@@ -67,7 +67,7 @@
       <h2>${esc(lesson.title)}</h2>
       <dl><dt>今天學了</dt><dd>${esc(c.parent[0].replace('這堂的重點是', ''))}</dd><dt>回家問問孩子</dt><dd>${esc(c.parent[1])}</dd><dt>一起做</dt><dd>${esc(c.home)}</dd></dl>
       <div class="th-code"><svg viewBox="-2 -2 ${code.size + 4} ${code.size + 4}" role="img" aria-label="複習頁 QR code"><path fill="#000" d="${code.path}"/></svg>掃碼一起當<br>蟲蟲偵探</div>
-      <p class="th-ans">答案（轉過來看）　${esc(c.parent[2])}</p><p class="th-note">老師想說：</p></article>`;
+      <p class="th-ans">答案（轉過來看）　${esc(c.parent[2] + (c.homeAnswer?.[0] ?? ''))}</p><p class="th-note">老師想說：</p></article>`;
     $('#sheet').innerHTML = card.repeat(8);
     document.title = '聯絡簿小卡｜第 ' + lesson.no + ' 堂 ' + lesson.title;
     $('#tabs').scrollLeft = $('#tabs [aria-current]').offsetLeft - $('#tabs').offsetLeft - 60;
