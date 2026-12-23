@@ -6,7 +6,7 @@ import { chromium } from 'playwright-core';
 
 const dist = new URL('../dist/', import.meta.url);
 const context = { window: {} };
-for (const file of ['lessons.js', 'review.js', 'slide-art.js', 'worksheets.js']) runInNewContext(await readFile(new URL(file, dist), 'utf8'), context);
+for (const file of ['lessons.js', 'review.js', 'slide-art.js', 'recheck.js', 'worksheets.js']) runInNewContext(await readFile(new URL(file, dist), 'utf8'), context);
 const { DETECTIVE: cases, TEACHER_DATA: { lessons } } = context.window;
 
 test('every lesson has three solvable tasks, a family question and a note for parents', async () => {
@@ -37,6 +37,7 @@ test('children who cannot read yet get a picture on every card and choice', () =
     }
     if (cards[c.stamp]) used.add(c.stamp);
   }
+  Object.values(context.window.RECHECK.secrets).forEach(([, picture]) => used.add(picture));
   for (const w of Object.values(context.window.WORKSHEETS)) {
     for (const t of w.tasks) {
       (t.steps ?? []).forEach(name => drawn(name, t.ask));
@@ -152,4 +153,68 @@ test('a parent who scans the code can read what the lesson is about before the c
     for (const line of c.parent) assert.ok(text.includes(line), id + ' ' + line);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), id);
   }
+});
+
+const seeded = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+test('舊案重查混合各堂題目，上次答錯的先出，祕密一天一個不重複', () => {
+  const { RECHECK, SLIDE_ART } = context.window, ids = Object.keys(cases);
+  assert.equal(RECHECK.restore('壞掉的存檔').days, 0);
+  assert.deepEqual({ ...RECHECK.restore('{"found":["s01","s01","nope"],"last":7,"days":-2}') }.found.join(), 's01');
+  assert.equal(RECHECK.status({}, RECHECK.restore(null), '2026/9/2'), 'none');
+  assert.equal(RECHECK.status({ c01: { date: '2026/9/2' } }, RECHECK.restore(null), '2026/9/2'), 'tomorrow');
+  assert.equal(RECHECK.status({ c01: { clean: 2 } }, RECHECK.restore(null), '2026/9/2'), 'ready');
+  for (const [lesson, picture, ask, answer] of Object.values(RECHECK.secrets)) {
+    assert.ok(cases[lesson] && ask.endsWith('？') && answer, ask);
+    assert.ok(/^a\d\d$/.test(picture) || SLIDE_ART.cards[picture] || ['amber', 'label'].includes(picture), picture);
+  }
+  for (const solved of [['c06'], ['c01'], ids.slice(0, 3), ids]) {
+    const random = seeded(solved.length + 11);
+    let state = RECHECK.restore(null);
+    const mine = Object.entries(RECHECK.secrets).filter(([, s]) => solved.includes(s[0])).map(([id]) => id).sort();
+    for (let day = 1; day <= 20; day++) {
+      const list = RECHECK.draw(cases, solved, state, random), asked = Array.from(list, q => q.id);
+      assert.equal(asked.length, solved[0] === 'c06' ? 3 : 5);
+      assert.equal(new Set(asked).size, asked.length);
+      if (solved.length === 8) assert.ok(new Set(asked.map(id => id.slice(0, 3))).size >= 4, '題目來自不同堂');
+      const due = state.again.filter(id => solved.includes(id.slice(0, 3)));
+      assert.ok(due.filter(id => asked.includes(id)).length >= Math.min(2, due.length), '答錯的先回來');
+      const missed = day % 3 ? [asked[0]] : [];
+      const result = RECHECK.finish(state, solved, asked, missed, '2026/9/' + day, random);
+      assert.equal(Boolean(result.secret), day <= mine.length);
+      state = RECHECK.restore(JSON.stringify(result.state));
+      assert.equal(RECHECK.status({ c01: { date: '2026/8/1' } }, state, '2026/9/' + day), 'done');
+      for (const id of asked) assert.equal(state.again.includes(id), missed.includes(id));
+    }
+    assert.deepEqual([...state.found].sort(), mine);
+  }
+});
+
+test('隔天回來能玩完一輪重查，祕密留在首頁，偵探章不變', async t => {
+  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH, channel: process.env.CHROME_PATH ? undefined : 'chrome', headless: true });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 360, height: 740 } }), url = new URL('review.html', dist).href, errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto(url);
+  const badges = JSON.stringify({ c01: { clean: 1, date: '2026/1/1' }, c08: { clean: 0, date: '2026/1/2' } });
+  await page.evaluate(text => localStorage.setItem('insect-detective:v1', text), badges);
+  await page.reload();
+  await page.getByRole('link', { name: '開始重查' }).click();
+  for (let i = 0; i < 5; i++) {
+    const ask = await page.locator('.ask h2').innerText(), task = Object.values(cases).flatMap(c => [...c.tasks]).find(x => x.ask === ask);
+    const press = name => page.locator('.stage .choice').evaluateAll((list, text) => list.find(b => b.textContent.replace(/^\d/, '').trim() === text).click(), name);
+    if (task.type === 'sort') await press(task.bins[await page.locator('.card strong').innerText().then(name => task.items.find(x => x[0] === name)[1])]);
+    if (task.type === 'spot') await page.locator('.spot').nth(task.spots.findIndex(x => x[2])).click();
+    if (task.type === 'order') for (const item of task.items) await press(item);
+    if (task.type === 'pick') for (const [name, ok] of task.options) if (ok) await press(name);
+    if (task.type === 'hide') await page.locator('.thicket button').filter({ has: page.locator('img') }).click();
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), ask);
+    await page.locator('.after .next').click();
+  }
+  assert.match(await page.locator('main').innerText(), /重查完成！[\s\S]*你找到一個蟲蟲祕密/);
+  await page.getByRole('link', { name: '回偵探首頁' }).click();
+  await page.reload();
+  assert.match(await page.locator('.recheck').innerText(), /今天查完了！[\s\S]*1 \/ 16/);
+  assert.equal(await page.evaluate(() => localStorage.getItem('insect-detective:v1')), badges);
+  assert.deepEqual(errors, []);
 });
