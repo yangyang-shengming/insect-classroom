@@ -41,6 +41,12 @@ header{padding:48px 0 18px}
 .mast-line a,.lesson-links a{color:var(--sand);font-size:14px;text-underline-offset:3px}
 .mast-line a:hover,.lesson-links a:hover{color:var(--brass1)}
 header h1{font-size:clamp(36px,5vw,56px);margin:10px 0 10px;line-height:1.1;color:var(--cream);text-shadow:0 3px 0 #5a3412,0 10px 24px rgba(0,0,0,.6)}
+.startrow{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 4px}
+.startrow a{flex:0 1 330px;min-width:250px;padding:13px 20px 14px;border:2px solid var(--brass2);border-radius:14px;background:rgba(58,38,20,.7);color:#f3e2c2;text-decoration:none}
+.startrow b{display:block;font-size:20px;line-height:1.4}.startrow b::after{content:" →"}.startrow span{display:block;font-size:14px;line-height:1.55;color:var(--sand)}
+.startrow .go{border:0;padding:15px 22px 16px;background:linear-gradient(var(--brass1),var(--brass2));color:#2b1a08;box-shadow:0 4px 0 var(--brassEdge)}.startrow .go span{color:#4a2f12}
+@media (max-width:600px){.startrow{flex-wrap:nowrap;gap:10px}.startrow a{flex:1 1 0;min-width:0;padding:11px 14px 12px}.startrow .go{padding:13px 16px 14px}.startrow b{font-size:18px}.startrow span{font-size:13px}}
+.startrow a:hover{filter:brightness(1.08)}.startrow a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 header p{margin:0;color:var(--sand);font-size:16px;max-width:760px;line-height:1.75}
 .toolbar{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px;align-items:center}
 .uvbtn{border:1px solid rgba(159,243,228,.5);border-radius:999px;padding:10px 18px;background:#11241a;color:#9ff3e4;font-weight:700;font-size:14px}
@@ -671,7 +677,11 @@ body[data-view="workshop"] .kit .board::after{background:linear-gradient(#9a6332
   <div class="wrap">
     <div class="mast-line"><div class="eyebrow">昆蟲探險課・教師備課專用</div><a href="schools.html">補習班選課</a></div>
     <h1>備課昆蟲架</h1>
-    <p>第一次帶課？先看該堂的「第一次教」小抄，五分鐘就知道要講什麼。暖身後進工坊完成作品，再開知識簡報，最後選當天的生物帶觀察。</p>
+    <p>沒教過昆蟲也能帶。課前看五分鐘小抄，上課照著畫面走。</p>
+    <div class="startrow">
+      <a href="first-time.html"><b>第一次教</b><span>重點、開場白、孩子會問的問題</span></a>
+      <a class="go" href="class.html"><b>一鍵上課</b><span>每一段說什麼、做什麼、剩幾分鐘</span></a>
+    </div>
     <div class="toolbar">
       <button class="uvbtn" id="uvbtn" aria-pressed="false">關燈・打開紫外燈</button>
       <button class="helpbtn" id="helpbtn"><span class="q">?</span>使用說明</button>
@@ -689,7 +699,7 @@ body[data-view="workshop"] .kit .board::after{background:linear-gradient(#9a6332
   </div>
 </header>
 <div class="lessonbar">
-  <div class="lesson-heading"><h2>這堂要上哪一課？</h2><nav class="lesson-links" aria-label="備課教材"><a href="class.html">一鍵上課</a><a href="first-time.html">第一次教</a><a href="lesson-timeline.html">帶課時間表</a><a href="moments.html">臨場怎麼說</a><a href="materials.html#knowledge">八堂知識簡報</a><a href="materials.html#c01/station">清道夫知識補給站</a></nav></div>
+  <div class="lesson-heading"><h2>這堂要上哪一課？</h2><nav class="lesson-links" aria-label="備課教材"><a href="lesson-timeline.html">帶課時間表</a><a href="moments.html">臨場怎麼說</a><a href="materials.html#knowledge">八堂知識簡報</a><a href="materials.html#c01/station">清道夫知識補給站</a></nav></div>
   <div class="chips" id="lessonChips"></div>
   <div class="lessoninfo" id="lessonInfo"></div>
   <div class="filters" id="filters"><span class="lab">快速篩選：</span></div>
