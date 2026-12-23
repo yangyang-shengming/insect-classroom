@@ -13,7 +13,7 @@ const builds = [
 ];
 const covers = Array.from({ length: 8 }, (_, index) =>
   'course-' + String(index + 1).padStart(2, '0') + '.png');
-const illustrations = ['a01', 'a02', 'a03', 'a04', 'a05', 'a06', 'a09', 'a10'].map(id => id + '.webp');
+const illustrations = ['a01', 'a02', 'a03', 'a04', 'a05', 'a06', 'a09', 'a10', 'preview-sheet', 'preview-time', 'preview-play', 'preview-card'].map(id => id + '.webp');
 const imageNames = [...covers, ...illustrations, ...builds.map(model => model.name + '-finished.jpg')];
 
 // Only these files are ever published. Fail if an old or manually added file
@@ -119,7 +119,7 @@ async function buildInsectShelf() {
 async function buildSchoolCatalog() {
   // Read the same classroom data used by the offline teacher site and its projections.
   const browser = { window: {} };
-  runInNewContext(await readFile(join(root, 'lessons.js'), 'utf8'), browser);
+  for (const file of ['lessons.js', 'review.js']) runInNewContext(await readFile(join(root, file), 'utf8'), browser);
   const { lessons, builds: activities } = browser.window.TEACHER_DATA;
   const cards = lessons.map(lesson => {
     const titles = lesson.bricks.map(id => {
@@ -132,7 +132,8 @@ async function buildSchoolCatalog() {
         <span class="course-text"><strong>${escapeHtml(lesson.title)}</strong><span>${escapeHtml(lesson.summary)}</span></span>
       </summary>
       <dl><dt>學習目標</dt><dd>${escapeHtml(lesson.goal)}</dd>
-        <dt>實作構想</dt><dd>${titles.join(' 或 ')}</dd></dl>
+        <dt>實作構想</dt><dd>${titles.join(' 或 ')}</dd>
+        <dt>回家聊聊</dt><dd>${escapeHtml(browser.window.DETECTIVE[lesson.id].parent[1])}</dd></dl>
     </details></li>`;
   });
   const template = await readFile(join(root, 'schools.template.html'), 'utf8');

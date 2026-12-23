@@ -135,6 +135,21 @@ test('teacher home, lesson links, projection, 3D assembly and teaching timeline'
       }
     }
   });
+  await t.test('the school page shows what each class includes and every preview opens', async () => {
+    await page.goto(home + 'schools.html');
+    const kit = page.locator('.school-kit li');
+    assert.equal(await kit.count(), 4);
+    assert.equal(await page.locator('.school-course dt', { hasText: '回家聊聊' }).count(), 8);
+    for (const picture of await kit.locator('img').all()) {
+      await picture.scrollIntoViewIfNeeded();
+      await page.waitForFunction(image => image.complete && image.naturalWidth === 720, await picture.elementHandle());
+    }
+    for (const link of await kit.locator('a').evaluateAll(items => items.map(item => item.href))) {
+      const response = await page.goto(link);
+      assert.ok(!response || response.ok(), link);
+      assert.match(await page.locator('main').innerText(), /\S/, link);
+    }
+  });
   await t.test('all eight timelines carry their own lesson and open the right materials', async () => {
     const levels = ['low', 'middle', 'high', 'mixed'];
     for (let number = 1; number <= 8; number++) {
