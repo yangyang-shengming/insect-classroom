@@ -578,6 +578,8 @@ test('第 2 到第 8 堂，開場都先回想上一堂，老師看得到答案',
   const openings = await page.evaluate(() => window.TEACHER_DATA.lessons.map(lesson => window.CLASS_PLAN.stepsFor('opening', {level: 'low', group: 'medium', duration: 60, lesson}).join('')));
   assert.doesNotMatch(openings[0], /回想上一堂/);
   for (const text of openings.slice(1)) assert.match(text, /回想上一堂：「[^」]+[？。]」答案：[^。]+。/);
+  const labels = await page.evaluate(() => Object.keys(window.CLASS_PLAN.grades).map(level => window.CLASS_PLAN.stepsFor('build', {level, group: 'medium', duration: 60, lesson: window.TEACHER_DATA.lessons[5]})[0]));
+  for (const text of labels) assert.match(text, /第一步先寫標籤/, '下一段就要交換標籤');
 });
 
 test('開課準備：依人數算材料和紙張，印成一張 A4', async t => {

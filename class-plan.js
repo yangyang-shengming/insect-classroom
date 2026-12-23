@@ -93,7 +93,7 @@ function stepsFor(id, {level, group, duration, lesson}) {
         plan.recall ? '回想上一堂：「' + plan.recall[0] + '」答案：' + plan.recall[1] : '',
         '唸完開場白，展示今天的成品，有標本也拿給孩子看一眼。', make ? make.open : grade.opening].filter(Boolean);
     case 'build':
-      return [make ? make[level] : '帶孩子唸一次口訣：「' + kitOf(lesson.id).chant + '」。', make ? '' : kitOf(lesson.id).real, make ? '' : grade.build, make ? '' : size.build, extended ? (make ? make.extend : grade.extend) : ''].filter(Boolean);
+      return [make ? make.first : '', make ? make[level] : '帶孩子唸一次口訣：「' + kitOf(lesson.id).chant + '」。', make ? '' : kitOf(lesson.id).real, make ? '' : grade.build, make ? '' : size.build, extended ? (make ? make.extend : grade.extend) : ''].filter(Boolean);
     case 'knowledge':
       return ['讓孩子把完成的作品放好。', plan.ask, plan.check, plan[level]].filter(Boolean);
     case 'observe':
