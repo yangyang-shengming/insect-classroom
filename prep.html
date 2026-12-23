@@ -78,7 +78,8 @@
       ['p2', '<a href="take-home.html">聯絡簿小卡</a>　一張剪八份，每堂印一次', Math.ceil(kids / 8) * 8],
       ['p3', '<a href="first-time.html">老師小抄</a>　一堂一張', 8],
       ['p4', '<a href="lesson-timeline.html">帶課時間表</a>　一堂一張', 8],
-      ['p5', '<a href="moments.html">臨場怎麼說</a>　放在講桌', 1]
+      ['p5', '<a href="moments.html">臨場怎麼說</a>　放在講桌', 1],
+      ['p6', '<a href="record.html">全班學習紀錄</a>　八堂用同一張', Math.ceil(kids / 20)]
     ];
     $('paper').innerHTML = paper.map(([id, name, count]) => `<tr><td>${box(id, name)}</td><td>${count} 張</td></tr>`).join('');
     $('sheets').textContent = paper.reduce((sum, row) => sum + row[2], 0) + ' 張 A4';

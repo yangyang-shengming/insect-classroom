@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f3ea">
+<meta name="description" content="一張 A4 記下全班八堂課學會什麼，跟家長談的時候有依據。">
+<title>全班學習紀錄｜備課昆蟲架</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.rc{padding-bottom:64px}.rc h1{margin-top:30px}.rc-lead{margin-top:8px;font-size:1.12rem;line-height:1.75}
+.rc-num{display:inline-flex;align-items:center;gap:12px;margin-top:18px;font-size:1.15rem;font-weight:700}.rc-num input{width:5.2em;min-height:52px;padding:6px 12px;border:2px solid var(--leaf);border-radius:var(--radius-s);background:#fff;color:inherit;font:inherit;font-size:1.3rem;text-align:center}
+.rc-tools{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 28px}
+.rc-view{overflow-x:auto}.rc-sheet{min-width:760px;padding:24px;border:1px solid var(--rule);background:#fff;color:#111}.rc-sheet+.rc-sheet{margin-top:20px}
+.rc-sheet header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 30px;align-items:baseline}.rc-sheet h2{font-size:1.35rem}.rc-sheet header p{font-size:.95rem}
+.rc-sheet table{width:100%;margin-top:10px;border-collapse:collapse;table-layout:fixed}.rc-sheet th,.rc-sheet td{border:1px solid #888;padding:6px 5px;vertical-align:top;font-size:.82rem;line-height:1.4;text-align:left}.rc-sheet th b{display:block;font-size:1rem}.rc-sheet th{font-weight:400}.rc-sheet .who{width:15%}.rc-sheet .more{width:13%}.rc-sheet tbody td{height:34px}
+.rc-key{margin-top:10px;line-height:1.7;font-size:.95rem}.rc-key b{margin-right:.2em}.rc-sheet,.rc-sheet header p,.rc-key{color:#111}
+@media print{@page{size:A4;margin:10mm}html:root,body{background:#fff;color:#000}.top,.site-header,.footer,.site-footer,footer,.skip,.rc>h1,.rc-lead,.rc-num,.rc-tools{display:none!important}
+ .rc{width:auto;max-width:none;margin:0;padding:0}.rc-view{overflow:visible}.rc-sheet{min-width:0;padding:0;border:0;break-inside:avoid}.rc-sheet+.rc-sheet{margin:0;break-before:page}.rc-sheet h2{font-size:15pt;color:#000}.rc-sheet header p{font-size:10pt;color:#000}.rc-key{color:#000}
+ .rc-sheet table{width:calc(100% - 1mm);margin-top:2mm}.rc-sheet th,.rc-sheet td{padding:1.2mm;font-size:8.4pt;color:#000}.rc-sheet th b{font-size:10.5pt}.rc-sheet tbody td{height:9.4mm;padding:0}.rc-key{margin-top:2.5mm;font-size:9.6pt;line-height:1.55}}
+</style>
+</head>
+<body>
+<script src="back-to-class.js"></script>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="top"><div class="top-inner">
+  <a class="brand" href="./index.html" aria-label="備課昆蟲架首頁"><span class="brand-mark" aria-hidden="true"><i></i></span><span>國王才藝<span class="brand-sub">備課昆蟲架</span></span></a>
+  <nav class="main-nav" aria-label="主要選單"><a href="materials.html#courses">八堂教案</a><a href="first-time.html">第一次教</a><a href="materials.html#guide">教師通識</a></nav>
+</div></header>
+<main class="page rc" id="main" tabindex="-1">
+  <h1>全班學習紀錄</h1>
+  <p class="rc-lead">一張 A4，八堂都記得下。每堂挑一件事看，經過孩子身邊時做個記號就好。名字用手寫，不會存在網站上。</p>
+  <label class="rc-num">班上有 <input type="number" id="kids" min="1" max="60" inputmode="numeric" value="12"> 個孩子</label>
+  <div class="rc-tools"><button type="button" class="button solid" id="print">列印</button><a class="button" href="prep.html">開課準備</a></div>
+  <div class="rc-view" id="sheets" tabindex="0" aria-label="紀錄表預覽"></div>
+</main>
+<footer class="footer"><div><span>國王才藝</span><span>昆蟲教學手冊</span></div><a href="materials.html#courses">回到課程總覽</a></footer>
+<script src="lesson-plans.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const list = Object.values(window.LESSON_PLANS).map(({can}, i) => [i + 1, can]);
+const size = 20;
+const sheet = rows => `<article class="rc-sheet"><header><h2>昆蟲探險課　全班學習紀錄</h2><p>班級＿＿＿＿＿＿　老師＿＿＿＿＿＿　開始日期＿＿＿＿＿</p></header>
+  <table><thead><tr><th class="who"><b>名字</b></th>${list.map(([no, can]) => `<th><b>${no}</b>${can}</th>`).join('')}<th class="more"><b>想記住的事</b></th></tr></thead>
+  <tbody>${`<tr>${'<td></td>'.repeat(10)}</tr>`.repeat(rows)}</tbody></table>
+  <div class="rc-key"><b>○</b>自己做得到　　<b>△</b>提醒後做得到　　<b>空白</b>還沒看到，下一堂先請他<br>跟家長說的時候，先說 ○，再說 △：「他自己數腳，發現蜘蛛不是昆蟲。角和大顎要提醒一下，下一堂我再請他說一次。」</div></article>`;
+function draw() {
+  const kids = Math.min(60, Math.max(1, Math.round(Number($('kids').value)) || 12));
+  $('sheets').innerHTML = Array.from({length: Math.ceil(kids / size)}, (_, i) => sheet(Math.min(size, kids > size ? size : Math.max(kids + 2, 10)))).join('');
+}
+try { $('kids').value = JSON.parse(localStorage.getItem('insect-prep'))?.kids || 12; } catch { /* 沒算過開課準備 */ }
+$('kids').oninput = draw;
+$('print').onclick = () => print();
+draw();
+</script>
+</body>
+</html>

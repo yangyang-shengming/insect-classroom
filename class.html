@@ -227,6 +227,7 @@
         <div class="cl-start"><button type="button" class="cl-big" id="copy">複製訊息</button><span role="status"></span></div></section>
       <section><h2>給下次的自己</h2><p>${jot(lesson.id).pace ? '這堂課' + esc(jot(lesson.id).pace) + '。' : ''}寫一句就好：哪一段要多留時間？哪句話孩子最有反應？下次開這一堂就看得到。</p>
         <textarea id="note" rows="3" aria-label="給下次的自己" placeholder="例如：組腳那一步先示範兩次">${esc(jot(lesson.id).text || '')}</textarea></section>
+      <section><h2>記下誰會了</h2><p>今天看一件事：<b>${esc(window.LESSON_PLANS[lesson.id].can)}</b>。自己做得到畫 ○，提醒後做得到畫 △。<a href="record.html">印全班學習紀錄</a></p></section>
       <section><h2>接下來</h2><ul><li><a href="take-home.html#${lesson.id}">印聯絡簿小卡</a>　給沒有用 LINE 的家長</li>${next ? `<li><a href="first-time.html#${next.id}">看第 ${next.no} 堂的小抄</a>　${esc(next.title)}</li>` : ''}<li><button type="button" class="link" id="fresh">再上一次這一堂</button>　換下一班，從開場重新計時</li><li><button type="button" class="link" id="again">回到課堂</button>　按錯了，課還沒上完</li></ul></section></div>`;
     view.querySelector('#copy').onclick = async () => {
       const box = view.querySelector('#message'), status = view.querySelector('.cl-done .cl-start span');

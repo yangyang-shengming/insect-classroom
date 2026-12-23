@@ -642,3 +642,18 @@ test('從零開始：六步加起來一小時，八句話跟小抄同步，印�
   const pdf = (await page.pdf({preferCSSPageSize: true})).toString('latin1');
   assert.equal((pdf.match(/\/Type\s*\/Page[^s]/g) || []).length, 1);
 });
+
+test('全班學習紀錄：八堂各看一件事，二十人一張，下課畫面用同一句', async t => {
+  const browser = await chromium.launch({executablePath: process.env.CHROME_PATH});
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.goto(new URL('../dist/record.html', import.meta.url).href);
+  const cans = await page.evaluate(() => Object.values(window.LESSON_PLANS).map(plan => plan.can));
+  assert.equal(cans.filter(Boolean).length, 8);
+  for (const [kids, sheets] of [['12', 1], ['20', 1], ['21', 2]]) {
+    await page.fill('#kids', kids);
+    const pdf = (await page.pdf({preferCSSPageSize: true})).toString('latin1');
+    assert.equal((pdf.match(/\/Type\s*\/Page[^s]/g) || []).length, sheets, kids + ' 人');
+  }
+  assert.deepEqual(await page.evaluate(() => [localStorage.length, document.querySelectorAll('#sheets input').length]), [0, 0]);
+});
