@@ -686,3 +686,18 @@ test('蟲蟲偵探：排順序的每一步、分組的每張卡，點錯都有�
   }
   assert.ok(await page.evaluate(() => window.DETECTIVE.c07.homeAnswer.join('').includes('香蕉')));
 });
+
+test('上課中斷網：提醒老師還能用什麼，課照樣往下走，連上就收起來', async t => {
+  const browser = await chromium.launch({executablePath: process.env.CHROME_PATH});
+  t.after(() => browser.close());
+  const context = await browser.newContext(), page = await context.newPage();
+  await page.goto(new URL('../dist/class.html#c03', import.meta.url).href);
+  await page.click('#begin');
+  assert.equal(await page.locator('#offline').innerText(), '');
+  await context.setOffline(true);
+  await page.locator('#offline', {hasText: '課可以照上'}).waitFor();
+  await page.click('#next');
+  assert.equal(await page.locator('h1').innerText(), '動手做');
+  await context.setOffline(false);
+  await page.waitForFunction(() => !document.getElementById('offline').textContent);
+});
