@@ -262,6 +262,31 @@ test('teacher home, lesson links, projection, 3D assembly and teaching timeline'
     const pdf = (await page.pdf({ preferCSSPageSize: true })).toString('latin1');
     assert.equal(pdf.match(/\/Type\s*\/Page[^s]/g).length, 2);
   });
+  await t.test('lesson page follows the class order and shares the cheat sheet bring list', async () => {
+    for (let number = 1; number <= 8; number++) {
+      const id = 'c0' + number;
+      await page.goto(home + 'first-time.html#' + id);
+      const bring = await page.locator('.ft-bring li').allInnerTexts();
+      await page.goto(home + 'materials.html#' + id + (number === 1 ? '/reference' : ''));
+      await page.locator('#s-pack').waitFor();
+      assert.deepEqual(await page.locator('.lesson-section').evaluateAll(all => all.map(one => one.id)), ['s-pack', 's-make', 's-know', 's-live', 's-qa', 's-clean']);
+      const shown = await page.locator('#s-pack .prep-grid').first().locator('li').allInnerTexts();
+      const flat = text => text.replace(/\s/g, '');
+      assert.deepEqual(shown.map(flat), bring.map(flat));
+      assert.equal(await page.locator('#s-pack .prep-grid').nth(1).locator('a').count(), 3);
+    }
+  });
+  await t.test('every projected page number in the teaching notes exists', async () => {
+    const { readFileSync } = await import('node:fs');
+    const box = {};
+    for (const file of ['lessons.js', 'first-time.js', 'lesson-plans.js']) new Function('window', readFileSync(file, 'utf8'))(box);
+    let found = 0;
+    for (const lesson of box.TEACHER_DATA.lessons) {
+      const notes = JSON.stringify([lesson, box.FIRST_TIME[lesson.id], box.LESSON_PLANS[lesson.id]]);
+      for (const [, page] of notes.matchAll(/第 (\d+) 頁/g)) { found++; assert.ok(Number(page) >= 1 && Number(page) <= (lesson.no === 1 ? 5 : 6), lesson.id + ' 第 ' + page + ' 頁'); }
+    }
+    assert.ok(found > 20);
+  });
   await t.test('lesson 6 has a five-step craft that goes home the same day', async () => {
     for (const from of ['materials.html#c06', 'first-time.html#c06', 'lesson-timeline.html#c06']) {
       await page.goto(home + from);

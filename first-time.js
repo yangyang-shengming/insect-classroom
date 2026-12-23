@@ -161,7 +161,7 @@ window.FIRST_TIME = {
       ['麵包蟲是蟲還是寶寶？', '是寶寶。黃粉蟲長大會變成黑色的甲蟲。']
     ],
     slip: ['「所有食物都要靠蜜蜂。」', '「很多水果和蔬菜需要昆蟲授粉，稻米和小麥主要靠風或自己授粉。」'],
-    rescue: '討論卡住時，拿出一顆水果的照片，倒著問：水果之前是花，花之前需要誰幫忙？',
+    rescue: '討論卡住時，投影第 2 頁，指著蘋果倒著問：水果之前是花，花之前需要誰幫忙？',
     home: '找一種家裡的水果，查查看它的花是靠風還是靠昆蟲幫忙。'
   },
   c08: {
@@ -187,4 +187,14 @@ window.FIRST_TIME = {
     rescue: '找不到竹節蟲很正常。給提示時一次只給一個：先說左邊或右邊，再說找六隻細細的腳。',
     home: '在家裡選一樣小東西，把它藏在「顏色很像」的地方，看家人多久找到。'
   }
+};
+
+// 「先拿這三樣」的清單，小抄和教案頁共用同一份。
+window.bringList = lesson => {
+  const esc = text => String(text).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+  const slides = lesson.id === 'c01' ? 'materials.html#c01/knowledge/project/' : 'materials.html#knowledge/' + lesson.id + '/project/';
+  return window.FIRST_TIME[lesson.id].bring.map(([thing, how, without, link, href]) => {
+    const go = link ? `<a href="${href || slides + link}" target="_blank" rel="noopener">${href ? esc(link) : '投影第 ' + link + ' 頁'}</a>` : '';
+    return `<li><strong>${esc(thing)}</strong><span>${esc(how)}</span>${without ? `<span class="ft-without">${esc(without)}${go}</span>` : ''}</li>`;
+  }).join('');
 };

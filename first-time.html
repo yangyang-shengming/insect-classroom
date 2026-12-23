@@ -98,7 +98,7 @@
       <ol class="ft-order" aria-label="60 分鐘的順序">${order.map(([m, t, d]) => `<li><span>${m} 分</span><strong>${t}</strong>${esc(d)}</li>`).join('')}</ol>
       <p class="ft-order-note">這是 60 分鐘、中年級、5–14 人的排法。<a href="lesson-timeline.html#${lesson.id}">換 90 分鐘、年級或人數</a></p>
       <div class="ft-grid">
-        <section class="ft-box wide"><h2>上課前，先拿這三樣</h2><ul class="ft-bring">${n.bring.map(([thing, how, without, link, href]) => `<li><strong>${esc(thing)}</strong><span>${esc(how)}</span>${without ? `<span class="ft-without">${esc(without)}${link ? `<a href="${href || slides.replace(/1$/, link)}" target="_blank" rel="noopener">${href ? esc(link) : '投影第 ' + link + ' 頁'}</a>` : ''}</span>` : ''}</li>`).join('')}</ul></section>
+        <section class="ft-box wide"><h2>上課前，先拿這三樣</h2><ul class="ft-bring">${window.bringList(lesson)}</ul></section>
         <section class="ft-box wide"><h2>你先懂這三件事</h2><ol class="ft-know">${n.know.map(([t, d]) => `<li><strong>${esc(t)}</strong><span>${esc(d)}</span></li>`).join('')}</ol></section>
         <section class="ft-box ft-say"><h2>開場，照著唸就好</h2><p>${esc(n.open).replaceAll('……', '<br><span class="label">等孩子回答</span>')}</p>${n.without ? `<p class="ft-without">${esc(n.without)}</p>` : ''}</section>
         <section class="ft-box ft-say"><h2>收尾，確認有學會</h2><p>${esc(n.close)}</p></section>

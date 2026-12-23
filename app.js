@@ -14,7 +14,7 @@
   const num = n => String(n).padStart(2, '0');
   const courseLink = course => '#' + course.id;
   const slideLink = (course, index = 0) => courseLink(course) + '/project/' + (index + 1);
-  const teacherSections = [['qa','互動問答'], ['live','活體觀察'], ['know','知識講解'], ['make','積木與手作'], ['pack','備料與收拾']];
+  const teacherSections = [['pack','課前準備'], ['make','動手做'], ['know','投影講解'], ['live','看昆蟲'], ['qa','問孩子的問題'], ['clean','下課後']];
   const kitFor = lesson => builds.filter(item => lesson.bricks.includes(item.id));
   const speciesFor = lesson => species.filter(item => lesson.live.species.includes(item.id));
   const validImage = path => typeof path === 'string' && /^images\/[\w.-]+$/.test(path);
@@ -55,19 +55,22 @@
   function activities(lesson) {
     return kitFor(lesson).map(kit => `<article class="kit">
       ${image(kit.image, kit.title + '完成品', 'kit-image')}<div><span class="status">${escape(kit.status)}</span>
-      <h3>${escape(kit.title)}</h3><p>${escape(kit.detail)}</p>
+      <h3>${escape(kit.title)}</h3><p>${escape(kit.chant ? '組裝口訣：' + kit.chant + '。' + (kit.real || '') : kit.detail)}</p>
       ${kitLink(kit) ? button(kit.url,'開啟逐步組裝投影','solid') : kit.url ? button('./'+kit.url,'看圖解步驟','solid') : button('./index.html#workshop/'+kit.lesson,'開組裝圖解','solid')}</div></article>`).join('');
   }
 
   function speciesPictures(animals) {
     const figures = animals.filter(s=>validImage(s.image)).map(s=>
-      `<figure>${image(s.image,s.imageCaption || s.name+'教學示意圖')}<figcaption>${escape(s.imageCaption || s.name+' · 教學示意圖')}</figcaption></figure>`);
+      `<figure>${image(s.image,s.imageCaption || s.name+'教學示意圖')}<figcaption>${escape(s.imageCaption || s.name)}</figcaption></figure>`);
     return figures.length ? '<div class="species-gallery">'+figures.join('')+'</div>' : '';
   }
 
   function block(id, title, body) { return `<section class="lesson-section" id="s-${id}"><h2>${title}</h2>${body}</section>`; }
 
   function lessonPage(lesson) {
+    // 教案裡寫的「投影第幾頁」都是這一份的頁碼。
+    const knowledgeSlides = (lesson.id==='c01' ? '#c01/knowledge' : '#knowledge/'+lesson.id) + '/project/1';
+    const watchSlide = slideLink(lesson, makeSlides(lesson).findIndex(slide => slide.area==='animals'));
     const animals = speciesFor(lesson);
     const names = animals.map(s => s.name).join('、');
     const handling = animals.filter(s => s.handling?.watch).map(s =>
@@ -76,30 +79,29 @@
       ${names ? '<strong>' + escape(names) + '</strong>' : ''}</div>
       <h3>觀察任務</h3>${list(lesson.live.tasks)}
       ${speciesPictures(animals)}
-      <div class="notice"><h3>操作提醒</h3>${list(lesson.live.safety)}</div>
+      <div class="notice"><h3>先跟孩子約定</h3>${list(lesson.live.safety)}</div>
       ${handling ? '<details class="fold"><summary>物種觀察提醒</summary><ul class="checks">' + handling + '</ul></details>' : ''}
-      ${lesson.live.alternative ? '<h3>替代觀察</h3><p>' + escape(lesson.live.alternative) + '</p>' : ''}`;
-    const conceptBody = `<div class="concepts">${lesson.concepts.map(c => `<article><h3>${escape(c.t)}</h3><p>${escape(c.d)}</p></article>`).join('')}</div>
+      ${lesson.live.alternative ? '<h3>今天沒有活體</h3><p>' + escape(lesson.live.alternative) + '</p>' : ''}
+      <div class="buttons">${button(watchSlide,'投影這一段','light')}${button('#animals','選現場的動物，看怎麼帶','light')}</div>`;
+    const conceptBody = `<div class="buttons">${button(knowledgeSlides,'投影這一段','light')}</div><div class="concepts">${lesson.concepts.map(c => `<article><h3>${escape(c.t)}</h3><p>${escape(c.d)}</p></article>`).join('')}</div>
       <details class="fold"><summary>板書建議</summary>${list(lesson.board.lines)}</details>
       <details class="fold"><summary>課堂故事 · ${escape(lesson.story.title)}</summary>
       ${lesson.storyStatus ? '<span class="status">' + escape(lesson.storyStatus) + '</span>' : ''}<p>${escape(lesson.story.body)}</p></details>`;
-    const prepBody = `<div class="prep-grid"><div><h3>出門前</h3>${list(lesson.prep)}</div>
-      <div><h3>下課後</h3>${list(lesson.cleanup)}</div></div>`;
+    const prints = [['worksheet.html#'+lesson.id,'學習單','一人一張，看昆蟲時邊看邊畫'], ['cards.html','動物圖卡','兩組一份，八堂共用，印一次就好'], ['take-home.html#'+lesson.id,'聯絡簿小卡','一張 A4 剪成八張，給家長看']];
+    const prepBody = `<h3>先拿這三樣</h3><ul class="prep-grid">${window.bringList(lesson)}</ul>
+      <h3>先印這三樣</h3><ul class="prep-grid">${prints.map(([href,title,how]) => `<li><strong><a href="${href}" target="_blank" rel="noopener">${title}</a></strong><span>${how}</span></li>`).join('')}</ul>`;
     const menu = teacherSections.map(([id,label]) => `<a href="${courseLink(lesson)}/${id}">${label}</a>`).join('');
     const checks = (lesson.checks || []).map(c => `<li><strong>${escape(c.issue)}</strong><p>${escape(c.fix)}</p></li>`).join('');
     const extra = `<details class="fold"><summary>教材核對事項</summary><ul class="checks">${checks}</ul></details>
       ${lesson.sources?.length ? '<details class="fold"><summary>教材來源</summary>' + list(lesson.sources) + '</details>' : ''}`;
     return `<div class="page course-page motion"><a href="#courses" class="back">課程總覽</a>
       <header class="course-head"><div><span class="lesson-no">第 ${num(lesson.no)} 堂</span><h1>${escape(lesson.title)}</h1>
-      <p>${escape(lesson.summary)}</p><div class="buttons">${button(lesson.id==='c01'?'#c01/knowledge':'#knowledge/'+lesson.id,'知識簡報','solid')}${button('#animals','昆蟲互動','light')}${button('#bricks','積木組裝','light')}</div>
-      <div class="buttons">${button('first-time.html#'+lesson.id,'第一次教這堂？看小抄','light')}${button(slideLink(lesson),'開啟課堂投影','light')}<button type="button" class="button light" data-action="print">列印備課講義</button></div></div>
+      <p>${escape(lesson.summary)}</p><div class="buttons">${button('first-time.html#'+lesson.id,'第一次教這堂？看小抄','solid')}${button('lesson-timeline.html#'+lesson.id,'看帶課時間表','light')}${button(knowledgeSlides,'開啟課堂投影','light')}<button type="button" class="button light" data-action="print">列印備課講義</button></div></div>
       ${image(lesson.image, lesson.title + '課程封面', 'cover')}</header>
       <div class="lesson-layout"><nav class="lesson-nav" aria-label="課堂內容"><b>本堂內容</b>${menu}</nav>
-      <div class="lesson-main"><div class="goal"><h2>教學目標</h2><p>${escape(lesson.goal)}</p></div>
+      <div class="lesson-main"><div class="goal"><h2>上完這堂</h2><p>${escape(lesson.goal)}</p></div>
       <details class="fold flow-fold"><summary>整堂課怎麼走</summary><p><a href="lesson-timeline.html#${lesson.id}">打開分鐘表，選課長、年級和人數</a></p><ol class="flow">${lesson.flow.map(s=>'<li>'+escape(s)+'</li>').join('')}</ol></details>
-      ${block('qa','互動問答',qa(lesson))}${block('live','活體觀察',liveBody)}
-      ${block('know','知識講解',conceptBody)}${block('make','積木與手作',activities(lesson))}
-      ${block('pack','備料與收拾',prepBody)}${extra}
+      ${teacherSections.map(([id,title]) => block(id, title, { pack:prepBody, make:activities(lesson), know:conceptBody, live:liveBody, qa:qa(lesson), clean:list(lesson.cleanup) }[id])).join('')}${extra}
       <div class="lesson-end">${button('#courses','課程總覽','light')}${lessons[lesson.no] ? button(courseLink(lessons[lesson.no]),'下一堂 · '+lessons[lesson.no].title+'','light') : ''}</div>
       </div></div></div>`;
   }
