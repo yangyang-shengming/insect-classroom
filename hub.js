@@ -97,9 +97,9 @@
 
   function knowledgePage(lesson) {
     return modulePage(lesson,'knowledge',
-      moduleHead('knowledge','一片落葉的去向','用三張投影，帶孩子從猜想走到養分循環。',
+      moduleHead('knowledge','一片落葉的去向','用五張圖解投影，帶孩子從猜想走到養分循環。',
         action(pathFor('knowledge')+'/project/1','開始知識投影')+print,art(lesson,'knowledge'))+
-      notes(quote('先問孩子',opening.say)+note('沿著三張投影帶',knowledge.instruction)+
+      notes(quote('先問孩子',opening.say)+note('沿著投影帶',knowledge.instruction)+
         note('孩子說得出來嗎？',knowledge.check)));
   }
 

@@ -1,4 +1,4 @@
-// 第 2–8 堂投影的圖解。每堂四頁，順序對應 lessons.js 的 concepts。
+// 八堂投影的圖解。第 1 堂五頁（含開場）；第 2–8 堂各四頁，順序對應 lessons.js 的 concepts。
 // title、lead 是給孩子看的短句，act 是全班一起做的動作，art 是 640×480 的圖。
 window.SLIDE_ART = (() => {
   'use strict';
@@ -50,7 +50,7 @@ window.SLIDE_ART = (() => {
   const cards = {
     葉子掉到地上: soil() + leafy(62, 70, .9, 24, '#d99a3f', '#f6e2b8') + line('M34 14q14 8 2 20M84 10q-14 10 0 24', blue, 5),
     鼠婦咬成小碎片: soil() + leafy(52, 48, .9, -14, '#d99a3f', '#f6e2b8') + '<circle cx="78" cy="30" r="13" fill="#fff"/><circle cx="70" cy="62" r="10" fill="#fff"/><circle cx="34" cy="64" r="8" fill="#fff"/>' + [[24, 88], [46, 92], [68, 86], [92, 90]].map(([x, y]) => `<path d="M${x} ${y}l9-8 6 9z" fill="#d99a3f" stroke="#5d6b2b" stroke-width="2"/>`).join(''),
-    真菌和細菌繼續分解: soil() + [[40, 88, 1], [74, 90, .75], [94, 90, .5]].map(([x, y, s]) => at(x, y, s, `<rect x="-7" y="-34" width="14" height="36" rx="6" fill="#f3e6cc" stroke="${brown}" stroke-width="3"/><path d="M-28-30Q-22-64 0-64T28-30Z" fill="${red}" stroke="${brown}" stroke-width="3"/><circle cx="-8" cy="-46" r="4" fill="#fff"/><circle cx="9" cy="-42" r="5" fill="#fff"/>`)).join(''),
+    真菌和細菌繼續分解: soil() + [[40, 88, 1], [74, 90, .75], [94, 90, .5]].map(([x, y, s]) => at(x, y, s, `<rect x="-7" y="-34" width="14" height="36" rx="6" fill="#f3e6cc" stroke="${brown}" stroke-width="3"/><path d="M-28-30Q-22-64 0-64T28-30Z" fill="#c08a4e" stroke="${brown}" stroke-width="3"/>${line('M-14-46q6-8 14-9', '#e6c493', 4)}`)).join(''),
     樹根吸收養分: `<circle cx="60" cy="28" r="25" fill="${green}"/><rect x="52" y="44" width="16" height="30" fill="#8d6b4c"/>` + soil(70) + line('M60 70V104M60 78Q40 82 28 106M60 78Q80 82 92 106', '#f3dcc0', 6) + arrow(42, 100, 50, 82, gold, 4) + arrow(80, 100, 70, 82, gold, 4),
     公蟬: at(60, 62, .86, `<ellipse rx="22" ry="44" cy="4" fill="#5f7d4b"/><circle cy="-42" r="19" fill="#456136"/><circle cx="-18" cy="-47" r="7" fill="${red}"/><circle cx="18" cy="-47" r="7" fill="${red}"/><path d="M-10-22Q-54 10-40 62-14 50-6-12Z" fill="#e3f0f6" stroke="${blue}" stroke-width="3" opacity=".92"/><path d="M10-22Q54 10 40 62 14 50 6-12Z" fill="#e3f0f6" stroke="${blue}" stroke-width="3" opacity=".92"/>`),
     蚊子: at(58, 60, .9, `<g fill="#e3f0f6" stroke="${blue}" stroke-width="3"><ellipse cx="-14" cy="-26" rx="9" ry="30" transform="rotate(-44 -14 -26)"/><ellipse cx="6" cy="-30" rx="9" ry="30" transform="rotate(-8 6 -30)"/></g><ellipse cx="-20" cy="12" rx="32" ry="8" fill="#6d6259" transform="rotate(-14 -20 12)"/><circle cx="12" cy="2" r="13" fill="${dark}"/><circle cx="31" cy="4" r="8" fill="${dark}"/>${line('M37 9l22 22M8 12l-8 20-14 22M14 14l4 22-6 20M20 12l14 18 0 24', dark, 3)}`),
@@ -98,6 +98,29 @@ window.SLIDE_ART = (() => {
 
   return {
     cards,
+    c01: [
+      { title: '樹下的落葉去了哪裡？', lead: '樹每天都在掉葉子，公園卻沒有被葉子埋起來。', act: '跟旁邊的人說一個答案，等一下看誰猜對。',
+        alt: '一棵正在掉葉子的樹，樹下有一堆落葉和一個問號',
+        art: `<rect x="0" y="400" width="640" height="80" fill="#a87b52"/>` + tree(150, 190, 70, 214) + `<g fill="${green}"><circle cx="186" cy="110" r="92"/><circle cx="100" cy="160" r="62"/><circle cx="272" cy="160" r="62"/></g>`
+          + [[330, 210, 1.1, 30], [410, 130, 1, -30], [360, 310, 1.1, 60]].map(([x, y, s, r]) => leafy(x, y, s, r, '#d99a3f', '#f6e2b8')).join('') + line('M300 170q14 18 0 36M440 170q-14 20 4 40M330 262q14 12 4 28', blue, 6)
+          + [[330, 392, 8], [410, 380, -14], [490, 394, 10], [560, 384, -8], [450, 408, 4]].map(([x, y, r]) => leafy(x, y, 1.15, r, '#c4822e', '#f6e2b8')).join('') + text(530, 270, '?', 170, red) },
+      { title: '第一位清道夫：鼠婦', lead: '鼠婦、馬陸吃枯掉的葉子，把一片葉子咬成很多小碎片。', act: '雙手當嘴巴，把一張紙慢慢「咬」成小碎片。',
+        alt: '鼠婦旁邊有一片被咬出洞的落葉和許多碎片',
+        art: photo('a01', 20, 40, 360, 210) + leafy(470, 150, 2.7, -16, '#d99a3f', '#f6e2b8') + [[540, 116, 26], [500, 190, 20], [420, 206, 16]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fbf6e8"/>`).join('') + arrow(330, 268, 330, 330)
+          + [[90, 370], [160, 392], [230, 366], [300, 396], [370, 370], [440, 392], [510, 366], [575, 390]].map(([x, y], i) => at(x, y, 1.5, `<path d="M-14 8L2-12 16 6Z" fill="#d99a3f" stroke="#5d6b2b" stroke-width="2"/>`, i * 47)).join('') + text(320, 456, '葉子變小了，還沒有消失', 32, red) },
+      { title: '第二位清道夫：真菌和細菌', lead: '碎片上住著真菌和細菌。它們把碎片分解成更小的養分。', act: '伸出手指當菌絲，慢慢長到同伴的手邊。',
+        alt: '碎葉上長出小菇和白色菌絲，放大鏡裡看到細菌',
+        art: `<rect x="0" y="330" width="640" height="150" fill="#a87b52"/>` + leafy(190, 330, 3, -6, '#b57a35', '#e8cf9f') + [[120, 316, 1.3], [200, 306, 1.7], [270, 320, 1.1]].map(([x, y, s]) => at(x, y, s, `<rect x="-7" y="-34" width="14" height="36" rx="6" fill="#f3e6cc" stroke="${brown}" stroke-width="3"/><path d="M-28-30Q-22-64 0-64T28-30Z" fill="#c08a4e" stroke="${brown}" stroke-width="3"/>${line('M-14-46q6-8 14-9', '#e6c493', 4)}`)).join('')
+          + line('M120 330q-30 40-80 46M200 330q-10 60-50 100M200 330q30 60 90 80M270 330q40 40 100 40M150 400q-40 20-60 50M250 390q10 40 0 66', '#fffdf2', 5)
+          + `<circle cx="480" cy="180" r="120" fill="#eef5f7" stroke="${ink}" stroke-width="14"/>` + line('M566 266l54 62', ink, 26) + [[430, 130, 20], [500, 110, -30], [540, 180, 60], [470, 200, 10], [420, 220, -50], [510, 240, 30]].map(([x, y, r]) => `<rect x="${x - 22}" y="${y - 10}" width="44" height="20" rx="10" fill="#7fae5a" stroke="#4d7c2b" stroke-width="3" transform="rotate(${r} ${x} ${y})"/>`).join('') + text(196, 176, '真菌', 40, brown) + text(480, 44, '細菌，要放大才看得到', 28, green) + text(490, 440, '白色細絲叫菌絲', 28, '#fff') },
+      { title: '養分回到大樹', lead: '分解出來的養分留在土裡，樹根再吸收，長出新的葉子。', act: '四個人各演一步，站成一圈，一個接一個動起來。',
+        alt: '葉子掉到地上、鼠婦咬碎、真菌和細菌分解、樹根吸收養分，四步繞成一圈',
+        art: [[165, 120, '葉子掉到地上', '葉子掉到地上'], [475, 120, '鼠婦咬成小碎片', '鼠婦咬碎'], [475, 360, '真菌和細菌繼續分解', '真菌、細菌分解'], [165, 360, '樹根吸收養分', '樹根吸收養分']].map(([x, y, card, n], i) => box(x - 145, y - 108, 290, 216) + cards[card].replace('<svg', `<svg x="${x - 72}" y="${y - 100}" width="144" height="144"`) + step(i + 1, x - 112, y - 74) + text(x, y + 88, n, 28)).join('')
+          + arrow(292, 120, 348, 120) + arrow(600, 210, 600, 270) + arrow(348, 360, 292, 360) + arrow(40, 270, 40, 210) },
+      { title: '鼠婦是昆蟲嗎？', lead: '不是。昆蟲有三對腳，鼠婦有七對腳，牠是蝦子和螃蟹的親戚。', act: '先舉手投票，再一起把腳一對一對數出來。',
+        alt: '左邊是有三對腳的甲蟲，右邊是有七對腳的鼠婦',
+        art: box(14, 30, 290, 420) + box(316, 30, 310, 420) + beetle(159, 170, 1.15) + text(159, 360, '甲蟲：三對腳', 34) + text(159, 412, '是昆蟲', 34, green) + photo('a01', 326, 90, 290, 190) + text(471, 360, '鼠婦：七對腳', 34) + text(471, 412, '不是昆蟲', 34, red) }
+    ],
     c02: [
       { title: '唱歌是在說話', lead: '有的在找女朋友，有的在說「這裡是我的」。唱歌的多半是男生。', act: '猜猜看：牠現在想說什麼？',
         alt: '蟋蟀唱歌的三種意思：找伴、趕走對手、警告危險',

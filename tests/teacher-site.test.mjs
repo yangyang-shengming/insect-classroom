@@ -170,19 +170,19 @@ test('teacher home, lesson links, projection, 3D assembly and teaching timeline'
     const pdf = await page.pdf({ preferCSSPageSize: true });
     assert.ok((pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length === 2);
   });
-  await t.test('every knowledge slide in lessons 2 to 8 is illustrated and fits a classroom screen', async () => {
+  await t.test('every knowledge slide is illustrated and fits a classroom screen', async () => {
     await page.setViewportSize({ width: 1024, height: 576 });
-    for (let number = 2; number <= 8; number++) {
-      const id = 'c0' + number;
-      for (let slide = 2; slide <= 5; slide++) {
-        await page.goto(home + 'materials.html#knowledge/' + id + '/project/' + slide);
-        await page.locator('.slide-count', { hasText: slide + ' / 6' }).waitFor();
+    for (let number = 1; number <= 8; number++) {
+      const id = 'c0' + number, first = number === 1 ? 1 : 2, total = number === 1 ? 5 : 6;
+      for (let slide = first; slide <= 5; slide++) {
+        await page.goto(home + 'materials.html#' + (number === 1 ? 'c01/knowledge' : 'knowledge/' + id) + '/project/' + slide);
+        await page.locator('.slide-count', { hasText: slide + ' / ' + total }).waitFor();
         const shown = await page.evaluate(({ key, index }) => {
           const art = window.SLIDE_ART[key][index], svg = document.querySelector('.slide-art svg');
           return { titled: document.querySelector('.slide-page h1').textContent === art.title, labelled: svg?.getAttribute('aria-label') === art.alt,
             clean: !/undefined|NaN/.test(svg?.innerHTML ?? 'undefined'), act: document.querySelector('.slide-act')?.textContent.includes(art.act),
             fits: document.documentElement.scrollHeight <= innerHeight + 1 && document.documentElement.scrollWidth <= innerWidth };
-        }, { key: id, index: slide - 2 });
+        }, { key: id, index: slide - first });
         assert.deepEqual(shown, { titled: true, labelled: true, clean: true, act: true, fits: true }, id + ' slide ' + slide);
         await page.setViewportSize({ width: 360, height: 740 });
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 360, id + ' slide ' + slide + ' on a phone');
@@ -269,7 +269,7 @@ test('teacher home, lesson links, projection, 3D assembly and teaching timeline'
       await page.reload();
       if (link.includes('/project/')) {
         const wanted = link.split('/').pop();
-        await page.locator('.slide-count', { hasText: wanted + ' / 6' }).waitFor();
+        await page.locator('.slide-count', { hasText: wanted + (number === 1 ? ' / 5' : ' / 6') }).waitFor();
         assert.equal(await page.locator('.slide-figure').count(), 1, 'lesson ' + number + ' ' + link);
       } else if (link.startsWith('review')) assert.match(await page.locator('h2').first().innerText(), number === 2 ? /聽一聽/ : /找到牠/);
       else await page.locator('h1').first().waitFor();

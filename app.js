@@ -193,7 +193,7 @@
     const live = ['cricket','woodlouse'].includes(animal) ? '#c01/animals/'+animal : '#c01/animals';
     if (action==='station' || n==='station') return '#c01/station';
     if (action==='step') return ['#c01/knowledge','#c01/knowledge',live,'#c01/bricks','#c01'][Number(n)-1] || '#c01';
-    if (action==='project') return ['#c01/knowledge/project/1','#c01/knowledge/project/2','#c01/knowledge/project/3',live+'/project/1','#c01/bricks/project/1','#c01'][Number(n)-1] || '#c01';
+    if (action==='project') return ['#c01/knowledge/project/1','#c01/knowledge/project/2','#c01/knowledge/project/4',live+'/project/1','#c01/bricks/project/1','#c01'][Number(n)-1] || '#c01';
     return animal ? live : '#c01';
   }
 
