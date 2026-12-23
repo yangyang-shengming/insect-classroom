@@ -236,6 +236,21 @@ test('teacher home, lesson links, projection, 3D assembly and teaching timeline'
     await page.locator('a[href="first-time.html#c03"]').click();
     assert.match(await page.locator('h1').innerText(), /社會性昆蟲/);
   });
+  await t.test('timeline and lesson page open the craft of that lesson', async () => {
+    for (const number of [1, 2, 3, 4, 5, 7, 8]) {
+      const id = 'c0' + number;
+      await page.goto(home + 'lesson-timeline.html#' + id);
+      const link = page.locator('[data-phase="build"] .activity-link'), name = (await link.innerText()).replace(/^開|的組裝圖解$/g, '');
+      assert.equal(await link.getAttribute('href'), './index.html#workshop/' + id);
+      await page.goto(home + 'index.html#workshop/' + id);
+      await page.locator('#kitModal.open #kName', { hasText: name }).waitFor({ timeout: 5000 });
+      assert.equal(await page.locator('.chant').innerText(), await page.evaluate(async key => { const code = await (await fetch('lessons.js')).text(), box = {}; new Function('window', code)(box); return box.TEACHER_DATA.builds.find(kit => kit.lesson === key).chant; }, id), '時間表和工坊的口訣要一樣');
+      if (number > 2) {
+        await page.goto(home + 'materials.html#' + id);
+        assert.ok(await page.locator('a[href="./index.html#workshop/' + id + '"]').count() > 0, id);
+      }
+    }
+  });
   await t.test('lesson 6 has a five-step craft that goes home the same day', async () => {
     for (const from of ['materials.html#c06', 'first-time.html#c06', 'lesson-timeline.html#c06']) {
       await page.goto(home + from);

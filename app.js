@@ -56,7 +56,7 @@
     return kitFor(lesson).map(kit => `<article class="kit">
       ${image(kit.image, kit.title + '完成品', 'kit-image')}<div><span class="status">${escape(kit.status)}</span>
       <h3>${escape(kit.title)}</h3><p>${escape(kit.detail)}</p>
-      ${kitLink(kit) ? button(kit.url,'開啟逐步組裝投影','solid') : kit.url ? button('./'+kit.url,'看圖解步驟','solid') : kit.status.startsWith('3D') ? button('./index.html#workshop','到手作工坊組裝','solid') : ''}</div></article>`).join('');
+      ${kitLink(kit) ? button(kit.url,'開啟逐步組裝投影','solid') : kit.url ? button('./'+kit.url,'看圖解步驟','solid') : button('./index.html#workshop/'+kit.lesson,'開組裝圖解','solid')}</div></article>`).join('');
   }
 
   function speciesPictures(animals) {

@@ -175,10 +175,11 @@ const lessons = window.TEACHER_DATA.lessons;
 const heroPictures = {c01:'a01', c02:'a02', c04:'a04', c05:'a05', c08:'a10'};
 const gradeOf = () => document.querySelector('[name="grade"]:checked').value;
 function currentLesson() { return lessons.find(lesson => '#' + lesson.id === location.hash) || lessons[0]; }
+const kitOf = id => window.TEACHER_DATA.builds.find(kit => kit.lesson === id);
 function linksFor(id, plan) {
   return {
     opening: ['./first-time.html#' + id, '開場白照著唸'],
-    build: plan.make ? plan.make.link : ['./index.html#workshop', '選今天的積木，開組裝圖解'],
+    build: plan.make ? plan.make.link : ['./index.html#workshop/' + id, '開' + kitOf(id).title + '的組裝圖解'],
     knowledge: ['./materials.html#' + (id === 'c01' ? 'c01/knowledge' : 'knowledge/' + id) + '/project/1', '投影這一堂的簡報'],
     observe: id === 'c01' ? ['./materials.html#c01/animals', '選今天的生物或觀察圖卡'] : ['./materials.html#' + id, '看這一堂的觀察任務和安全提醒']
   };
@@ -191,7 +192,7 @@ function directionsFor(id, grade, size, extended, lesson, plan) {
       return (lesson.no === 1 ? '第一堂課先自我介紹、訂班規：「零件放盤裡，觀察輪流看。」' : '簡短問好，複習約定：「零件放盤裡，觀察輪流看。」')
         + '展示今天的成品，有標本也拿給孩子看一眼。' + (make ? make.open : grade.opening);
     case 'build':
-      return [make ? make[level] : grade.build, make ? '' : size.build, extended ? (make ? make.extend : grade.extend) : ''].filter(Boolean).join('');
+      return [make ? make[level] : '帶孩子唸一次口訣：「' + kitOf(lesson.id).chant + '」。' + (kitOf(lesson.id).real || '') + grade.build, make ? '' : size.build, extended ? (make ? make.extend : grade.extend) : ''].filter(Boolean).join('');
     case 'knowledge':
       return '讓孩子把完成的作品放好。' + plan.ask + plan[level];
     case 'observe':
@@ -222,7 +223,7 @@ function render() {
     const tool = links[id];
     const link = tool ? '<a class="activity-link" href="'+tool[0]+'" target="_blank" rel="noopener">'+tool[1]+'</a>' : '';
     const sheet = id === 'observe' ? '　<a class="activity-link" href="./worksheet.html#'+lesson.id+'" target="_blank" rel="noopener">印學習單</a>' : '';
-    const name = phases[id][0] + (id === 'knowledge' ? ' · ' + plan.know : id === 'build' ? ' · ' + (plan.make ? plan.make.name : '積木組裝') : '');
+    const name = phases[id][0] + (id === 'knowledge' ? ' · ' + plan.know : id === 'build' ? ' · ' + (plan.make ? plan.make.name : kitOf(lesson.id).title) : '');
     return '<li class="row" data-phase="'+id+'" style="--color:'+phases[id][1]+'"><span class="time">'+start+'–'+elapsed+' 分</span><span class="pin" aria-hidden="true"></span><div class="action"><h3>'+name+'</h3><p>'+text+'</p>'+checkpoint+link+sheet+'</div><span class="minutes">'+mins+' 分鐘</span></li>';
   });
   document.querySelector('.rows').innerHTML = rows.join('');

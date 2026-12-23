@@ -1907,9 +1907,16 @@ function setView(v,fromHash){
   if(!fromHash){ const h = v==='workshop'?'#workshop':'#shelf'; if(location.hash!==h){ try{history.replaceState(null,'',h);}catch(e){location.hash=h;} } }
 }
 document.querySelectorAll('.vtab').forEach(b=>b.onclick=()=>{setView(b.dataset.view); window.scrollTo({top:Math.max(0,$('.viewtabs').getBoundingClientRect().top+window.scrollY-12)});});
-window.addEventListener('hashchange',()=>setView(location.hash==='#workshop'?'workshop':'shelf',true));
+// #workshop 是工坊，#workshop/c03 直接打開第 3 堂的手作。
+function openHash(){
+  const [view,course]=location.hash.slice(1).split('/');
+  setView(view,true);
+  const kit = view==='workshop' && course && KITS.find(k=>k.course===course && k.status!=='todo');
+  if(kit) openKit(kit.id);
+}
+window.addEventListener('hashchange',openHash);
 renderWorkshop();
-setView(location.hash==='#workshop'?'workshop':'shelf',true);
+openHash();
 
 /* =========================================================
    新手導覽
