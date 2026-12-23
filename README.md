@@ -27,6 +27,7 @@ node build.mjs
 | 學生課後複習「蟲蟲偵探」（題目、難字注音、音效、偵探章、集滿八章的證書） | `review.js`（題目）、`review-play.js`、`review.html`，選項小圖在 `slide-art.js` 的 `cards`，名字要和選項一樣 |
 | 第 2–8 堂投影的圖解和「動一動」 | `slide-art.js` |
 | 孩子的學習單（每堂一張 A4，附解答版） | `worksheets.js`（題目）、`worksheet.html` |
+| 第 6 堂動手做「標本怎麼裝」（五個步驟，可印一張 A4） | `specimen.html`，圖在 `slide-art.js` |
 | 給家長的聯絡簿小卡（一張 A4 八張，含複習頁 QR code） | `take-home.html`、`review-codes.js`，文字來自 `review.js` |
 | 陪孩子觀察昆蟲的教師手冊（網頁與列印版） | `insect-observation.html`、`insect-observation.pdf` |
 | 蝸牛與蚊子的另一套課堂圖解 | `kits/` 內的模型資料、照片，以及 `brick-geometry.js`、`brick-guide.js`、`brick-orbit.js`、`brick-workshop.*` |

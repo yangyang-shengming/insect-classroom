@@ -235,6 +235,19 @@ test('teacher home, lesson links, projection, 3D assembly and teaching timeline'
     await page.locator('a[href="first-time.html#c03"]').click();
     assert.match(await page.locator('h1').innerText(), /社會性昆蟲/);
   });
+  await t.test('lesson 6 has a five-step craft that goes home the same day', async () => {
+    for (const from of ['materials.html#c06', 'first-time.html#c06', 'lesson-timeline.html#c06']) {
+      await page.goto(home + from);
+      await page.locator('a[href*="specimen.html"]').first().waitFor();
+    }
+    await page.goto(home + 'specimen.html');
+    assert.equal(await page.locator('#steps li').count(), 5);
+    assert.match(await page.locator('#steps li').first().innerText(), /先寫標籤/);
+    const minutes = (await page.locator('#steps small').allInnerTexts()).reduce((sum, words) => sum + Number(words.match(/\d+/)[0]), 0);
+    assert.equal(minutes, 30, 'the steps fill the 30-minute craft slot');
+    const pdf = (await page.pdf({ preferCSSPageSize: true })).toString('latin1');
+    assert.equal(pdf.match(/\/Type\s*\/Page[^s]/g).length, 1);
+  });
   await t.test('the sheet says what to bring, keeps the timeline\'s order and offers a working fallback', async () => {
     const slides = {};
     for (let number = 1; number <= 8; number++) {

@@ -198,6 +198,25 @@ window.SLIDE_ART = (() => {
         alt: '標本標籤寫著日期、地點和誰找到的，不知道就寫未知',
         art: beetle(140, 236, 1.2, { horn: true }) + line('M206 270q40 40 70 10', brown, 4) + tag(270, 110, 350, 240, ['日期：2026 年 7 月 12 日', '地點：學校後面的樹林', '誰找到的：小安'], 27) + text(445, 410, '不知道，就寫「未知」', 32, red) }
     ],
+    // 第 6 堂動手做：把乾燥好的標本裝進盒子或瓶子。
+    specimen: [
+      { title: '先寫標籤', lead: '什麼時候、在哪裡、誰找到的。不知道，就寫「未知」。', minutes: 6,
+        alt: '一張標籤寫著日期、地點和誰找到的',
+        art: tag(70, 90, 500, 270, ['日期：', '地點：', '誰找到的：'], 40) + line('M230 152H530M230 206H530M320 260H530', '#b9ae90', 5) + line('M540 330L440 440', gold, 22) + line('M446 434l-14 16', ink, 12) },
+      { title: '決定牠朝哪一邊', lead: '打開盒子或瓶子，鋪好底。想一想，你最想讓別人看到哪裡？', minutes: 5,
+        alt: '打開的標本盒和瓶子，底下鋪好一層',
+        art: `<rect x="50" y="170" width="300" height="230" rx="16" fill="#fbf6e8" stroke="${brown}" stroke-width="12"/><rect x="70" y="190" width="260" height="190" rx="8" fill="#e6efd6"/>` + text(200, 296, '?', 90, green)
+          + `<path d="M420 190h130v40q26 16 26 50v120q0 20-20 20H414q-20 0-20-20V280q0-34 26-50Z" fill="#dcecf1" stroke="${blue}" stroke-width="7"/><path d="M400 372h170v26q0 16-16 16H416q-16 0-16-16Z" fill="#fff" stroke="#cfd8d2" stroke-width="3"/><rect x="436" y="96" width="98" height="42" rx="8" fill="${brown}"/>` + line('M485 176v-26', red, 6) },
+      { title: '用紙片托著放', lead: '紙片從肚子下面滑進去，輕輕抬起來。不捏腳，也不碰觸角。', minutes: 8,
+        alt: '一張硬紙片從甲蟲身體下面托住牠，慢慢移進盒子',
+        art: `<rect x="70" y="250" width="280" height="34" rx="6" fill="#e2cfa0" stroke="${brown}" stroke-width="5" transform="rotate(-6 210 267)"/>` + beetle(230, 176, .8) + arrow(360, 230, 440, 290) + `<rect x="400" y="310" width="200" height="120" rx="12" fill="#e6efd6" stroke="${brown}" stroke-width="10"/>` + text(200, 400, '腳很細，慢慢來', 32, red) },
+      { title: '蓋好，貼標籤', lead: '蓋子扣緊。標籤貼在盒底或瓶底，跟著標本走。', minutes: 5,
+        alt: '蓋好的標本盒，旁邊貼著標籤',
+        art: `<rect x="60" y="70" width="330" height="300" rx="16" fill="#fbf6e8" stroke="${brown}" stroke-width="14"/><rect x="84" y="94" width="282" height="252" rx="8" fill="#e6efd6"/>` + beetle(225, 210, 1.05, { horn: true }) + line('M110 120l60-0M110 120v60', '#fff', 9) + tag(400, 210, 200, 150, ['日期', '地點', '誰'], 28) + line('M392 390q50 40 100-14', red, 6) },
+      { title: '和同伴核對', lead: '找到頭、胸、腹了嗎？有六隻腳嗎？標籤和標本是同一組嗎？', minutes: 6,
+        alt: '甲蟲標本標出頭、胸、腹和六隻腳',
+        art: beetle(300, 220, 1.5) + [[330, 122, 84, '頭'], [356, 172, 172, '胸'], [368, 280, 280, '腹']].map(([x, y, to, n]) => line(`M${x} ${y}L480 ${to}`, red, 5) + text(496, to + 13, n, 38, red, 'start')).join('') + text(120, 440, '六隻腳？', 34, green) }
+    ],
     c07: [
       { title: '蜜蜂是花的快遞員', lead: '蜜蜂去花上找食物，身上沾到花粉，再帶到下一朵花，花才會結果。', act: '一人當花，一人當蜜蜂，把紙球花粉送到下一朵花。',
         alt: '蜜蜂從一朵花帶著花粉飛到另一朵花，花變成蘋果',
