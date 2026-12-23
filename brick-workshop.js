@@ -106,9 +106,16 @@
       (frame.note || row.check ? '<details class="teacher-note"' + (model.id === 'snail' && [7,10].includes(step) ? ' open' : '') +
         '><summary>老師備註</summary><p>' + esc(frame.note || row.check) + '</p></details>' : '');
   }
+  // 先做完的孩子拿著作品，和真的動物比一比。
+  const compare = {
+    snail: ['這隻積木蝸牛的眼睛在臉上。真的蝸牛，眼睛長在哪裡？', '在長觸角的最頂端。短的那一對觸角用來聞味道和探路。'],
+    mosquito: ['數一數翅膀。會飛的昆蟲大多有四片，蚊子有幾片？', '兩片。後面那一對變成小小的平衡棒，幫牠飛得穩。'],
+  };
   function renderDone() {
+    const [ask, answer] = compare[model.id];
     return '<p class="lead">' + size + ' 個步驟、' + model.partCount + ' 個零件，' + esc(model.title) + '組好了！</p>' +
-      reference('和完成品比一比') + '<div class="checkpoint"><h2>作品小知識</h2><p>' + esc(model.fact) + '</p></div>' +
+      '<div class="compare"><h2>和真的比一比</h2><p class="lead">' + esc(ask) + '</p><details><summary>想好了，看答案</summary><p class="lead">' + esc(answer) + '</p></details></div>' +
+      '<div class="checkpoint"><h2>作品小知識</h2><p>' + esc(model.fact) + '</p></div>' + reference('和完成品比一比') +
       '<div class="start-actions"><button class="primary" data-act="restart">再組一次</button></div>';
   }
   function renderInventory() {

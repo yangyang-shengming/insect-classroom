@@ -488,3 +488,22 @@ test('帶課時間表不管選哪種班級，都印成一張 A4', async t => {
     }
   }
 });
+
+test('積木步驟投影時字夠大、不用捲動；完成後先問問題，答案點了才出現', async t => {
+  const browser = await chromium.launch({executablePath: process.env.CHROME_PATH});
+  t.after(() => browser.close());
+  const page = await browser.newPage({viewport: {width: 1280, height: 720}});
+  await page.goto(new URL('../dist/mosquito.html', import.meta.url).href);
+  await page.getByRole('button', {name: '開始組裝'}).click();
+  for (let step = 1; step <= 8; step++) {
+    const [size, over] = await page.evaluate(() => [parseFloat(getComputedStyle(document.querySelector('.instruction .lead')).fontSize),
+      document.documentElement.scrollHeight - innerHeight]);
+    assert.ok(size >= 20, `第 ${step} 步的字只有 ${size}px`);
+    assert.ok(over <= 0, `第 ${step} 步要往下捲 ${over}px`);
+    await page.getByRole('button', {name: /下一步|完成作品/}).last().click();
+  }
+  const answer = page.locator('.compare details p');
+  assert.equal(await answer.isVisible(), false);
+  await page.locator('.compare summary').click();
+  assert.match(await answer.innerText(), /平衡棒/);
+});
