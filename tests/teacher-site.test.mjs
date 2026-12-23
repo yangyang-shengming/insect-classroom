@@ -554,3 +554,13 @@ test('一鍵上課：每段打開對的頁面、按一下回得來，第二班�
   await page.locator('h1', {hasText: '第 3 堂'}).waitFor();
   assert.equal(await page.locator('.cl-last').count(), 0);
 });
+
+test('第 2 到第 8 堂，開場都先回想上一堂，老師看得到答案', async t => {
+  const browser = await chromium.launch({executablePath: process.env.CHROME_PATH});
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.goto(new URL('../dist/class.html', import.meta.url).href);
+  const openings = await page.evaluate(() => window.TEACHER_DATA.lessons.map(lesson => window.CLASS_PLAN.stepsFor('opening', {level: 'low', group: 'medium', duration: 60, lesson}).join('')));
+  assert.doesNotMatch(openings[0], /回想上一堂/);
+  for (const text of openings.slice(1)) assert.match(text, /回想上一堂：「[^」]+[？。]」答案：[^。]+。/);
+});

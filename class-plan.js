@@ -90,7 +90,8 @@ function stepsFor(id, {level, group, duration, lesson}) {
   switch (id) {
     case 'opening':
       return [lesson.no === 1 ? '第一堂課先自我介紹、訂班規：「零件放盤裡，觀察輪流看。」' : '簡短問好，複習約定：「零件放盤裡，觀察輪流看。」',
-        '展示今天的成品，有標本也拿給孩子看一眼。', make ? make.open : grade.opening];
+        plan.recall ? '回想上一堂：「' + plan.recall[0] + '」答案：' + plan.recall[1] : '',
+        '唸完開場白，展示今天的成品，有標本也拿給孩子看一眼。', make ? make.open : grade.opening].filter(Boolean);
     case 'build':
       return [make ? make[level] : '帶孩子唸一次口訣：「' + kitOf(lesson.id).chant + '」。', make ? '' : kitOf(lesson.id).real, make ? '' : grade.build, make ? '' : size.build, extended ? (make ? make.extend : grade.extend) : ''].filter(Boolean);
     case 'knowledge':
