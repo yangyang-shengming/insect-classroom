@@ -24,7 +24,10 @@ node build.mjs
 | 《大自然的清道夫》示範教案與補給站 | `sample.js`、`hub.js` |
 | 一鍵上課：一段一段告訴老師現在唸什麼、做什麼、還剩幾分鐘 | `class.html`、`class-plan.js` |
 | 八堂新手帶課時間表（課長、年級、人數），分鐘數和帶法和一鍵上課共用 | `lesson-timeline.html`、`class-plan.js`、`lesson-plans.js` |
+| 從零開始：沒教過的老師怎麼準備第一堂 | `start.html` |
+| 開課準備：填人數，算好材料和要印的張數 | `prep.html`，材料取自 `lessons.js` |
 | 臨場怎麼說：十種上課狀況 | `moments.html` |
+| 全班學習紀錄：一班一張，記下每個孩子會了什麼 | `record.html`，八項取自 `lesson-plans.js` |
 | 八堂「第一次教」小抄（給沒有昆蟲背景的老師），下方有可以改、一鍵複製的家長訊息 | `first-time.html`、`first-time.js`，家長訊息取自 `review.js` 的 `parent` 和 `home` |
 | 學生課後複習「蟲蟲偵探」（題目、難字注音、音效、偵探章、集滿八章的破案獎狀） | `review.js`（題目）、`review-play.js`、`recheck.js`（舊案重查和蟲蟲祕密）、`review.html`，選項小圖在 `slide-art.js` 的 `cards`，名字要和選項一樣 |
 | 小小昆蟲家證書：貼上名單，一人印一張，老師蓋章 | `certificate.html`，八項取自 `lesson-plans.js` |
