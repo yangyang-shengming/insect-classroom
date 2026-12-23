@@ -701,3 +701,14 @@ test('上課中斷網：提醒老師還能用什麼，課照樣往下走，連�
   await context.setOffline(false);
   await page.waitForFunction(() => !document.getElementById('offline').textContent);
 });
+
+test('教室網路很慢或連不到字型主機：每一頁都先出現內容', async t => {
+  const browser = await chromium.launch({executablePath: process.env.CHROME_PATH});
+  t.after(() => browser.close());
+  const page = await (await browser.newContext()).newPage();
+  await page.route(/fonts\.g/, () => {});
+  for (const file of ['index.html', 'materials.html', 'schools.html', 'class.html']) {
+    await page.goto(new URL('../dist/' + file, import.meta.url).href, {waitUntil: 'commit'});
+    await page.waitForFunction(() => performance.getEntriesByName('first-contentful-paint').length, null, {timeout: 5000});
+  }
+});
