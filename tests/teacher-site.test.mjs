@@ -150,6 +150,27 @@ test('teacher home, lesson links, projection, 3D assembly and teaching timeline'
       assert.match(await page.locator('main').innerText(), /\S/, link);
     }
   });
+  await t.test('every knowledge slide in lessons 2 to 8 is illustrated and fits a classroom screen', async () => {
+    await page.setViewportSize({ width: 1024, height: 576 });
+    for (let number = 2; number <= 8; number++) {
+      const id = 'c0' + number;
+      for (let slide = 2; slide <= 5; slide++) {
+        await page.goto(home + 'materials.html#knowledge/' + id + '/project/' + slide);
+        await page.locator('.slide-count', { hasText: slide + ' / 6' }).waitFor();
+        const shown = await page.evaluate(({ key, index }) => {
+          const art = window.SLIDE_ART[key][index], svg = document.querySelector('.slide-art svg');
+          return { titled: document.querySelector('.slide-page h1').textContent === art.title, labelled: svg?.getAttribute('aria-label') === art.alt,
+            clean: !/undefined|NaN/.test(svg?.innerHTML ?? 'undefined'), act: document.querySelector('.slide-act')?.textContent.includes(art.act),
+            fits: document.documentElement.scrollHeight <= innerHeight + 1 && document.documentElement.scrollWidth <= innerWidth };
+        }, { key: id, index: slide - 2 });
+        assert.deepEqual(shown, { titled: true, labelled: true, clean: true, act: true, fits: true }, id + ' slide ' + slide);
+        await page.setViewportSize({ width: 360, height: 740 });
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 360, id + ' slide ' + slide + ' on a phone');
+        await page.setViewportSize({ width: 1024, height: 576 });
+      }
+    }
+    await page.setViewportSize({ width: 1280, height: 720 });
+  });
   await t.test('all eight timelines carry their own lesson and open the right materials', async () => {
     const levels = ['low', 'middle', 'high', 'mixed'];
     for (let number = 1; number <= 8; number++) {

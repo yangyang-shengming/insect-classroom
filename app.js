@@ -111,7 +111,7 @@
       area:['animals','knowledge','bricks'][i]
     }));
     const knowledge = [
-      ...lesson.concepts.map(c=>({ label:'知識講解', title:c.t, lead:c.d, area:'knowledge' })),
+      ...lesson.concepts.map((c,i)=>({ label:'知識講解', title:c.t, lead:c.d, area:'knowledge', ...window.SLIDE_ART[lesson.id]?.[i] })),
       prompts[1]
     ];
     const live = [{ label:'觀察任務', title:'一起觀察', items:lesson.live.tasks, animals:speciesFor(lesson), area:'animals' }, prompts[0]];
@@ -134,7 +134,8 @@
     const s = slides[index];
     const kitURL = s.kit === true ? 'snail.html?module=bricks&view=project' : s.kit && kitLink(s.kit);
     const figure = validImage(s.picture)
-      ? `<figure class="specimen slide-figure"><img src="${escape(s.picture)}" alt="${escape(s.alt || s.title)}"></figure>` : '';
+      ? `<figure class="specimen slide-figure"><img src="${escape(s.picture)}" alt="${escape(s.alt || s.title)}"></figure>`
+      : s.art ? `<figure class="specimen slide-figure slide-art"><svg viewBox="0 0 640 480" role="img" aria-label="${escape(s.alt)}">${s.art}</svg></figure>` : '';
     const last = index+1===slides.length;
     const progress = slides.map((_, i) => `<li class="${i<index?'done':i===index?'now':''}"></li>`).join('');
     const dir = slideDirection; slideDirection = '';
@@ -146,8 +147,8 @@
       <button type="button" class="stage-zone prev" data-action="prev" tabindex="-1" aria-hidden="true" ${index===0?'disabled':''}></button>
       <article class="slide-page${figure ? ' has-figure' : ''}"><div class="slide-text">
       <span class="slide-label"><i class="area-icon" aria-hidden="true"></i>${escape(s.label)}</span>
-      <h1>${escape(s.title)}</h1>${s.lead ? '<p class="slide-lead">'+escape(s.lead)+'</p>' : ''}
-      ${s.items ? list(s.items) : ''}${s.note ? '<p class="slide-note">'+escape(s.note)+'</p>' : ''}
+      <h1>${escape(s.title).replace(/[^，：]+[，：]?/g,'<span>$&</span>')}</h1>${s.lead ? '<p class="slide-lead">'+escape(s.lead)+'</p>' : ''}
+      ${s.items ? list(s.items) : ''}${s.note ? '<p class="slide-note">'+escape(s.note)+'</p>' : ''}${s.act ? '<p class="slide-act"><b>動一動</b>'+escape(s.act)+'</p>' : ''}
       ${s.answer ? `<button type="button" class="button light" data-action="answer" aria-expanded="false" aria-controls="slide-answer">看參考回答</button><p class="slide-answer" id="slide-answer" hidden>${escape(s.answer)}</p>` : ''}
       ${kitURL ? button(kitURL,'進入逐步組裝','solid') : ''}</div>
       ${figure}${s.animals ? speciesPictures(s.animals) : ''}</article>

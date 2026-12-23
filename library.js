@@ -103,7 +103,7 @@
       if(!l)return [];
       const q=l.questions[1];
       return [{label:'知識簡報',title:l.title,lead:l.summary,picture:l.image,alt:l.title+'課程封面'},
-        ...l.concepts.map(c=>({label:'知識簡報',title:c.t,lead:c.d})),
+        ...l.concepts.map((c,i)=>({label:'知識簡報',title:c.t,lead:c.d,...window.SLIDE_ART[l.id]?.[i]})),
         {label:'想一想',title:q.question,answer:q.answer}];
     }
     const s=area==='animals' && species.find(item=>item.id===id);
