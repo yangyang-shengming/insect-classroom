@@ -11,8 +11,9 @@ const builds = [
   { name: 'snail', course: 'c01', image: 'snail/p02' },
   { name: 'mosquito', course: 'c02', image: 'mosq/p02' },
 ];
+// 頁面用 WebP，慢網路也開得快。PNG 給 LINE 分享預覽和以前的連結。
 const covers = Array.from({ length: 8 }, (_, index) =>
-  'course-' + String(index + 1).padStart(2, '0') + '.png');
+  'course-' + String(index + 1).padStart(2, '0')).flatMap(name => [name + '.webp', name + '.png']);
 const illustrations = ['a01', 'a02', 'a03', 'a04', 'a05', 'a06', 'a09', 'a10', 'preview-sheet', 'preview-time', 'preview-play', 'preview-card', 'preview-work', 'preview-cert'].map(id => id + '.webp');
 const imageNames = [...covers, ...illustrations, ...builds.map(model => model.name + '-finished.jpg')];
 

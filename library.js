@@ -32,7 +32,7 @@
 
   // Each lesson hub links its three teaching areas from these cards.
   function door(href, area, title, kicker, lead, img, alt, go = '打開') {
-    const cover = /course-\d+\.png$/.test(img) ? ' cover-card' : '';
+    const cover = /course-\d+\.webp$/.test(img) ? ' cover-card' : '';
     return `<a class="door library-door" data-area="${area}" href="${escape(href)}">
       <figure class="door-art"><span class="door-specimen${cover}"><img src="${escape(img)}" alt="${escape(alt)}"></span></figure>
       <div class="door-body"><span class="door-kicker">${icon}${escape(kicker)}</span><h2>${escape(title)}</h2>

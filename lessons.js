@@ -6,7 +6,7 @@ window.TEACHER_DATA = {
       "no": 1,
       "title": "大自然的清道夫",
       "summary": "從食性、落葉與鼠婦，認識自然的養分循環。",
-      "image": "images/course-01.png",
+      "image": "images/course-01.webp",
       "tags": [
         "食性",
         "分解者",
@@ -112,7 +112,7 @@ window.TEACHER_DATA = {
       "no": 2,
       "title": "昆蟲音樂家",
       "summary": "用蟋蟀、蟬與蚊子，探索發聲和聽覺。",
-      "image": "images/course-02.png",
+      "image": "images/course-02.webp",
       "tags": [
         "發聲",
         "聽覺",
@@ -222,7 +222,7 @@ window.TEACHER_DATA = {
       "no": 3,
       "title": "社會性昆蟲",
       "summary": "從蜜蜂與螞蟻，理解群體分工與溝通。",
-      "image": "images/course-03.png",
+      "image": "images/course-03.webp",
       "tags": [
         "分工",
         "溝通",
@@ -324,7 +324,7 @@ window.TEACHER_DATA = {
       "no": 4,
       "title": "甲蟲知多少",
       "summary": "比較鞘翅、角與大顎，認識甲蟲的一生。",
-      "image": "images/course-04.png",
+      "image": "images/course-04.webp",
       "tags": [
         "鞘翅",
         "完全變態",
@@ -433,7 +433,7 @@ window.TEACHER_DATA = {
       "no": 5,
       "title": "節肢動物大家族",
       "summary": "從腳數與身體構造，比較不同節肢動物。",
-      "image": "images/course-05.png",
+      "image": "images/course-05.webp",
       "tags": [
         "分類",
         "身體構造",
@@ -541,7 +541,7 @@ window.TEACHER_DATA = {
       "no": 6,
       "title": "標本的故事",
       "summary": "認識標本形式，練習觀察與製作。",
-      "image": "images/course-06.png",
+      "image": "images/course-06.webp",
       "tags": [
         "標本",
         "固定",
@@ -644,7 +644,7 @@ window.TEACHER_DATA = {
       "no": 7,
       "title": "小昆蟲大未來",
       "summary": "發現昆蟲在授粉、材料與未來生活的角色。",
-      "image": "images/course-07.png",
+      "image": "images/course-07.webp",
       "tags": [
         "授粉",
         "仿生",
@@ -748,7 +748,7 @@ window.TEACHER_DATA = {
       "no": 8,
       "title": "隱身高手",
       "summary": "從竹節蟲、葉脩與螳螂，找出偽裝的線索。",
-      "image": "images/course-08.png",
+      "image": "images/course-08.webp",
       "tags": [
         "擬態",
         "保護色",

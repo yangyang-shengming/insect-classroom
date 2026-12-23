@@ -81,7 +81,7 @@
   }
 
   function moduleHead(key, title, lead, actions, artInfo) {
-    const cover = artInfo && /course-\d+\.png$/.test(artInfo[0]) ? ' cover-art' : '';
+    const cover = artInfo && /course-\d+\.webp$/.test(artInfo[0]) ? ' cover-art' : '';
     const label = (modules.find(m=>m.key===key) || { title:'知識補給站' }).title;
     return `<header class="field-module-head"><div class="field-module-copy"><p class="tag">${icon}${esc(label)}</p>
       <h1>${esc(title)}</h1><p>${esc(lead)}</p>
