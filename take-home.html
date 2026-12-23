@@ -69,6 +69,7 @@
       <p class="th-note">老師想說：</p></article>`;
     $('#sheet').innerHTML = card.repeat(8);
     document.title = '聯絡簿小卡｜第 ' + lesson.no + ' 堂 ' + lesson.title;
+    $('#tabs').scrollLeft = $('#tabs [aria-current]').offsetLeft - $('#tabs').offsetLeft - 60;
     if (moved) $('#tabs [aria-current]').focus({preventScroll: true});
   }
   $('#tools').onsubmit = event => { event.preventDefault(); print(); };

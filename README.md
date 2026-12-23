@@ -22,7 +22,7 @@ node build.mjs
 | 原廠說明書與蚊子組裝實拍 | `insect-shelf/craft/` |
 | 八堂教案與知識投影 | `lessons.js`、`app.js`、`library.js` |
 | 《大自然的清道夫》示範教案與補給站 | `sample.js`、`hub.js` |
-| 《大自然的清道夫》新手帶課時間表（課長、年級、人數） | `lesson-timeline.html` |
+| 八堂新手帶課時間表（課長、年級、人數） | `lesson-timeline.html`、`lesson-plans.js` |
 | 八堂「第一次教」小抄（給沒有昆蟲背景的老師） | `first-time.html`、`first-time.js` |
 | 學生課後複習「蟲蟲偵探」（題目、音效、偵探章） | `review.js`（題目）、`review-play.js`、`review.html` |
 | 給家長的聯絡簿小卡（一張 A4 八張，含複習頁 QR code） | `take-home.html`、`review-codes.js`，文字來自 `review.js` |

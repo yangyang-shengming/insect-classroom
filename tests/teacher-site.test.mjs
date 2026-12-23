@@ -135,6 +135,24 @@ test('teacher home, lesson links, projection, 3D assembly and teaching timeline'
       }
     }
   });
+  await t.test('all eight timelines carry their own lesson and open the right materials', async () => {
+    const levels = ['low', 'middle', 'high', 'mixed'];
+    for (let number = 1; number <= 8; number++) {
+      const id = 'c0' + number;
+      await page.goto(home + 'lesson-timeline.html#' + id);
+      await page.locator('#lesson-name', { hasText: '第 ' + number + ' 堂' }).waitFor();
+      const plan = await page.evaluate(key => window.LESSON_PLANS[key], id);
+      for (const level of levels) {
+        await page.locator('[name="grade"][value="' + level + '"]').check({ force: true });
+        const text = await page.locator('.rows').innerText();
+        assert.ok(text.includes(plan.know) && text.includes(plan[level]) && text.includes(plan.look), id + ' ' + level);
+        assert.doesNotMatch(text, /undefined/);
+      }
+      const slides = await page.locator('[data-phase="knowledge"] .activity-link').getAttribute('href');
+      await page.goto(home + slides);
+      await page.locator('.project-stage').waitFor();
+    }
+  });
   await t.test('every lesson has a complete first-time sheet that fits one printed page', async () => {
     const pdfPages = async () => ((await page.pdf({ format: 'A4', preferCSSPageSize: true })).toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
     for (let number = 1; number <= 8; number++) {

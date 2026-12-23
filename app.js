@@ -96,7 +96,7 @@
       ${image(lesson.image, lesson.title + '課程封面', 'cover')}</header>
       <div class="lesson-layout"><nav class="lesson-nav" aria-label="課堂內容"><b>本堂內容</b>${menu}</nav>
       <div class="lesson-main"><div class="goal"><h2>教學目標</h2><p>${escape(lesson.goal)}</p></div>
-      <details class="fold flow-fold"><summary>整堂課怎麼走</summary><ol class="flow">${lesson.flow.map(s=>'<li>'+escape(s)+'</li>').join('')}</ol></details>
+      <details class="fold flow-fold"><summary>整堂課怎麼走</summary><p><a href="lesson-timeline.html#${lesson.id}">打開分鐘表，選課長、年級和人數</a></p><ol class="flow">${lesson.flow.map(s=>'<li>'+escape(s)+'</li>').join('')}</ol></details>
       ${block('qa','互動問答',qa(lesson))}${block('live','活體觀察',liveBody)}
       ${block('know','知識講解',conceptBody)}${block('make','積木與手作',activities(lesson))}
       ${block('pack','備料與收拾',prepBody)}${extra}
