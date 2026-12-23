@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f3ea">
+<meta name="description" content="八張動物圖卡，一張 A4 印正面，背面是答案。等待看盒子的時候看，也能玩分家和猜一猜。">
+<title>動物圖卡｜備課昆蟲架</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.ac-page{padding:22px 0 48px}
+.ac-page h1{font-size:clamp(1.9rem,4.4vw,2.7rem)}
+.ac-lead{margin-top:4px;color:var(--quiet);font-size:1.1rem}
+.ac-play{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0 0;padding:0;list-style:none}
+.ac-play li{padding:14px 18px 16px;background:var(--card);border:1px solid var(--rule);border-radius:var(--radius);line-height:1.7}.ac-play strong{display:block;font-size:1.12rem}
+.ac-act{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:20px 0}.ac-act button{min-height:46px;padding:9px 22px;border:1px solid var(--leaf);border-radius:99px;background:var(--leaf);color:#fff;font-weight:700}
+.ac-title{margin:22px 0 10px;font-size:1.25rem}
+.ac-sheet{display:grid;grid-template-columns:repeat(2,95mm);width:max-content;max-width:100%;overflow-x:auto;background:#fff;color:#111;border:1px solid var(--rule)}
+.ac-card{width:95mm;height:68mm;border:1px dashed #a8a08c;overflow:hidden;font-family:var(--read)}
+.ac-front{display:grid;grid-template-rows:1fr auto auto;justify-items:center;padding:3mm 4mm 3.5mm;text-align:center}
+.ac-front img{display:block;max-width:80mm;height:41mm;object-fit:contain;align-self:center}
+.ac-front h3{font-size:16pt;line-height:1.3;color:#111}.ac-front p{font-size:12.5pt;line-height:1.45;color:#333}
+.ac-back{padding:5mm 6mm;font-size:12.5pt;line-height:1.5}
+.ac-back h3{font-size:16pt;line-height:1.3;color:#111;margin-bottom:1.5mm}.ac-back dl{display:grid;grid-template-columns:16mm 1fr;gap:1mm 3mm;margin:0}.ac-back dt{font-weight:700;color:#2f6b46}.ac-back dd{margin:0}
+.ac-back p{margin-top:2.5mm;padding-top:2mm;border-top:1px solid #bbb}
+@media screen and (max-width:760px){.ac-play{grid-template-columns:minmax(0,1fr)}.ac-sheet{grid-template-columns:minmax(0,95mm);width:auto;overflow:visible}.ac-card{width:auto}}
+@media print{
+ @page{size:A4 portrait;margin:12mm 10mm}
+ html,body{background:#fff}.top,.footer,.skip,.ac-page>:not(.ac-sheet){display:none!important}
+ .page{width:auto;margin:0}.ac-page{padding:0}.ac-sheet{border:0;overflow:visible;width:max-content;grid-template-columns:repeat(2,95mm);-webkit-print-color-adjust:exact;print-color-adjust:exact}.ac-card{width:95mm;break-inside:avoid}
+ #backs{break-before:page}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="top"><div class="top-inner">
+  <a class="brand" href="./index.html" aria-label="備課昆蟲架首頁"><span class="brand-mark" aria-hidden="true"><i></i></span><span>國王才藝<span class="brand-sub">備課昆蟲架</span></span></a>
+  <nav class="main-nav" aria-label="主要選單"><a href="materials.html#courses">八堂教案</a><a href="first-time.html">第一次教</a><a href="take-home.html">聯絡簿小卡</a></nav>
+</div></header>
+<main class="page ac-page" id="main" tabindex="-1">
+  <h1>動物圖卡</h1>
+  <p class="ac-lead">第一頁是圖，第二頁是答案。選雙面列印、長邊翻頁，剪開以後正反面剛好對上。</p>
+  <ul class="ac-play">
+    <li><strong>等待的時候</strong>還沒輪到看盒子的組先看圖卡。回答正面的問題，再翻過來對。</li>
+    <li><strong>幫牠們分家（第 5 堂）</strong>八張攤開，先數腳，再找觸角，分成四家。</li>
+    <li><strong>猜猜牠是誰</strong>一個人看圖卡，說三個看得到的線索，不能說名字。猜對就換人。</li>
+  </ul>
+  <p class="ac-act"><button type="button" id="print">列印圖卡</button><span>沒有雙面列印：第二頁留給老師對答案。</span></p>
+  <h2 class="ac-title">正面</h2>
+  <section class="ac-sheet" id="fronts" aria-label="圖卡正面"></section>
+  <h2 class="ac-title">背面</h2>
+  <section class="ac-sheet" id="backs" aria-label="圖卡背面的答案"></section>
+</main>
+<footer class="footer"><div><span>國王才藝</span><span>昆蟲教學手冊</span></div><a href="materials.html#courses">回到課程總覽</a></footer>
+<script>
+// 圖是教學示意圖，問題都要能從圖上看出來。[圖, 名字, 正面的問題, 腳, 觸角, 哪一家, 答案]
+const animals = [
+  ['a01', '鼠婦', '牠的腳和昆蟲一樣多嗎？', '十四隻，七對', '有', '蝦和蟹的家族', '不一樣，比昆蟲多很多。'],
+  ['a02', '白蟋蟀', '哪一對腳最粗？', '六隻', '有，又細又長', '昆蟲', '後面那一對，用來跳。'],
+  ['a03', '黃斑黑蟋蟀', '翅膀上面有什麼記號？', '六隻', '有，又細又長', '昆蟲', '兩塊黃色的斑，名字就是這樣來的。'],
+  ['a04', '獨角仙', '角的尖端長什麼樣子？', '六隻', '有，短短的，在眼睛旁邊', '昆蟲', '分叉，像小樹枝。角不會開合。'],
+  ['a05', '蠍子', '大鉗子算不算腳？', '八隻', '沒有', '蜘蛛的家族', '不算。大鉗子叫觸肢，用來抓東西。'],
+  ['a06', '馬陸', '你數得完牠的腳嗎？', '很多隻，大多一節兩對', '有，短短的', '蜈蚣的家族', '數不完也沒關係，看一節有幾對就好。'],
+  ['a09', '葉脩', '牠像什麼？', '六隻', '有', '昆蟲', '像一片葉子，連葉脈的線條都有。'],
+  ['a10', '螳螂', '哪一對腳最特別？', '六隻', '有，細細的', '昆蟲', '前腳像鐮刀，還有刺，用來抓獵物。']
+];
+const front = ([id, name, ask]) => `<article class="ac-card ac-front"><img src="images/${id}.webp" alt="${name}"><h3>${name}</h3><p>${ask}</p></article>`;
+const back = ([, name, , legs, feelers, family, answer]) => `<article class="ac-card ac-back"><h3>${name}</h3><dl><dt>腳</dt><dd>${legs}</dd><dt>觸角</dt><dd>${feelers}</dd><dt>哪一家</dt><dd>${family}</dd></dl><p>${answer}</p></article>`;
+document.querySelector('#fronts').innerHTML = animals.map(front).join('');
+// 長邊翻頁時左右會對調，所以背面每一列的兩張要先交換。
+document.querySelector('#backs').innerHTML = animals.map((_, i) => back(animals[i ^ 1])).join('');
+document.querySelector('#print').onclick = () => print();
+</script>
+</body>
+</html>

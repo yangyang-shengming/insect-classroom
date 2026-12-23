@@ -63,7 +63,7 @@
     return frame('animals',areas.animals.title,'依現場的生物選擇觀察任務，也可以用圖卡帶孩子找線索。',
       `<div class="buttons">${button('./index.html#shelf','查 15 種活體的飼養與觀察圖鑑')}${button('./insect-observation.html','孩子怕蟲怎麼帶？','light')}</div>
       <h2 class="library-section-title">先看今天現場</h2><div class="resource-grid field-options">${tile('#c01/animals/other','其他現場生物','用通用觀察卡，帶孩子描述眼前看得到的特徵。')}
-      ${tile('#c01/animals/photo','只用圖卡觀察','今天沒有適合展示的活體時，打開圖卡比較外形。')}</div>
+      ${tile('#c01/animals/photo','只用圖卡觀察','今天沒有適合展示的活體時，打開圖卡比較外形。')}${tile('./cards.html','印動物圖卡','八張圖卡，背面是答案。等待看盒子的組先看。')}</div>
       <h2 class="library-section-title">按觀察對象選教材</h2><div class="resource-grid animal-grid">${species.map(s=>
         tile(animalRoute(s),s.name,s.category,s.image,s.name+'教學示意圖')).join('')}</div>`);
   }

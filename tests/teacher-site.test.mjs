@@ -251,6 +251,17 @@ test('teacher home, lesson links, projection, 3D assembly and teaching timeline'
       }
     }
   });
+  await t.test('picture cards print on two sides, with each answer behind its own picture', async () => {
+    await page.goto(home + 'cards.html');
+    const names = id => page.locator(id + ' h3').allInnerTexts();
+    const fronts = await names('#fronts'), backs = await names('#backs');
+    assert.equal(fronts.length, 8);
+    for (let row = 0; row < 8; row += 2) assert.deepEqual(backs.slice(row, row + 2).reverse(), fronts.slice(row, row + 2));
+    assert.equal(await page.locator('#fronts img').evaluateAll(images => images.filter(image => image.naturalWidth > 0).length), 8);
+    assert.ok(await page.locator('.ac-card').evaluateAll(cards => cards.every(card => card.scrollHeight <= card.clientHeight + 1)));
+    const pdf = (await page.pdf({ preferCSSPageSize: true })).toString('latin1');
+    assert.equal(pdf.match(/\/Type\s*\/Page[^s]/g).length, 2);
+  });
   await t.test('lesson 6 has a five-step craft that goes home the same day', async () => {
     for (const from of ['materials.html#c06', 'first-time.html#c06', 'lesson-timeline.html#c06']) {
       await page.goto(home + from);
