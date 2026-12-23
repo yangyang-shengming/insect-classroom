@@ -204,6 +204,7 @@ test('teacher home, lesson links, projection, 3D assembly and teaching timeline'
         assert.ok(text.includes(plan.know) && text.includes(plan[level]) && text.includes(plan.look), id + ' ' + level);
         assert.doesNotMatch(text, /undefined/);
       }
+      assert.equal(await page.locator('[data-phase="observe"] .activity-link', { hasText: '印學習單' }).getAttribute('href'), './worksheet.html#' + id);
       const slides = await page.locator('[data-phase="knowledge"] .activity-link').getAttribute('href');
       await page.goto(home + slides);
       await page.locator('.project-stage').waitFor();

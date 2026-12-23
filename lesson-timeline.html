@@ -195,7 +195,7 @@ function directionsFor(id, grade, size, extended, lesson, plan) {
     case 'knowledge':
       return '讓孩子把完成的作品放好。' + plan.ask + plan[level];
     case 'observe':
-      return [plan.look, grade.observe, size.observe, extended ? grade.again : ''].filter(Boolean).join('');
+      return [plan.look, grade.observe, size.observe, '每人發一張學習單，輪到自己看時先畫下來。下面的小任務寫不完，就帶回家。', extended ? grade.again : ''].filter(Boolean).join('');
     case 'closing':
       return size.closing + grade.closing;
   }
@@ -221,8 +221,9 @@ function render() {
       : '';
     const tool = links[id];
     const link = tool ? '<a class="activity-link" href="'+tool[0]+'" target="_blank" rel="noopener">'+tool[1]+'</a>' : '';
+    const sheet = id === 'observe' ? '　<a class="activity-link" href="./worksheet.html#'+lesson.id+'" target="_blank" rel="noopener">印學習單</a>' : '';
     const name = phases[id][0] + (id === 'knowledge' ? ' · ' + plan.know : id === 'build' ? ' · ' + (plan.make ? plan.make.name : '積木組裝') : '');
-    return '<li class="row" data-phase="'+id+'" style="--color:'+phases[id][1]+'"><span class="time">'+start+'–'+elapsed+' 分</span><span class="pin" aria-hidden="true"></span><div class="action"><h3>'+name+'</h3><p>'+text+'</p>'+checkpoint+link+'</div><span class="minutes">'+mins+' 分鐘</span></li>';
+    return '<li class="row" data-phase="'+id+'" style="--color:'+phases[id][1]+'"><span class="time">'+start+'–'+elapsed+' 分</span><span class="pin" aria-hidden="true"></span><div class="action"><h3>'+name+'</h3><p>'+text+'</p>'+checkpoint+link+sheet+'</div><span class="minutes">'+mins+' 分鐘</span></li>';
   });
   document.querySelector('.rows').innerHTML = rows.join('');
   document.querySelector('.ruler').innerHTML = phaseOrder.map((id,i)=>'<i style="--color:'+phases[id][1]+';flex:'+amounts[i]+'"></i>').join('');
