@@ -12,7 +12,7 @@
 .ft-tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:thin}
 .ft-tabs a{flex:none;display:grid;place-items:center;min-width:46px;height:46px;border:1px solid var(--rule-strong);border-radius:12px;background:var(--card);font-weight:700}
 .ft-tabs a[aria-current]{background:var(--deep);border-color:var(--deep);color:#fff}
-.ft-head{display:grid;gap:10px;margin:14px 0 22px}
+.ft-zero{display:inline-block;margin-left:1.2em;font-weight:700;text-underline-offset:3px}@media print{.ft-zero{display:none}}.ft-head{display:grid;gap:10px;margin:14px 0 22px}
 .ft-head p{color:var(--quiet)}
 .ft-head h1{font-size:clamp(1.9rem,5vw,3rem)}
 .ft-line{padding:22px 26px;border-radius:var(--radius);background:var(--deep);color:#fff}
@@ -96,7 +96,7 @@
     const order = [['0–5', '開場', '照下面唸'], ['5–35', '動手做', make.replace('的材料', '')], ['35–45', '投影講解', plan.know], ['45–55', lesson.no === 6 ? '看標本' : '看昆蟲', '隔著盒子，找一個特徵'], ['55–60', '洗手收尾', '照下面唸，帶作品回家']];
     tabs.innerHTML = lessons.map(l => `<a href="#${l.id}" title="${esc(l.title)}" aria-label="第 ${l.no} 堂 ${esc(l.title)}"${l === lesson ? ' aria-current="page"' : ''}>${l.no}</a>`).join('');
     sheet.innerHTML = `
-      <header class="ft-head"><p>第 ${lesson.no} 堂　上課前五分鐘看這一頁</p><h1>${esc(lesson.title)}</h1></header>
+      <header class="ft-head"><p>第 ${lesson.no} 堂　上課前五分鐘看這一頁${lesson.no === 1 ? '<a class="ft-zero" href="start.html">完全沒教過？先照六步準備</a>' : ''}</p><h1>${esc(lesson.title)}</h1></header>
       <section class="ft-line"><b>整堂課只要記住這一句</b><p>${esc(n.line)}</p></section>
       <ol class="ft-order" aria-label="60 分鐘的順序">${order.map(([m, t, d]) => `<li><span>${m} 分</span><strong>${t}</strong>${esc(d)}</li>`).join('')}</ol>
       <p class="ft-order-note">這是 60 分鐘、中年級、5–14 人的排法。<a href="lesson-timeline.html#${lesson.id}">換 90 分鐘、年級或人數</a>。上課時打開<a href="class.html#${lesson.id}">一鍵上課</a>，會照這個順序帶著你走。</p>

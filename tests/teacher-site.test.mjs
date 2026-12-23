@@ -628,3 +628,17 @@ test('分齡追問都附參考答案，低年級帶動作不必對答案', async
   await page.locator('.cl-key summary').click();
   assert.match(await page.locator('.cl-key').innerText(), /不一定，有的只是在學有毒的樣子/);
 });
+
+test('從零開始：六步加起來一小時，八句話跟小抄同步，印成一張 A4', async t => {
+  const browser = await chromium.launch({executablePath: process.env.CHROME_PATH});
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.goto(new URL('../dist/start.html', import.meta.url).href);
+  const minutes = await page.locator('.st-steps small').allInnerTexts();
+  assert.equal(minutes.length, 6);
+  assert.equal(minutes.reduce((sum, text) => sum + parseInt(text, 10), 0), 60);
+  await page.locator('#lines button').first().click();
+  assert.equal(await page.locator('#lines li span').first().innerText(), await page.evaluate(() => window.FIRST_TIME.c01.line));
+  const pdf = (await page.pdf({preferCSSPageSize: true})).toString('latin1');
+  assert.equal((pdf.match(/\/Type\s*\/Page[^s]/g) || []).length, 1);
+});
