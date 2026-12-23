@@ -797,9 +797,9 @@ test('簡報筆的上一頁、下一頁可以翻投影片和組裝圖解', async
   await page.goto(new URL('../dist/materials.html#knowledge/c02/project/1', import.meta.url).href);
   await page.locator('.slide-page').waitFor();
   await page.keyboard.press('PageDown');
-  await page.waitForURL(/project\/2/);
+  await page.waitForFunction(() => location.hash.endsWith('/project/2'));
   await page.keyboard.press('PageUp');
-  await page.waitForURL(/project(\/1)?$/);
+  await page.waitForFunction(() => /project(\/1)?$/.test(location.hash));
   await page.goto('about:blank');
   await page.goto(new URL('../dist/index.html#workshop/c03', import.meta.url).href);
   await page.locator('#kitModal.open').waitFor();
