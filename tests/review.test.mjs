@@ -13,13 +13,13 @@ test('every lesson has three solvable tasks, a family question and a note for pa
   assert.deepEqual(Object.keys(cases), Array.from(lessons, l => l.id));
   for (const [id, c] of Object.entries(cases)) {
     assert.equal(c.tasks.length, 3, id);
-    assert.ok(c.dare.length === 2 && c.parent.length === 2 && c.home && c.name, id);
+    assert.ok(c.dare.length === 2 && c.parent.length === 2 && c.home && c.name && c.learned.length === 3, id);
     for (const t of c.tasks) {
       if (t.image) await access(new URL('images/' + t.image + '.webp', dist));
-      if (t.type === 'spot') assert.equal(t.spots.filter(s => s[2]).length, 1, t.ask);
+      if (t.type === 'spot') assert.ok(t.spots.some(s => s[2]) && t.spots.some(s => !s[2]), t.ask);
       if (t.type === 'pick') assert.ok(t.options.some(o => o[1]) && t.options.some(o => !o[1]), t.ask);
       if (t.type === 'order') assert.equal(new Set(t.items).size, t.items.length, t.ask);
-      if (t.type === 'sort') t.items.forEach(([, bin]) => assert.ok(t.bins[bin], t.ask));
+      if (t.type === 'sort') t.items.forEach(([name, bin, , hint]) => assert.ok(t.bins[bin] && (hint || t.bins.length === 2 && t.no), t.ask + name));
     }
   }
 });
@@ -42,7 +42,12 @@ test('a child can finish all eight cases on a phone, including after a wrong ans
     async sort({ items, bins }) {
       for (let i = 0; i < items.length; i++) {
         const name = await page.locator('.card strong').innerText();
-        await choice(bins[items.find(x => x[0] === name)[1]]).click();
+        const [, bin, , hint] = items.find(x => x[0] === name);
+        if (hint) {
+          await choice(bins[(bin + 1) % bins.length]).click();
+          assert.equal(await page.locator('.say.no').innerText(), hint);
+        }
+        await choice(bins[bin]).click();
       }
     },
     async pick({ options }) { for (const [text] of options.filter(o => o[1])) await choice(text).click(); },
@@ -74,5 +79,10 @@ test('a child can finish all eight cases on a phone, including after a wrong ans
   await page.locator('.case.done').nth(7).waitFor();
   await page.reload();
   assert.equal(await page.locator('.case.done').count(), 8);
+  // 破過的案子直接看得到給家長的整理，也能重玩。
+  await page.locator('a[href="#c03"]').click();
+  await page.locator('.learned li').nth(2).waitFor();
+  await page.locator('.next.second').click();
+  assert.equal(await page.locator('.ask h2').innerText(), cases.c03.tasks[0].ask);
   assert.deepEqual(errors, []);
 });
