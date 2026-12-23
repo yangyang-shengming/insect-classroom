@@ -210,9 +210,10 @@
     stage.innerHTML = `<div class="choices">${mix.map(x => `<button type="button" class="choice">${label(x)}</button>`).join('')}</div>`;
     stage.querySelectorAll('.choice').forEach((b, i) => {
       b.onclick = () => {
-        if (mix[i] !== t.items[next]) return wrong(b, next ? '「' + t.items[next - 1] + '」之後，會先發生什麼？' : '再想想看，最先發生的是哪一個？');
+        if (mix[i] !== t.items[next]) return wrong(b, t.clues[next]);
         next++; b.disabled = true; b.classList.add('right'); b.insertAdjacentHTML('afterbegin', '<b>' + next + '</b>');
-        line.textContent = ''; if (next === t.items.length) solve();
+        if (next === t.items.length) return solve();
+        line.className = 'say yes'; line.textContent = '對！再來呢？';
       };
     });
   }

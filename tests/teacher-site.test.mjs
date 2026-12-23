@@ -667,9 +667,22 @@ test('寫給一位家長：先說做得到的，再說提醒後做得到的，�
   await page.locator('[name=p1][value=yes]').check({force: true});
   const text = await page.inputValue('#message');
   assert.ok(text.indexOf('說出落葉變成養分的三步') < text.indexOf('數腳，說出蜘蛛為什麼不是昆蟲'));
-  assert.ok(text.includes(await page.evaluate(() => window.FIRST_TIME.c05.home)));
+  assert.ok(text.includes(await page.evaluate(() => window.DETECTIVE.c05.home + '\n參考答案：' + window.DETECTIVE.c05.homeAnswer.join(''))));
   await page.locator('[name=p5][value=""]').check({force: true});
   assert.ok(!(await page.inputValue('#message')).includes('提醒一下'));
   await page.locator('[name=p1][value=""]').check({force: true});
   assert.equal(await page.inputValue('#message'), '');
+});
+
+test('蟲蟲偵探：排順序的每一步、分組的每張卡，點錯都有自己的線索', async t => {
+  const browser = await chromium.launch({executablePath: process.env.CHROME_PATH});
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.goto(new URL('../dist/review.html', import.meta.url).href);
+  const tasks = await page.evaluate(() => Object.values(window.DETECTIVE).flatMap(lesson => lesson.tasks));
+  for (const task of tasks) {
+    if (task.type === 'order') assert.equal(new Set(task.clues).size, task.items.length - 1, task.ask);
+    if (task.type === 'sort') for (const card of task.items) assert.ok(card[3] || task.no, card[0]);
+  }
+  assert.ok(await page.evaluate(() => window.DETECTIVE.c07.homeAnswer.join('').includes('香蕉')));
 });

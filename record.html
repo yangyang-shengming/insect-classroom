@@ -46,7 +46,7 @@
 </main>
 <footer class="footer"><div><span>國王才藝</span><span>昆蟲教學手冊</span></div><a href="materials.html#courses">回到課程總覽</a></footer>
 <script src="lesson-plans.js"></script>
-<script src="first-time.js"></script>
+<script src="review.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const list = Object.values(window.LESSON_PLANS).map(({can}, i) => [i + 1, can]);
@@ -54,11 +54,12 @@ const letterTo = (marks) => {
   const pick = kind => list.filter(([no]) => marks[no] === kind);
   const yes = pick('yes'), help = pick('help');
   if (!yes.length && !help.length) return '';
+  const {home, homeAnswer} = Object.values(window.DETECTIVE)[(help[0] || list.at(-1))[0] - 1];
   const lines = rows => rows.map(([, can]) => '・' + can).join('\n');
   return ['您好，跟您分享孩子在昆蟲探險課的學習。',
     yes.length && '現在自己做得到：\n' + lines(yes),
     help.length && '提醒一下就做得到：\n' + lines(help),
-    '回家可以一起玩：' + Object.values(window.FIRST_TIME)[(help[0] || list.at(-1))[0] - 1].home].filter(Boolean).join('\n\n');
+    '回家可以一起玩：' + home + (homeAnswer ? '\n參考答案：' + homeAnswer.join('') : '')].filter(Boolean).join('\n\n');
 };
 const size = 20;
 const sheet = rows => `<article class="rc-sheet"><header><h2>昆蟲探險課　全班學習紀錄</h2><p>班級＿＿＿＿＿＿　老師＿＿＿＿＿＿　開始日期＿＿＿＿＿</p></header>
