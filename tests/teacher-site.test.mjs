@@ -707,6 +707,7 @@ test('上課中斷網：提醒老師還能用什麼，課照樣往下走，連�
   t.after(() => browser.close());
   const context = await browser.newContext(), page = await context.newPage();
   await page.goto(new URL('../dist/class.html#c03', import.meta.url).href);
+  assert.match(await page.locator('.cl-two-screens').innerText(), /這一頁給老師自己看[\s\S]*只有一台時/);
   await page.click('#begin');
   assert.equal(await page.locator('#offline').innerText(), '');
   await context.setOffline(true);
