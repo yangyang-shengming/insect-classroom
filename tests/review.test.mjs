@@ -68,6 +68,10 @@ test('a child can finish all eight cases on a phone, including after a wrong ans
     await page.locator(`a[href="#${id}"]`).click();
     for (const task of c.tasks) {
       assert.equal(await page.locator('.ask h2').innerText(), task.ask);
+      // The zhuyin sits beside hard characters without changing the words themselves.
+      for (const [z, size] of await page.locator('.zy').evaluateAll(list => list.map(x => [x.dataset.z, parseFloat(getComputedStyle(x, '::after').fontSize)]))) {
+        assert.match(z, /^[\u3105-\u3129]{1,3}$/); assert.ok(size >= 9, task.ask);
+      }
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), task.ask);
       await solve[task.type](task);
       await page.locator('.next').click();

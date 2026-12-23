@@ -3,6 +3,9 @@
   const cases = window.DETECTIVE, lessons = window.TEACHER_DATA.lessons;
   const key = 'insect-detective:v1', main = document.querySelector('#main'), all = document.querySelector('#all');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  // 難字旁邊的注音。只標小一小二可能還不會的字，字本身的文字不變，朗讀和搜尋都不受影響。
+  const sounds = Object.fromEntries('鼠ㄕㄨˇ 婦ㄈㄨˋ 觸ㄔㄨˋ 菌ㄐㄩㄣˋ 壤ㄖㄤˇ 蟋ㄒㄧ 蟀ㄕㄨㄞˋ 蟬ㄔㄢˊ 蚊ㄨㄣˊ 摩ㄇㄛˊ 擦ㄘㄚ 翅ㄔˋ 膀ㄅㄤˇ 巢ㄔㄠˊ 蜂ㄈㄥ 雄ㄒㄩㄥˊ 幼ㄧㄡˋ 衛ㄨㄟˋ 獨ㄉㄨˊ 仙ㄒㄧㄢ 盔ㄎㄨㄟ 鞘ㄑㄧㄠˋ 蛹ㄩㄥˇ 鍬ㄑㄧㄠ 顎ㄜˋ 蠍ㄒㄧㄝ 蝦ㄒㄧㄚ 蟹ㄒㄧㄝˋ 蜈ㄨˊ 蚣ㄍㄨㄥ 蜘ㄓ 蛛ㄓㄨ 肢ㄓ 籤ㄑㄧㄢ 誠ㄔㄥˊ 潮ㄔㄠˊ 稻ㄉㄠˋ 棉ㄇㄧㄢˊ 蠶ㄘㄢˊ 蜜ㄇㄧˋ 脩ㄒㄧㄡ 螳ㄊㄤˊ 螂ㄌㄤˊ 蛾ㄜˊ 獵ㄌㄧㄝˋ 餵ㄨㄟˋ 殼ㄎㄜˊ 蘋ㄆㄧㄥˊ'.split(' ').map(x => [x[0], x.slice(1).match(/^([^ˊˇˋ]+)([ˊˇˋ]?)$/).slice(1)]));
+  const zh = s => esc(s).replace(/[\u4e00-\u9fff]/g, c => sounds[c] ? `<span class="zy" data-z="${sounds[c][0]}" data-t="${sounds[c][1]}">${c}</span>` : c);
   const names = { a01: '鼠婦', a02: '蟋蟀', a03: '蟋蟀', a04: '獨角仙', a05: '蠍子', a06: '馬陸', a09: '葉脩', a10: '螳螂' };
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem(key)) || {}; } catch { /* 這次玩的結果仍會顯示在畫面上。 */ }
@@ -77,19 +80,19 @@
       const t = c.tasks[step];
       let slips = 0;
       main.innerHTML = `<div class="steps" role="img" aria-label="第 ${step + 1} 個任務，共 ${c.tasks.length} 個">${c.tasks.map((_, i) => `<i class="${i < step ? 'past' : i === step ? 'on' : ''}"></i>`).join('')}</div>
-        <div class="ask"><h2 tabindex="-1">${esc(t.ask)}</h2>${'speechSynthesis' in window ? `<button type="button" class="read" aria-label="唸題目給我聽">${speaker}</button>` : ''}</div>
+        <div class="ask"><h2 tabindex="-1">${zh(t.ask)}</h2>${'speechSynthesis' in window ? `<button type="button" class="read" aria-label="唸題目給我聽">${speaker}</button>` : ''}</div>
         <div class="stage"></div><p class="say" role="status"></p><div class="after"></div>`;
       const stage = main.querySelector('.stage'), line = main.querySelector('.say');
       main.querySelector('.read')?.addEventListener('click', () => speak(line.classList.contains('no') ? line.textContent : t.ask + '。' + [...stage.querySelectorAll('.choice, .card strong')].map(x => x.textContent.trim()).join('。')));
       const wrong = (button, hint = t.no) => {
-        slips++; line.className = 'say no'; line.textContent = hint || '再想想看，下一步是什麼？';
+        slips++; line.className = 'say no'; line.innerHTML = zh(hint || '再想想看，下一步是什麼？');
         button.classList.remove('nope'); void button.offsetWidth; button.classList.add('nope');
       };
       const solve = () => {
         quiet();
         if (!slips) clean++;
         stage.querySelectorAll('button:not(.play)').forEach(b => { b.disabled = true; });
-        line.className = 'say yes'; line.textContent = t.yes;
+        line.className = 'say yes'; line.innerHTML = zh(t.yes);
         const last = step === c.tasks.length - 1;
         main.querySelector('.after').innerHTML = `<button type="button" class="next">${last ? '蓋章破案' : '下一個任務'}</button>`;
         const next = main.querySelector('.next');
@@ -113,8 +116,8 @@
       main.innerHTML = `<section class="finish"><div class="stamp" aria-hidden="true">${stamp(c.stamp)}</div>
         <h1 tabindex="-1">${again ? esc(c.name) : '破案了！'}</h1><p class="marks">${marks}</p>
         ${kept ? '' : '<p class="lead">這個瀏覽器沒辦法記住偵探章，可以先截圖留念。</p>'}</section>
-        <section class="panel dare"><h2>考考你的家人</h2><p>${esc(c.dare[0])}</p><details><summary>偷看答案</summary><p>${esc(c.dare[1])}</p></details></section>
-        <section class="panel"><h2>偵探的下一個任務</h2><p>${esc(c.home)}</p></section>
+        <section class="panel dare"><h2>考考你的家人</h2><p>${zh(c.dare[0])}</p><details><summary>偷看答案</summary><p>${zh(c.dare[1])}</p></details></section>
+        <section class="panel"><h2>偵探的下一個任務</h2><p>${zh(c.home)}</p></section>
         <section class="panel grown"><h2>給爸爸媽媽</h2><p>孩子解開的三件事：</p><ul class="learned">${c.learned.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="q">可以這樣問：「${esc(c.parent[1])}」</p></section>
         <div style="margin-top:20px"><a class="next" href="#">${next ? '看我的偵探章' : '八個案子全部破完！'}</a><button type="button" class="next second">再玩一次</button></div>`;
       main.querySelector('.second').onclick = () => { step = 0; clean = 0; task(); };
@@ -133,7 +136,7 @@
   function order(t, stage, { wrong, solve, line }) {
     let next = 0, mix = shuffle(t.items);
     if (mix.every((x, i) => x === t.items[i])) mix.reverse();
-    stage.innerHTML = `<div class="choices">${mix.map(x => `<button type="button" class="choice">${esc(x)}</button>`).join('')}</div>`;
+    stage.innerHTML = `<div class="choices">${mix.map(x => `<button type="button" class="choice">${zh(x)}</button>`).join('')}</div>`;
     stage.querySelectorAll('.choice').forEach((b, i) => {
       b.onclick = () => {
         if (mix[i] !== t.items[next]) return wrong(b, next ? '「' + t.items[next - 1] + '」之後，會先發生什麼？' : '再想想看，最先發生的是哪一個？');
@@ -147,15 +150,15 @@
     const draw = () => {
       const [name, , image] = pile[at];
       stage.querySelector('.card').className = 'card' + (image ? '' : ' plain');
-      stage.querySelector('.card').innerHTML = (image ? `<img src="images/${image}.webp" alt="">` : '') + `<strong>${esc(name)}</strong>`;
+      stage.querySelector('.card').innerHTML = (image ? `<img src="images/${image}.webp" alt="">` : '') + `<strong>${zh(name)}</strong>`;
       stage.querySelector('.left').textContent = '第 ' + (at + 1) + ' 張，共 ' + pile.length + ' 張';
     };
-    stage.innerHTML = `<div class="card" aria-live="polite"></div><p class="left"></p><div class="bins${t.bins.length === 3 ? ' three' : ''}">${t.bins.map(x => `<button type="button" class="choice">${esc(x)}</button>`).join('')}</div>`;
+    stage.innerHTML = `<div class="card" aria-live="polite"></div><p class="left"></p><div class="bins${t.bins.length === 3 ? ' three' : ''}">${t.bins.map(x => `<button type="button" class="choice">${zh(x)}</button>`).join('')}</div>`;
     draw();
     stage.querySelectorAll('.choice').forEach((b, i) => {
       b.onclick = () => {
         if (pile[at][1] !== i) return wrong(b, pile[at][3]);
-        line.className = 'say yes'; line.textContent = pile[at][0] + '，答對了！';
+        line.className = 'say yes'; line.innerHTML = zh(pile[at][0] + '，答對了！');
         if (++at === pile.length) return solve();
         draw();
       };
@@ -164,7 +167,7 @@
   function pick(t, stage, { wrong, solve, line }) {
     const options = shuffle(t.options); let left = options.filter(o => o[1]).length;
     stage.innerHTML = (t.label ? `<dl class="label">${t.label.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}<div><dt>？</dt><dd><span class="gap"></span></dd></div></dl>` : '')
-      + `<div class="choices">${options.map(([x]) => `<button type="button" class="choice">${esc(x)}</button>`).join('')}</div>`;
+      + `<div class="choices">${options.map(([x]) => `<button type="button" class="choice">${zh(x)}</button>`).join('')}</div>`;
     stage.querySelectorAll('.choice').forEach((b, i) => {
       b.onclick = () => {
         if (!options[i][1]) return wrong(b);
@@ -175,13 +178,13 @@
   }
   function sound(t, stage, { wrong, solve, line }) {
     const list = shuffle(t.sounds); let at = 0;
-    stage.innerHTML = `<button type="button" class="play">${speaker}<span>播放第 1 種聲音</span></button><div class="choices">${t.sounds.map(([, name]) => `<button type="button" class="choice" disabled>${name}</button>`).join('')}</div>`;
+    stage.innerHTML = `<button type="button" class="play">${speaker}<span>播放第 1 種聲音</span></button><div class="choices">${t.sounds.map(([, name]) => `<button type="button" class="choice" disabled>${zh(name)}</button>`).join('')}</div>`;
     const button = stage.querySelector('.play'), answers = [...stage.querySelectorAll('.choice')];
     button.onclick = () => { play(list[at][0]); answers.forEach(b => { b.disabled = false; }); };
     answers.forEach((b, i) => {
       b.onclick = () => {
         if (t.sounds[i] !== list[at]) return wrong(b);
-        line.className = 'say yes'; line.textContent = '答對了，是' + list[at][1] + '！';
+        line.className = 'say yes'; line.innerHTML = zh('答對了，是' + list[at][1] + '！');
         if (++at === list.length) { button.hidden = true; return solve(); }
         quiet(); button.querySelector('span').textContent = '播放第 ' + (at + 1) + ' 種聲音';
         answers.forEach(x => { x.disabled = true; }); button.focus();
