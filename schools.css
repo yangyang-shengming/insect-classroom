@@ -223,3 +223,5 @@
   .school-inquiry { border-top: 1px solid var(--rule); gap: 8mm; padding-block: 3mm 0; } .school-inquiry h2 { font-size: 14pt; }
   .inquiry-action .button { display: inline; padding: 0; border: 0; background: none; color: var(--deep); font-weight: 700; } .inquiry-action .button::after { content: "\A" attr(href); white-space: pre; font-weight: 400; } .inquiry-action span { display: none; }
 }
+
+.room-note a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
