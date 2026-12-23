@@ -76,6 +76,7 @@ test('teacher home, lesson links, projection, 3D assembly and teaching timeline'
     const links = await page.locator('#lessonInfo .lesson-actions a').evaluateAll(items => items.map(a => a.href));
     const material = home + 'materials.html#';
     assert.deepEqual(links, [
+      home + 'first-time.html#c' + id,
       material + (number === 1 ? 'c01/reference' : 'c' + id),
       material + (number === 1 ? 'c01/knowledge' : 'knowledge/c' + id) + '/project/1'
     ]);
@@ -131,6 +132,20 @@ test('teacher home, lesson links, projection, 3D assembly and teaching timeline'
         }
       }
     }
+  });
+  await t.test('every lesson has a complete first-time sheet that fits one printed page', async () => {
+    const pdfPages = async () => ((await page.pdf({ format: 'A4', preferCSSPageSize: true })).toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
+    for (let number = 1; number <= 8; number++) {
+      await page.goto(home + 'first-time.html#c0' + number);
+      await page.locator('#tabs [aria-current]', { hasText: String(number) }).waitFor();
+      assert.equal(await page.locator('.ft-know li').count(), 3);
+      assert.equal(await page.locator('.ft-ask dt').count(), 3);
+      assert.doesNotMatch(await page.locator('#sheet').innerText(), /undefined/);
+      assert.equal(await pdfPages(), 1, 'lesson ' + number);
+    }
+    await page.goto(home + 'materials.html#c03');
+    await page.locator('a[href="first-time.html#c03"]').click();
+    assert.match(await page.locator('h1').innerText(), /社會性昆蟲/);
   });
   await t.test('observation guide and its printable PDF are available with the classroom materials', async () => {
     for (const entry of [home, home + 'materials.html#animals', home + 'materials.html#c01/animals']) {

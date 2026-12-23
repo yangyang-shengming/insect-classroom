@@ -669,7 +669,7 @@ body[data-view="workshop"] .kit .board::after{background:linear-gradient(#9a6332
   <div class="wrap">
     <div class="mast-line"><div class="eyebrow">昆蟲探險課・教師備課專用</div><a href="schools.html">補習班選課</a></div>
     <h1>備課昆蟲架</h1>
-    <p>第一次帶課？先看帶課時間表。暖身後進工坊完成作品，再開知識簡報，最後選當天的生物帶觀察。</p>
+    <p>第一次帶課？先看該堂的「第一次教」小抄，五分鐘就知道要講什麼。暖身後進工坊完成作品，再開知識簡報，最後選當天的生物帶觀察。</p>
     <div class="toolbar">
       <button class="uvbtn" id="uvbtn" aria-pressed="false">關燈・打開紫外燈</button>
       <button class="helpbtn" id="helpbtn"><span class="q">?</span>使用說明</button>
@@ -687,7 +687,7 @@ body[data-view="workshop"] .kit .board::after{background:linear-gradient(#9a6332
   </div>
 </header>
 <div class="lessonbar">
-  <div class="lesson-heading"><h2>這堂要上哪一課？</h2><nav class="lesson-links" aria-label="備課教材"><a href="lesson-timeline.html">帶課時間表</a><a href="materials.html#knowledge">八堂知識簡報</a><a href="materials.html#c01/station">清道夫知識補給站</a></nav></div>
+  <div class="lesson-heading"><h2>這堂要上哪一課？</h2><nav class="lesson-links" aria-label="備課教材"><a href="first-time.html">第一次教</a><a href="lesson-timeline.html">帶課時間表</a><a href="materials.html#knowledge">八堂知識簡報</a><a href="materials.html#c01/station">清道夫知識補給站</a></nav></div>
   <div class="chips" id="lessonChips"></div>
   <div class="lessoninfo" id="lessonInfo"></div>
   <div class="filters" id="filters"><span class="lab">快速篩選：</span></div>
@@ -1438,7 +1438,7 @@ function applyHighlight(){
     ok=sp=>L.ids.includes(sp.id);
     info.classList.add('show');
     info.innerHTML=`<p><strong>${L.no}｜${L.t}</strong>　${L.theme}</p>
-      <div class="lesson-actions"><a href="materials.html#${course==='c01' ? 'c01/reference' : course}">本堂教案</a><a class="project" href="materials.html#${slides}/project/1">投影知識簡報</a></div>
+      <div class="lesson-actions"><a href="first-time.html#${course}">第一次教這堂</a><a href="materials.html#${course==='c01' ? 'c01/reference' : course}">本堂教案</a><a class="project" href="materials.html#${slides}/project/1">投影知識簡報</a></div>
       <p>可搭配觀察的生物有${L.ids.map(id=>byId(id).name).join('、')}。點選今天拿到的生物。架上找不到時，可用<a href="materials.html#animals">其他活體與圖卡教材</a>。</p>
       ${L.note?`<p>${L.note}</p>`:''}`;
   } else {
@@ -1934,13 +1934,13 @@ function ensureModal(tab){
 }
 const TOUR=[
   {center:true, hero:true, title:'歡迎來到備課昆蟲架',
-   text:'首頁的「帶課時間表」可以選課長、年級和人數。這裡帶你認識手作工坊、知識簡報和活體圖鑑。',
+   text:'沒教過昆蟲也沒關係，先看「第一次教」小抄。「帶課時間表」可以選課長、年級和人數。這裡帶你認識手作工坊、知識簡報和活體圖鑑。',
    before:()=>{ensureHome();}},
   {sel:'#lessonChips', title:'先選這堂要上的課',
    text:'點一個課名，就能開啟教案或直接投影。木櫃會照亮能搭配的生物，今天拿到其他生物也可以點。',
    before:()=>{ensureHome(); curLesson='04'; curFilter='all'; applyHighlight();}},
   {sel:'#lessonInfo .lesson-actions', title:'備課看教案，上課開投影',
-   text:'「本堂教案」有老師的帶課內容；「投影知識簡報」直接從第一張開始。臨時多出三到五分鐘，清道夫知識補給站還有一題「觀察還是猜想？」。',
+   text:'「第一次教這堂」五分鐘看完重點和開場白；「本堂教案」有老師的帶課內容；「投影知識簡報」直接從第一張開始。臨時多出三到五分鐘，清道夫知識補給站還有一題「觀察還是猜想？」。',
    before:()=>{ensureHome(); curLesson='04'; curFilter='all'; applyHighlight();}},
   {sel:'#filters', title:'也可以快速篩選',
    text:'想找「不是昆蟲」「台灣本土」或「可以上手」的？點這一排就能一次篩出來。',

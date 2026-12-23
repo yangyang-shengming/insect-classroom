@@ -92,7 +92,7 @@
     return `<div class="page course-page motion"><a href="#courses" class="back">課程總覽</a>
       <header class="course-head"><div><span class="lesson-no">第 ${num(lesson.no)} 堂</span><h1>${escape(lesson.title)}</h1>
       <p>${escape(lesson.summary)}</p><div class="buttons">${button(lesson.id==='c01'?'#c01/knowledge':'#knowledge/'+lesson.id,'知識簡報','solid')}${button('#animals','昆蟲互動','light')}${button('#bricks','積木組裝','light')}</div>
-      <div class="buttons">${button(slideLink(lesson),'開啟課堂投影','light')}<button type="button" class="button light" data-action="print">列印備課講義</button></div></div>
+      <div class="buttons">${button('first-time.html#'+lesson.id,'第一次教這堂？看小抄','light')}${button(slideLink(lesson),'開啟課堂投影','light')}<button type="button" class="button light" data-action="print">列印備課講義</button></div></div>
       ${image(lesson.image, lesson.title + '課程封面', 'cover')}</header>
       <div class="lesson-layout"><nav class="lesson-nav" aria-label="課堂內容"><b>本堂內容</b>${menu}</nav>
       <div class="lesson-main"><div class="goal"><h2>教學目標</h2><p>${escape(lesson.goal)}</p></div>
