@@ -46,7 +46,7 @@
 @media (max-width:760px){.cl-two,.cl-body{grid-template-columns:minmax(0,1fr)}.cl-steps button{font-size:.82rem;line-height:1.3}.cl-say{padding:16px 20px 20px}.cl-foot button{padding:8px 16px}.cl-foot .cl-big{flex:1}.cl-body{gap:18px}.cl-steps{margin-bottom:14px}}
 /* 手機打橫：標題、倒數和下課排成一列，把高度留給「照著唸」。 */
 @media (max-height:480px) and (min-width:560px){
-.top{display:none}.cl{padding-top:8px}#view:has(.cl-now){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:center}#view:has(.cl-now)>*{grid-column:1/-1}
+.top{display:none}.cl{padding-top:8px}.cl-off{margin:0 0 4px;padding:5px 14px;font-size:.9rem;line-height:1.45}#view:has(.cl-now){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:center}#view:has(.cl-now)>*{grid-column:1/-1}
 #view>.cl-now{grid-column:1;grid-row:1;align-items:center;flex-wrap:nowrap}#view>.cl-now h1{font-size:1.5rem}#view>.cl-now~*{margin-top:0}#view>.cl-bar:has(~.cl-now){grid-column:2;grid-row:1}.cl-bar:has(~.cl-now) p{display:none}
 .cl-clock b{font-size:2.1rem}.cl-clock small{display:none}.over .cl-clock small{display:block}.cl-steps{margin:4px 0 8px}.cl-steps button{min-height:34px;font-size:.85rem}.cl-steps i{height:5px;margin-bottom:3px}
 .cl-body{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:14px 24px}.cl-say{padding:12px 18px 14px}.cl-say p{margin-top:4px;font-size:1.15rem;line-height:1.6}
