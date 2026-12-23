@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f3ea">
+<meta name="description" content="填孩子人數，八堂昆蟲課要備幾份材料、印幾張紙、什麼時候做，一次算好，印成一張 A4。">
+<title>開課準備｜備課昆蟲架</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.pp{padding-bottom:64px}.pp h1{margin-top:30px}.pp-lead{margin-top:8px;font-size:1.12rem;line-height:1.75}
+.pp-num{display:inline-flex;align-items:center;gap:12px;margin-top:20px;font-size:1.2rem;font-weight:700}.pp-num input{width:5.2em;min-height:54px;padding:6px 12px;border:2px solid var(--leaf);border-radius:var(--radius-s);background:#fff;color:inherit;font:inherit;font-size:1.35rem;text-align:center}
+.pp section{margin-top:clamp(32px,5vw,52px)}.pp h2{font-size:clamp(1.3rem,3vw,1.7rem);line-height:1.4}
+.pp ul{margin:8px 0 0;padding:0;list-style:none}.pp li label,.pp td label{display:flex;gap:11px;align-items:flex-start;padding:9px 0;line-height:1.6;cursor:pointer}
+.pp input[type=checkbox]{flex:none;width:23px;height:23px;margin:2px 0 0;accent-color:var(--leaf)}.pp input:checked+span{color:var(--quiet);text-decoration:line-through}
+.pp-when{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 36px;margin-top:14px}.pp-when h3{font-size:1.1rem;padding-bottom:8px;border-bottom:2px solid var(--leaf)}
+.pp table{width:100%;margin-top:14px;border-collapse:collapse}.pp th,.pp td{padding:4px 16px 4px 0;border-top:1px solid var(--rule);text-align:left;vertical-align:top;line-height:1.6}.pp thead th{border:0;color:var(--quiet);font-weight:700}
+.pp tbody th{padding-top:13px;font-weight:700;width:11em}.pp tbody th small{display:block;color:var(--quiet);font-weight:400}.pp td b{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--leaf)}
+.pp-print td:last-child{text-align:right;white-space:nowrap;padding:13px 0 0;font-weight:700;font-variant-numeric:tabular-nums}.pp-print tfoot td{font-weight:700;padding-top:12px}.pp-note{margin-top:14px;line-height:1.75;color:var(--quiet)}
+.pp a:not(.brand){color:var(--leaf);text-underline-offset:3px;font-weight:700}
+.pp-tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.pp-tools>*{display:inline-flex;align-items:center;min-height:46px;padding:9px 22px;border:1px solid var(--leaf);border-radius:99px;background:var(--card);color:var(--leaf);font-weight:700;text-decoration:none}.pp-tools .solid{background:var(--leaf);color:#fff}
+@media (min-width:761px),print{.pp-kit td label{display:inline-flex;margin-right:26px}}
+@media screen and (max-width:760px){.pp-when{grid-template-columns:minmax(0,1fr)}.pp-kit thead{display:none}.pp-kit tr{display:block;border-top:1px solid var(--rule);padding:12px 0}.pp-kit th,.pp-kit td{display:block;width:auto!important;padding:0!important;border:0}}
+@media print{@page{size:A4;margin:10mm 12mm}html:root,body{background:#fff;color:#000;font-size:9.6pt}.top,.footer,.skip,.pp-tools{display:none!important}
+ .pp{width:auto;max-width:none;margin:0;padding:0}.pp h1{margin:0;font-size:18pt;line-height:1.3}.pp-lead{display:none}.pp-num{margin:0;font-size:11pt}.pp-num input{width:2.6em;min-height:0;padding:0;border:0;border-bottom:1px solid #000;border-radius:0;outline:0;appearance:textfield;font-size:12pt}.pp-num input::-webkit-inner-spin-button{appearance:none}
+ .pp section{margin-top:4mm}.pp h2{font-size:12.5pt}.pp-when{gap:0 7mm;margin-top:1.5mm}.pp-when h3{font-size:10.4pt;padding-bottom:1mm;border-color:#000}.pp ul{margin-top:.5mm}.pp li label,.pp td label{gap:2mm;padding:.8mm 0;line-height:1.4}
+ .pp input[type=checkbox]{appearance:none;width:3.4mm;height:3.4mm;margin-top:.5mm;border:1px solid #000}.pp input:checked{background:#000}.pp input:checked+span{color:#000;text-decoration:none}
+ .pp table{margin-top:1mm}.pp th,.pp td{padding:.4mm 4mm .4mm 0;line-height:1.4;border-color:#aaa}.pp tbody th{padding-top:1.2mm;width:42mm}.pp tbody th small{display:none}.pp td b,.pp a:not(.brand){color:#000;text-decoration:none}.pp a:not(.brand){font-weight:400}.pp-print td:last-child{padding-top:1.2mm}.pp-note{margin-top:2mm;color:#000}}
+</style>
+</head>
+<body>
+<script src="back-to-class.js"></script>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="top"><div class="top-inner">
+  <a class="brand" href="./index.html" aria-label="備課昆蟲架首頁"><span class="brand-mark" aria-hidden="true"><i></i></span><span>國王才藝<span class="brand-sub">備課昆蟲架</span></span></a>
+  <nav class="main-nav" aria-label="主要選單"><a href="materials.html#courses">八堂教案</a><a href="first-time.html">第一次教</a><a href="materials.html#guide">教師通識</a></nav>
+</div></header>
+<main class="page pp" id="main" tabindex="-1">
+  <h1>開課準備</h1>
+  <p class="pp-lead">八堂課要備的東西，一次算好。勾過的會記在這台裝置，也可以印成一張 A4 貼在材料箱上。</p>
+  <label class="pp-num">班上有 <input type="number" id="kids" min="1" max="60" inputmode="numeric" value="12"> 個孩子</label>
+  <section><h2>什麼時候做</h2><div class="pp-when" id="when"></div></section>
+  <section><h2>八堂課的材料</h2><table class="pp-kit"><thead><tr><th>哪一堂</th><th>每個孩子一份</th><th>全班一份</th></tr></thead><tbody id="kit"></tbody></table>
+    <p class="pp-note">活的動物到不了，每一堂的<a href="first-time.html">小抄</a>都寫了用哪一張圖代替。</p></section>
+  <section class="pp-print"><h2>一次印好</h2><table><tbody id="paper"></tbody><tfoot><tr><td>全部</td><td id="sheets"></td></tr></tfoot></table></section>
+  <div class="pp-tools"><button type="button" class="solid" id="print">列印一張 A4</button><button type="button" id="clear">清掉打勾，換下一期</button><a href="class.html">一鍵上課</a></div>
+  <noscript>請開啟 JavaScript，才能算出數量。</noscript>
+</main>
+<footer class="footer"><div><span>國王才藝</span><span>昆蟲教學手冊</span></div><a href="materials.html#courses">回到課程總覽</a></footer>
+<script src="lessons.js"></script>
+<script src="first-time.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id), notes = window.FIRST_TIME;
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem('insect-prep')) || {}; } catch { /* 第一次用 */ }
+  const done = new Set(Array.isArray(saved.done) ? saved.done : []);
+  const keep = () => { try { localStorage.setItem('insect-prep', JSON.stringify({kids: $('kids').value, done: [...done]})); } catch { /* 存不了也能印 */ } };
+  const box = (id, html) => `<label><input type="checkbox" data-id="${id}"${done.has(id) ? ' checked' : ''}><span>${html}</span></label>`;
+  const when = [
+    ['開課前一週', ['清點八堂的材料包，每一種多備一份', '下面的紙一次印好', '確認活的動物哪幾堂能到，到不了就先開好圖卡', '確認教室有投影、喇叭和洗手的地方', '問家長孩子有沒有過敏']],
+    ['每次上課前一天', ['看那一堂的五分鐘小抄', '作品自己先拼一次', '試開投影，有聲音就試播']],
+    ['孩子進教室前', ['零件照人數分好，放在盤子裡', '觀察盒蓋好，放在不會晃、曬不到太陽的桌上', '講桌留一張小抄']]
+  ];
+  // 「每人」開頭的和作品，都是一個孩子一份；其他全班共用一份。
+  const each = ([, how], i) => i === 2 || how.startsWith('每人');
+  function draw() {
+    const kids = Math.min(60, Math.max(1, Math.round(Number($('kids').value)) || 12));
+    const cards = Math.ceil(Math.max(1, Math.round(kids / 3)) / 2);
+    $('when').innerHTML = when.map(([title, items], i) => `<div><h3>${title}</h3><ul>${items.map((text, k) => `<li>${box('w' + i + k, text)}</li>`).join('')}</ul></div>`).join('');
+    $('kit').innerHTML = window.TEACHER_DATA.lessons.map(lesson => {
+      const things = notes[lesson.id].bring.map((item, i) => [each(item, i), box(lesson.id + i, item[0] + (each(item, i) ? ` <b>${kids} 份</b>` : ''))]);
+      return `<tr><th scope="row">${lesson.no}　${lesson.title}</th>${[true, false].map(kind => `<td>${things.filter(x => x[0] === kind).map(x => x[1]).join('')}</td>`).join('')}</tr>`;
+    }).join('');
+    const paper = [
+      ['p0', '<a href="worksheet.html">學習單</a>　每人八張，一堂一張', kids * 8],
+      ['p1', `<a href="cards.html">動物圖卡</a>　兩組共用一份，一份兩張，共 ${cards} 份`, cards * 2],
+      ['p2', '<a href="take-home.html">聯絡簿小卡</a>　一張剪八份，每堂印一次', Math.ceil(kids / 8) * 8],
+      ['p3', '<a href="first-time.html">老師小抄</a>　一堂一張', 8],
+      ['p4', '<a href="lesson-timeline.html">帶課時間表</a>　一堂一張', 8],
+      ['p5', '<a href="moments.html">臨場怎麼說</a>　放在講桌', 1]
+    ];
+    $('paper').innerHTML = paper.map(([id, name, count]) => `<tr><td>${box(id, name)}</td><td>${count} 張</td></tr>`).join('');
+    $('sheets').textContent = paper.reduce((sum, row) => sum + row[2], 0) + ' 張 A4';
+  }
+  if (saved.kids) $('kids').value = saved.kids;
+  $('kids').oninput = () => { draw(); keep(); };
+  $('main').addEventListener('change', event => {
+    const {id} = event.target.dataset;
+    if (!id) return;
+    if (event.target.checked) done.add(id); else done.delete(id);
+    keep();
+  });
+  $('clear').onclick = () => { done.clear(); keep(); draw(); };
+  $('print').onclick = () => print();
+  draw();
+})();
+</script>
+</body>
+</html>

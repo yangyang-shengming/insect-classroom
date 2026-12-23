@@ -564,3 +564,20 @@ test('第 2 到第 8 堂，開場都先回想上一堂，老師看得到答案',
   assert.doesNotMatch(openings[0], /回想上一堂/);
   for (const text of openings.slice(1)) assert.match(text, /回想上一堂：「[^」]+[？。]」答案：[^。]+。/);
 });
+
+test('開課準備：依人數算材料和紙張，印成一張 A4', async t => {
+  const browser = await chromium.launch({executablePath: process.env.CHROME_PATH});
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.goto(new URL('../dist/prep.html', import.meta.url).href);
+  assert.equal(await page.locator('#kit tr').count(), 8);
+  assert.equal(await page.locator('#kit td:nth-child(2) b').count(), 9, '八件作品，加第 6 堂的空白標籤紙');
+  await page.locator('#kids').fill('9');
+  assert.match(await page.locator('#kit').innerText(), /蝸牛積木 9 份/);
+  assert.match(await page.locator('#paper').innerText(), /學習單[^\n]*\s+72 張[\s\S]*聯絡簿小卡[^\n]*\s+16 張/);
+  await page.locator('#kids').fill('60');
+  const pdf = (await page.pdf({preferCSSPageSize: true})).toString('latin1');
+  assert.equal((pdf.match(/\/Type\s*\/Page[^s]/g) || []).length, 1);
+  await page.locator('#kids').fill('');
+  assert.doesNotMatch(await page.locator('#main').innerText(), /NaN|undefined/);
+});
