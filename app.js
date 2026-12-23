@@ -70,7 +70,7 @@
   function lessonPage(lesson) {
     // 教案裡寫的「投影第幾頁」都是這一份的頁碼。
     const knowledgeSlides = (lesson.id==='c01' ? '#c01/knowledge' : '#knowledge/'+lesson.id) + '/project/1';
-    const watchSlide = slideLink(lesson, makeSlides(lesson).findIndex(slide => slide.area==='animals'));
+    const watchSlide = lesson.id==='c01' ? '#c01/animals/photo' : slideLink(lesson, makeSlides(lesson).findIndex(slide => slide.area==='animals'));
     const animals = speciesFor(lesson);
     const names = animals.map(s => s.name).join('、');
     const handling = animals.filter(s => s.handling?.watch).map(s =>

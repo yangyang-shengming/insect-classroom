@@ -137,6 +137,7 @@
     let step = 0, clean = 0;
     const missed = [];
     function task() {
+      quiet(); window.speechSynthesis?.cancel();
       const t = tasks[step];
       let slips = 0;
       main.innerHTML = `<div class="steps" role="img" aria-label="第 ${step + 1} 個任務，共 ${tasks.length} 個">${tasks.map((_, i) => `<i class="${i < step ? 'past' : i === step ? 'on' : ''}"></i>`).join('')}</div>
@@ -167,7 +168,7 @@
     task();
   }
 
-  function startCase(lesson) {
+  function startCase(lesson, again) {
     const c = cases[lesson.id];
     all.hidden = false;
     document.title = c.name + '｜蟲蟲偵探';
@@ -190,10 +191,10 @@
         <section class="panel"><h2>偵探的下一個任務</h2><p>${zh(c.home)}</p></section>
         <section class="panel grown"><h2>給爸爸媽媽</h2><p>孩子解開的三件事：</p><ul class="learned">${c.learned.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="q">可以這樣問：「${esc(c.parent[1])}」</p><p>參考答案：${esc(c.parent[2])}</p>${c.homeAnswer ? `<p>${esc(c.homeAnswer.join(''))}</p>` : ''}</section>
         <div style="margin-top:20px"><a class="next" href="${next ? '#' : '#cert'}">${next ? '看我的偵探章' : '全部破案！領偵探證書'}</a><button type="button" class="next second">再玩一次</button></div>`;
-      main.querySelector('.second').onclick = begin;
+      main.querySelector('.second').onclick = () => { begin(); scrollTo(0, 0); main.querySelector('h2').focus({ preventScroll: true }); };
       scrollTo(0, 0); main.querySelector('h1').focus({ preventScroll: true });
     }
-    if (saved[lesson.id]) return finish(true);
+    if (saved[lesson.id] && !again) return finish(true);
     begin();
     scrollTo(0, 0);
   }
@@ -265,15 +266,30 @@
     const places = []; for (let row = 0; row < 3; row++) for (let col = 0; col < 4; col++) places.push([col * 24.5 + Math.random() * 3, row * 31 + Math.random() * 4]);
     const home = Math.floor(Math.random() * places.length), tones = ['#8dc04a', '#79b13d', '#9acb58', '#6fa637'];
     stage.innerHTML = `<div class="thicket">${places.map(([x, y], i) => `<button type="button" style="left:${x}%;top:${y}%;rotate:${Math.floor(Math.random() * 360)}deg" aria-label="${i === home ? '有腳的葉子' : '葉子'}">${i === home ? `<img src="images/${t.image}.webp" alt="">` : leaf(tones[i % 4])}</button>`).join('')}</div>`;
-    stage.querySelectorAll('button').forEach((b, i) => { b.onclick = () => { if (i !== home) return wrong(b); b.classList.add('right'); solve(); }; });
+    // 葉子的按鈕會互相疊到，用手指點時看離哪一片的中心最近，點到蟲的頭或腳才不會算錯。
+    const buttons = [...stage.querySelectorAll('button')], gap = (b, e) => { const r = b.getBoundingClientRect(); return Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2); };
+    buttons.forEach(b => { b.onclick = event => {
+      const hit = event.detail ? buttons.reduce((a, x) => gap(x, event) < gap(a, event) ? x : a) : b;
+      if (hit !== buttons[home]) return wrong(hit); hit.classList.add('right'); solve();
+    }; });
+  }
+
+  // 老師開場用：只放蟋蟀的叫聲，畫面不寫答案。
+  function cricket() {
+    all.hidden = false;
+    document.title = '聽一聽｜蟲蟲偵探';
+    main.innerHTML = `<div class="ask"><h2 tabindex="-1">閉上眼睛，仔細聽。</h2></div><div class="stage"><button type="button" class="play">${speaker}<span>播放聲音</span></button><p class="quiet-tip">可以重複播放。上課前先按一次，坐在最後面也要聽得到。</p></div>`;
+    main.querySelector('.play').onclick = event => { play('cricket'); event.currentTarget.querySelector('span').textContent = '再播一次'; };
   }
 
   function route(moved) {
     quiet(); window.speechSynthesis?.cancel();
-    const lesson = lessons.find(l => '#' + l.id === location.hash);
+    // #c08/play 直接從第一關開始，破過的案子也一樣，給老師上課用。
+    const [name, mode] = location.hash.slice(1).split('/'), lesson = lessons.find(l => l.id === name);
     if (location.hash === '#cert' && lessons.every(l => saved[l.id])) return certificate();
     if (location.hash === '#recheck' && status(saved, old, today()) === 'ready') return recheck();
-    lesson ? startCase(lesson) : home();
+    if (location.hash === '#cricket') cricket();
+    else lesson ? startCase(lesson, mode === 'play') : home();
     if (moved) { scrollTo(0, 0); main.querySelector('h1, h2').focus({ preventScroll: true }); }
   }
   all.onclick = () => { location.hash = ''; };

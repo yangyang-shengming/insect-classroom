@@ -39,7 +39,7 @@ window.SLIDE_ART = (() => {
   const spider = (x, y, s = 1) => at(x, y, s, `${line('M-16-16l-46-34-18 26M-20-4l-62-10-16 32M-20 8l-56 26-6 36M-14 16l-38 48 4 34M16-16l46-34 18 26M20-4l62-10 16 32M20 8l56 26 6 36M14 16l38 48-4 34', dark, 7)}<ellipse cy="46" rx="34" ry="40" fill="#7a5a3c"/><ellipse cy="-6" rx="25" ry="24" fill="#5b3f28"/><circle cx="-8" cy="-20" r="4" fill="#fff"/><circle cx="8" cy="-20" r="4" fill="#fff"/>`);
   const tree = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="#8d6b4c"/>` + Array.from({ length: Math.floor(w / 34) }, (_, i) => line(`M${x + 20 + i * 34} ${y + 14}q${i % 2 ? 12 : -10} ${h * .3} 0 ${h * .45}t0 ${h * .45}`, '#72543a', 5)).join('');
   const moth = (x, y, s, wing, mark) => at(x, y, s, `<path d="M0-20Q-90-34-104 44-50 60 0 34 50 60 104 44 90-34 0-20Z" fill="${wing}" stroke="${mark}" stroke-width="4"/>${line('M-84 26q30-18 40-44M84 26q-30-18-40-44M-60 40q24-14 34-36M60 40q-24-14-34-36', mark, 5)}<ellipse cy="10" rx="11" ry="38" fill="${mark}"/>${line('M-4-26q-10-18-24-22M4-26q10-18 24-22', mark, 4)}`);
-  const stick = (x, y, s = 1, turn = 0) => at(x, y, s, line('M-120 0L110-6', '#6f7d3b', 13) + line('M-80 0l-26 46M-76 0l-20-46M-20-2l-24 54M-14-3l-20-52M48-4l34 50M52-4l34-46', '#6f7d3b', 6) + line('M112-8l60-22M112-6l64 6', '#6f7d3b', 4) + `<circle cx="116" cy="-7" r="10" fill="#6f7d3b"/><circle cx="120" cy="-10" r="3" fill="#fff"/>`, turn);
+  const stick = (x, y, s = 1, turn = 0) => at(x, y, s, line('M-120 0L110-6', '#6f7d3b', 13) + line('M14-3l-48 50M18-3l-44-48M60-4l-12 54M64-4l-8-52M98-5l32 46M102-5l30-44', '#6f7d3b', 6) + line('M112-8l60-22M112-6l64 6', '#6f7d3b', 4) + `<circle cx="116" cy="-7" r="10" fill="#6f7d3b"/><circle cx="120" cy="-10" r="3" fill="#fff"/>`, turn);
   const tag = (x, y, w, h, rows, size = 26) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#fffdf2" stroke="${brown}" stroke-width="5"/>` + rows.map((r, i) => text(x + 22, y + 26 + size * .5 + (i * (h - 30)) / rows.length + 6, r, size, ink, 'start')).join('');
   const step = (n, x, y) => `<circle cx="${x}" cy="${y}" r="24" fill="${green}"/>` + text(x, y + 10, n, 28, '#fff');
 
@@ -132,7 +132,7 @@ window.SLIDE_ART = (() => {
         art: box(14, 60, 196, 360) + box(222, 60, 196, 360) + box(430, 60, 196, 360)
           + `<g transform="translate(112 190)"><path d="M-62 34Q-44-52 34-58Q28 22-62 34Z" fill="#c9b184" stroke="${brown}" stroke-width="5"/><path d="M62 52Q36-34-36-34Q-22 44 62 52Z" fill="#e2d1a9" stroke="${brown}" stroke-width="5"/>${line('M-26 6l52 22M-18-6l52 22', brown, 3)}</g>` + arrow(76, 290, 40, 290) + arrow(148, 290, 184, 290) + line('M76 290h72', red, 7)
           + `<g transform="translate(320 190)"><ellipse rx="30" ry="66" cy="8" fill="#5f7d4b"/><circle cy="-62" r="25" fill="#456136"/><circle cx="-23" cy="-70" r="9" fill="${red}"/><circle cx="23" cy="-70" r="9" fill="${red}"/>${line('M-24 28h48M-20 48h40', '#456136', 5)}<ellipse cx="-24" cy="4" rx="8" ry="15" fill="${gold}"/><ellipse cx="24" cy="4" rx="8" ry="15" fill="${gold}"/></g>` + wave(346, 196, 1) + wave(294, 196, -1)
-          + `<g transform="translate(528 200)"><g fill="#e3f0f6" stroke="${blue}" stroke-width="4"><ellipse cx="-6" cy="-52" rx="15" ry="52" transform="rotate(-24)"/><ellipse cx="6" cy="-52" rx="15" ry="52" transform="rotate(24)"/></g><ellipse cx="0" cy="14" rx="11" ry="42" fill="${dark}"/><circle cy="-34" r="13" fill="${dark}"/>${line('M0-46v-26M-10 0l-40 22-8 40M10 0l40 22 8 40M-8 22l-30 34M8 22l30 34', dark, 4)}</g>` + line('M456 92q-14 22-8 46M600 92q14 22 8 46', blue, 5)
+          + `<g transform="translate(528 200)"><g fill="#e3f0f6" stroke="${blue}" stroke-width="4"><ellipse cx="-6" cy="-52" rx="15" ry="52" transform="rotate(-24)"/><ellipse cx="6" cy="-52" rx="15" ry="52" transform="rotate(24)"/></g><ellipse cx="0" cy="14" rx="11" ry="42" fill="${dark}"/><circle cy="-34" r="13" fill="${dark}"/>${line('M0-46v-30M-10-14l-44-6-18 24M10-14l44-6 18 24M-10 0l-42 22-8 40M10 0l42 22 8 40M-8 22l-28 26-2 34M8 22l28 26 2 34', dark, 4)}${line('M-5-45q-6-16-24-20M5-45q6-16 24-20M-12-55l-8 4M-19-61l-5 7M-13-56l3-9M-20-62l1-9M12-55l8 4M19-61l5 7M13-56l-3-9M20-62l-1-9', dark, 2.5)}</g>` + line('M456 92q-14 22-8 46M600 92q14 22 8 46', blue, 5)
           + text(112, 360, '磨', 44, red) + text(320, 360, '振', 44, red) + text(528, 360, '拍', 44, red) + text(112, 402, '蟋蟀') + text(320, 402, '蟬') + text(528, 402, '蚊子') },
       { title: '耳朵藏在前腳上', lead: '蟋蟀用前腳聽聲音。公蚊子用毛茸茸的觸角感覺聲音。', act: '指一指你的耳朵，再指一指蟋蟀的耳朵。',
         alt: '蟋蟀的照片，圓圈標出前腳上的耳朵', art: photo('a02', 30, 40, 580, 400) + `<circle cx="529" cy="305" r="36" fill="none" stroke="${red}" stroke-width="7"/>` + text(529, 392, '耳朵', 36, red) },
@@ -147,7 +147,7 @@ window.SLIDE_ART = (() => {
         art: [20, 170, 320].map((y, i) => box(20, y, 600, 134)).join('') + [92, 242, 392].map((y, i) => `<circle cx="72" cy="${y - 5}" r="30" fill="${green}"/>` + text(72, y + 7, i + 1, 34, '#fff')).join('')
           + bee(186, 96, .8) + larva(286, 98, 1.05) + text(468, 100, '一起照顧寶寶', 33)
           + bee(196, 246, .7, { tail: 1.5 }) + bee(300, 250, .55) + text(478, 234, '有的負責生', 31) + text(478, 274, '有的負責做事', 31)
-          + bee(174, 398, .74) + bee(262, 402, .55) + bee(326, 408, .38) + text(488, 400, '好幾代同住', 33) },
+          + bee(196, 398, .62, { tail: 1.5 }) + bee(280, 402, .52) + larva(344, 404, .66) + text(488, 384, '好幾代同住', 33) + text(488, 424, '媽媽、姊姊、寶寶', 26, brown) },
       { title: '蜜蜂一家人', lead: '蜂后生寶寶，工蜂姊妹做事，雄蜂負責當爸爸。', act: '老師說工作，你說是誰做的。',
         alt: '蜂后肚子長，工蜂比較小，雄蜂眼睛大',
         art: box(14, 40, 196, 400) + box(222, 40, 196, 400) + box(430, 40, 196, 400) + bee(122, 190, .82, { tail: 1.5 }) + bee(316, 190, .82) + bee(522, 190, .98, { eye: 1.9 })
@@ -197,7 +197,7 @@ window.SLIDE_ART = (() => {
           + [[14, '蜈蚣', '一節一對', 1], [326, '馬陸', '大多一節兩對', 2]].map(([x, n, d, k]) => box(x, 208, 300, 258) + [0, 1, 2, 3].map(i => { const cx = x + 57 + i * 62; return (k === 1 ? line(`M${cx} 262l-8-30M${cx} 316l-8 34`, dark, 7) : line(`M${cx - 12} 262l-6-28M${cx + 12} 262l-2-28M${cx - 12} 316l-6 30M${cx + 12} 316l-2 30`, dark, 6)) + `<rect x="${cx - 27}" y="256" width="54" height="66" rx="16" fill="${k === 1 ? '#c9773a' : '#6f553f'}" stroke="${dark}" stroke-width="4"/>`; }).join('') + text(x + 150, 394, n, 34) + text(x + 150, 440, d, 28, red)).join('') }
     ],
     c06: [
-      { title: '標本有很多種', lead: '有的用針固定，有的泡在瓶子裡，有的封在透明的樹脂裡。', act: '猜一猜：想看清楚背面，選哪一種比較好？',
+      { title: '標本有很多種', lead: '有的用針固定，有的泡在瓶子裡，有的封在透明的樹脂裡。', act: '四種都看一看，舉手選一種你最想帶回去研究的，說說為什麼。',
         alt: '四種標本：針插乾燥、泡在瓶中、封在樹脂、骨骼',
         art: [[165, 125, '乾燥的'], [475, 125, '泡在瓶子裡'], [165, 355, '封在樹脂裡'], [475, 355, '骨骼']].map(([x, y, n]) => box(x - 145, y - 105, 290, 210) + text(x, y + 88, n, 30)).join('')
           + `<rect x="95" y="138" width="140" height="22" rx="5" fill="#d9c48f"/>` + beetle(165, 92, .42) + line('M174 34v104', '#8d8d8d', 4) + `<circle cx="174" cy="32" r="7" fill="${red}"/>`

@@ -218,3 +218,28 @@ test('隔天回來能玩完一輪重查，祕密留在首頁，偵探章不變',
   assert.equal(await page.evaluate(() => localStorage.getItem('insect-detective:v1')), badges);
   assert.deepEqual(errors, []);
 });
+
+test('老師開場用的連結：一定播蟋蟀，破過的案子也能直接從第一關開始', async t => {
+  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH, channel: process.env.CHROME_PATH ? undefined : 'chrome', headless: true });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 1280, height: 720 } }), url = new URL('review.html', dist).href, errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto(url + '#cricket');
+  assert.doesNotMatch(await page.locator('main').innerText(), /蟋蟀|蟬|蚊子/);
+  await page.locator('.play').click();
+  await page.getByText('再播一次').waitFor();
+  await page.evaluate(() => localStorage.setItem('insect-detective:v1', JSON.stringify({ c08: { clean: 3, date: '2026/1/1' } })));
+  // 相鄰的葉子會疊到葉脩。點牠的頭，每次都要算找到。
+  for (let i = 0; i < 12; i++) {
+    await page.goto('about:blank'); await page.goto(url + '#c08/play');
+    const bug = page.locator('.thicket button').filter({ has: page.locator('img') }), box = await bug.boundingBox();
+    const [size, turn] = await bug.evaluate(e => [e.offsetWidth, parseFloat(e.style.rotate) * Math.PI / 180]), x = .22 * size, y = -.12 * size;
+    await page.mouse.click(box.x + box.width / 2 + x * Math.cos(turn) - y * Math.sin(turn), box.y + box.height / 2 + x * Math.sin(turn) + y * Math.cos(turn));
+    assert.equal(await page.locator('.say.yes').count(), 1, String(i));
+  }
+  await page.goto('about:blank'); await page.goto(url + '#c08/play');
+  const leaf = await page.locator('.thicket button').filter({ hasNot: page.locator('img') }).first().boundingBox();
+  await page.mouse.click(leaf.x + leaf.width / 2, leaf.y + leaf.height / 2);
+  assert.equal(await page.locator('.say.no').count(), 1);
+  assert.deepEqual(errors, []);
+});

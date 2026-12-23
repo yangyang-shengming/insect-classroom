@@ -100,6 +100,8 @@
   document.querySelectorAll('[name=version]').forEach(input => { input.onchange = () => { key = input.value === 'key'; show(); }; });
   $('#print').onclick = () => print();
   addEventListener('hashchange', () => show(true));
+  // 跳到主要內容時留在同一堂。
+  document.querySelector('.skip').onclick = event => { event.preventDefault(); document.querySelector('#main').focus(); };
   show();
 })();
 </script>

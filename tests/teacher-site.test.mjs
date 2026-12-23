@@ -323,7 +323,10 @@ test('teacher home, lesson links, projection, 3D assembly and teaching timeline'
         const wanted = link.split('/').pop();
         await page.locator('.slide-count', { hasText: wanted + (number === 1 ? ' / 5' : ' / 6') }).waitFor();
         assert.equal(await page.locator('.slide-figure').count(), 1, 'lesson ' + number + ' ' + link);
-      } else if (link.startsWith('review')) assert.match(await page.locator('h2').first().innerText(), number === 2 ? /聽一聽/ : /找到牠/);
+      } else if (link.startsWith('review')) {
+        assert.match(await page.locator('h2').first().innerText(), number === 2 ? /仔細聽/ : /找到牠/);
+        if (number === 2) assert.equal(link, 'review.html#cricket');
+      }
       else await page.locator('h1').first().waitFor();
     }
   });
