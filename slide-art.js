@@ -43,7 +43,7 @@ window.SLIDE_ART = (() => {
   const tag = (x, y, w, h, rows, size = 26) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#fffdf2" stroke="${brown}" stroke-width="5"/>` + rows.map((r, i) => text(x + 22, y + 26 + size * .5 + (i * (h - 30)) / rows.length + 6, r, size, ink, 'start')).join('');
   const step = (n, x, y) => `<circle cx="${x}" cy="${y}" r="24" fill="${green}"/>` + text(x, y + 10, n, 28, '#fff');
 
-  // 蟲蟲偵探的小圖，120×120。名字要和 review.js 裡的選項一樣，圖只幫忙看懂字，不透露答案。
+  // 蟲蟲偵探的小圖，120×120。名字要和 review.js 的選項、worksheets.js 的圖名一樣，圖只幫忙看懂字，不透露答案。
   const leafy = (x, y, s = 1, turn = 0, fill = '#8dc04a', vein = '#e4eebb') => at(x, y, s, `<path d="M-46 0Q-16-40 46 0Q-16 40-46 0Z" fill="${fill}" stroke="#5d6b2b" stroke-width="3"/>${line('M-58 0H36M-14 0l14-14M-14 0l14 14', vein, 3)}`, turn);
   const soil = (y = 92) => `<rect x="6" y="${y}" width="108" height="${116 - y}" rx="8" fill="#a87b52"/>`;
   const apple = (x, y, s = 1) => at(x, y, s, `<path d="M0-20C-22-36-42-18-36 10S-12 38 0 30 30 38 36 10 22-36 0-20Z" fill="#d9483b"/>${line('M0-20q-2-14 8-22', brown, 6)}<path d="M8-32q12-14 26-2-12 12-26 2Z" fill="${green}"/>`);
@@ -55,6 +55,7 @@ window.SLIDE_ART = (() => {
     公蟬: at(60, 62, .86, `<ellipse rx="22" ry="44" cy="4" fill="#5f7d4b"/><circle cy="-42" r="19" fill="#456136"/><circle cx="-18" cy="-47" r="7" fill="${red}"/><circle cx="18" cy="-47" r="7" fill="${red}"/><path d="M-10-22Q-54 10-40 62-14 50-6-12Z" fill="#e3f0f6" stroke="${blue}" stroke-width="3" opacity=".92"/><path d="M10-22Q54 10 40 62 14 50 6-12Z" fill="#e3f0f6" stroke="${blue}" stroke-width="3" opacity=".92"/>`),
     蚊子: at(58, 60, .9, `<g fill="#e3f0f6" stroke="${blue}" stroke-width="3"><ellipse cx="-14" cy="-26" rx="9" ry="30" transform="rotate(-44 -14 -26)"/><ellipse cx="6" cy="-30" rx="9" ry="30" transform="rotate(-8 6 -30)"/></g><ellipse cx="-20" cy="12" rx="32" ry="8" fill="#6d6259" transform="rotate(-14 -20 12)"/><circle cx="12" cy="2" r="13" fill="${dark}"/><circle cx="31" cy="4" r="8" fill="${dark}"/>${line('M37 9l22 22M8 12l-8 20-14 22M14 14l4 22-6 20M20 12l14 18 0 24', dark, 3)}`),
     飛行的蜜蜂: bee(54, 74, .68) + line('M6 40h18M2 58h14M8 100h20', blue, 4),
+    蜂后: bee(50, 72, .62, { tail: 1.5 }), 工蜂: bee(54, 74, .66), 雄蜂: bee(54, 74, .76, { eye: 1.9 }),
     產很多很多卵: [[34, 34], [62, 26], [90, 36], [26, 62], [54, 56], [82, 64], [40, 90], [70, 92], [98, 92]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="11" ry="15" fill="#fffdf4" stroke="#b8a77c" stroke-width="3" transform="rotate(12 ${x} ${y})"/>`).join(''),
     採花蜜: flower(60, 48, 1.05) + line('M60 84V116M60 104q22-18 34 0', green, 7),
     餵幼蟲吃東西: larva(54, 68, 1.2) + `<path d="M94 14q-15 21 0 28q15-7 0-28Z" fill="${gold}" stroke="#c98f22" stroke-width="3"/>`,

@@ -80,6 +80,7 @@ test('teacher home, lesson links, projection, 3D assembly and teaching timeline'
       material + (number === 1 ? 'c01/reference' : 'c' + id),
       material + (number === 1 ? 'c01/knowledge' : 'knowledge/c' + id) + '/project/1',
       home + 'review.html#c' + id,
+      home + 'worksheet.html#c' + id,
       home + 'take-home.html#c' + id
     ]);
   }
@@ -244,6 +245,28 @@ test('teacher home, lesson links, projection, 3D assembly and teaching timeline'
       assert.deepEqual(card, { cards: 8, clear: true, url: 'https://yangyang-shengming.github.io/insect-classroom/review.html#' + id });
       const pdf = await page.pdf({ preferCSSPageSize: true });
       assert.equal((pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length, 1, id);
+    }
+  });
+  await t.test('eight worksheets print on one A4 page, and only the key shows answers', async () => {
+    for (let number = 1; number <= 8; number++) {
+      const id = 'c0' + number;
+      await page.goto(home + 'worksheet.html#' + id);
+      await page.locator('#tabs [aria-current]', { hasText: String(number) }).waitFor();
+      const answers = () => page.evaluate(() => document.querySelectorAll('#sheet .key, #sheet .ring, #sheet .links path').length + [...document.querySelectorAll('.pics i')].filter(x => x.textContent).length);
+      await page.check('[value=child]');
+      assert.equal(await answers(), 0, id);
+      for (const version of ['child', 'key']) {
+        await page.check(`[value=${version}]`);
+        assert.equal(await page.locator('#sheet img').evaluateAll(all => all.filter(x => x.complete && !x.naturalWidth).length), 0, id);
+        assert.ok(await page.locator('#sheet').evaluate(x => x.scrollHeight <= x.clientHeight + 1), id + ' ' + version);
+        const pdf = await page.pdf({ preferCSSPageSize: true });
+        assert.equal((pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length, 1, id + ' ' + version);
+      }
+      assert.ok(await answers() > 0, id);
+      const wrong = await page.evaluate(key => window.WORKSHEETS[key].tasks.filter(t => {
+        const list = t.show || t.right; return list && [...list].sort().join() !== [...list.keys()].join() || t.show && t.show.every((x, i) => x === i);
+      }).length, id);
+      assert.equal(wrong, 0, id);
     }
   });
   await t.test('observation guide and its printable PDF are available with the classroom materials', async () => {

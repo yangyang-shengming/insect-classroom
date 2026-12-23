@@ -6,7 +6,7 @@ import { chromium } from 'playwright-core';
 
 const dist = new URL('../dist/', import.meta.url);
 const context = { window: {} };
-for (const file of ['lessons.js', 'review.js', 'slide-art.js']) runInNewContext(await readFile(new URL(file, dist), 'utf8'), context);
+for (const file of ['lessons.js', 'review.js', 'slide-art.js', 'worksheets.js']) runInNewContext(await readFile(new URL(file, dist), 'utf8'), context);
 const { DETECTIVE: cases, TEACHER_DATA: { lessons } } = context.window;
 
 test('every lesson has three solvable tasks, a family question and a note for parents', async () => {
@@ -36,6 +36,13 @@ test('children who cannot read yet get a picture on every card and choice', () =
       if (t.type === 'pick' && id === 'c06') t.options.forEach(([name]) => assert.equal(cards[name], undefined));
     }
     if (cards[c.stamp]) used.add(c.stamp);
+  }
+  for (const w of Object.values(context.window.WORKSHEETS)) {
+    for (const t of w.tasks) {
+      (t.steps ?? []).forEach(name => drawn(name, t.ask));
+      (t.items ?? []).forEach(([name]) => drawn(name, t.ask));
+      (t.pairs ?? []).forEach(([, id]) => /^a\d\d$/.test(id) || drawn(id, t.ask));
+    }
   }
   assert.deepEqual(Object.keys(cards).filter(name => !used.has(name)), []);
 });

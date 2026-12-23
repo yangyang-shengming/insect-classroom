@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f3ea">
+<meta name="description" content="每堂一張 A4 學習單：畫下今天看到的動物，做一個小任務，再帶一個任務回家。附解答版。">
+<title>學習單｜備課昆蟲架</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.ws{padding:26px 0 60px}
+.ws h1{font-size:clamp(1.9rem,5vw,2.8rem)}
+.ws-lead{margin-top:6px;color:var(--quiet)}
+.ws-tabs{display:flex;gap:8px;overflow-x:auto;padding:16px 2px 12px;scrollbar-width:thin}
+.ws-tabs a{flex:none;display:grid;place-items:center;min-width:46px;height:46px;border:1px solid var(--rule-strong);border-radius:12px;background:var(--card);font-weight:700}
+.ws-tabs a[aria-current]{background:var(--deep);border-color:var(--deep);color:#fff}
+.ws-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin:6px 0 20px}
+.ws-tools label{display:inline-flex;align-items:center;gap:8px;min-height:46px;font-weight:700}.ws-tools input{width:20px;height:20px;accent-color:var(--leaf)}
+.ws-tools button{min-height:46px;padding:9px 22px;border:1px solid var(--leaf);border-radius:99px;background:var(--leaf);color:#fff;font-weight:700}
+.ws-scroll{overflow-x:auto}
+.sheet{width:210mm;height:297mm;padding:10mm 12mm 9mm;background:#fff;color:#111;border:1px solid var(--rule);display:flex;flex-direction:column;font:400 11.5pt/1.5 var(--read)}
+.sheet h2{font-size:19pt;line-height:1.25;color:#111}.sheet h3{font-size:12.5pt;line-height:1.45;color:#111}.sheet p{color:inherit}
+.sheet u{display:inline-block;width:16mm;height:1.1em;border-bottom:1px solid #333;text-decoration:none}.sheet u.wide{width:34mm}.sheet hr{border:0;border-bottom:1px solid #333;margin:8.5mm 0 0}
+.sheet s{display:inline-block;width:4mm;height:4mm;border:1.3px solid #333;border-radius:1mm;margin-right:1.4mm;vertical-align:-.5mm}
+.sheet .key{color:#a33a12;font-weight:700}
+.sheet>header{display:flex;justify-content:space-between;align-items:end;gap:6mm;padding-bottom:3mm;border-bottom:2px solid #2f6b46}.sheet>header small{display:block;font-size:9.5pt;font-weight:700;color:#2f6b46}
+.see{display:grid;grid-template-columns:104mm 1fr;gap:7mm;flex:1;padding:4mm 0 5mm}
+.see>div{display:flex;flex-direction:column}.canvas{flex:1;margin-top:2mm;border:1.6px solid #333;border-radius:3mm}
+.see li{margin:0;padding:0}.see ul{list-style:none;margin:0;padding:0;flex:1;display:flex;flex-direction:column;justify-content:space-between}.see li b{display:block}.tick{display:grid;grid-template-columns:1fr 1fr;gap:1mm 2mm}
+.tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;gap:8mm;border-top:1px dashed #888;padding:4mm 0 5mm}
+.pics{display:grid;grid-template-columns:repeat(4,1fr);gap:5mm;margin-top:3mm}.two .pics{grid-template-columns:repeat(2,1fr);gap:2mm 5mm}
+.pics div{text-align:center;font-size:10pt;line-height:1.35;position:relative}.pics svg,.pics img{display:block;width:30mm;height:30mm;object-fit:contain;margin:0 auto 1mm}.two .pics svg,.two .pics img{width:19mm;height:19mm}
+.pics i{position:absolute;left:0;top:0;width:9mm;height:9mm;border:1.5px solid #333;border-radius:50%;background:#fff;font:700 13pt/8.4mm var(--read);color:#a33a12}.pics .ring::after{content:"";position:absolute;inset:-2mm 1mm 0;border:2.5px solid #c2451a;border-radius:50%}
+.match{display:grid;grid-template-columns:62mm 40mm 1fr;margin-top:2mm;position:relative}.match>div{display:grid;grid-auto-rows:minmax(18mm,1fr);align-items:center}
+.match .l span{display:grid;grid-template-columns:22mm 1fr 4mm;align-items:center;gap:2mm}.match .r span{display:grid;grid-template-columns:4mm 1fr;align-items:center;gap:3mm}.match i{width:3mm;height:3mm;border-radius:50%;background:#333}
+.match svg.pic,.match img{width:20mm;height:17mm;object-fit:contain}.match .l svg{width:20mm;height:17mm}.match .links{width:100%;height:100%}.match .links path{stroke:#c2451a;stroke-width:3;fill:none;vector-effect:non-scaling-stroke}
+.ws-label{margin-top:3mm;border:2px solid #7b6b4c;border-radius:2mm;padding:1mm 5mm 4mm}.ws-label div{display:flex;align-items:end;height:10.5mm;border-bottom:1px solid #999}
+.idea{height:44mm;margin-top:2mm;border:1.6px solid #333;border-radius:3mm}
+.sheet>footer{display:grid;grid-template-columns:1fr 62mm 24mm;gap:6mm;align-items:center;border-top:2px solid #2f6b46;padding-top:3mm;font-size:10.5pt}.sheet>footer strong{color:#2f6b46}.sheet figure{margin:0;text-align:center;font-size:8pt;line-height:1.3}.sheet figure svg{display:block;width:20mm;height:20mm;margin:0 auto}
+@media print{
+ @page{size:A4 portrait;margin:0}
+ html,body{background:#fff}.top,.page+.footer,.skip,.ws>:not(.ws-scroll){display:none!important}
+ .page{width:auto;margin:0;max-width:none}.ws{padding:0}.ws-scroll{overflow:visible}.sheet{border:0;height:296mm}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="top"><div class="top-inner">
+  <a class="brand" href="./index.html" aria-label="備課昆蟲架首頁"><span class="brand-mark" aria-hidden="true"><i></i></span><span>國王才藝<span class="brand-sub">備課昆蟲架</span></span></a>
+  <nav class="main-nav" aria-label="主要選單"><a href="materials.html#courses">八堂教案</a><a href="first-time.html">第一次教</a><a href="take-home.html">聯絡簿小卡</a></nav>
+</div></header>
+<main class="page ws" id="main" tabindex="-1">
+  <h1>學習單</h1>
+  <p class="ws-lead">每堂一張 A4。看昆蟲的時候畫，坐下來再做小任務。沒有活體時，看照片也能寫。</p>
+  <nav class="ws-tabs" id="tabs" aria-label="選一堂課"></nav>
+  <div class="ws-tools"><label><input type="radio" name="version" value="child" checked>學生版</label><label><input type="radio" name="version" value="key">解答版</label><button type="button" id="print">列印這一張</button></div>
+  <div class="ws-scroll" tabindex="0" role="region" aria-label="學習單預覽"><article class="sheet" id="sheet"></article></div>
+  <noscript>請開啟 JavaScript，以產生學習單。</noscript>
+</main>
+<footer class="footer"><div><span>國王才藝</span><span>昆蟲教學手冊</span></div><a href="materials.html#courses">回到課程總覽</a></footer>
+<script src="lessons.js"></script>
+<script src="review.js"></script>
+<script src="review-codes.js"></script>
+<script src="slide-art.js"></script>
+<script src="worksheets.js"></script>
+<script>
+(() => {
+  const lessons = window.TEACHER_DATA.lessons, $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+  const pic = id => window.SLIDE_ART.cards[id] || `<img src="images/${id}.webp" alt="">`;
+  const draw = {
+    order: (t, key) => `<div class="pics">${t.show.map(i => `<div><i>${key ? i + 1 : ''}</i>${pic(t.steps[i])}${esc(t.steps[i])}</div>`).join('')}</div>`,
+    circle: (t, key) => `<div class="pics">${t.items.map(([name, yes]) => `<div class="${key && yes ? 'ring' : ''}">${pic(name)}${esc(name)}</div>`).join('')}</div>`,
+    match: (t, key) => {
+      const n = t.pairs.length, y = i => (i + .5) * 100 / n;
+      return `<div class="match"><div class="l">${t.pairs.map(([name, id]) => `<span>${pic(id)}<strong>${esc(name)}</strong><i></i></span>`).join('')}</div>
+        <svg class="links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${key ? t.right.map((from, i) => `<path d="M0 ${y(from)}L100 ${y(i)}"/>`).join('') : ''}</svg>
+        <div class="r">${t.right.map(i => `<span><i></i>${esc(t.pairs[i][2])}</span>`).join('')}</div></div>`;
+    },
+    label: (t, key) => `<div class="ws-label">${t.rows.map(row => `<div>${row}：</div>`).join('')}</div>${key ? '<p class="key">四行都有寫就對了。寫「未知」也對。</p>' : ''}`,
+    draw: (t, key) => `<div class="idea"></div>${key ? '<p class="key">請孩子說：牠會＿＿，所以我的發明能＿＿。</p>' : '<p>牠會 <u class="wide"></u>，所以它能 <u class="wide"></u></p>'}`
+  };
+  let key = false;
+  function show(moved) {
+    const lesson = lessons.find(l => '#' + l.id === location.hash) || lessons[0], w = window.WORKSHEETS[lesson.id], c = window.DETECTIVE[lesson.id], code = window.REVIEW_CODES[lesson.id];
+    $('#tabs').innerHTML = lessons.map(l => `<a href="#${l.id}" aria-label="第 ${l.no} 堂 ${esc(l.title)}"${l === lesson ? ' aria-current="page"' : ''}>${l.no}</a>`).join('');
+    const ticks = words => `<span class="tick">${words.map(x => `<span><s></s>${x}</span>`).join('')}</span>`;
+    $('#sheet').innerHTML = `<header><div><small>昆蟲探險課　第 ${lesson.no} 堂${key ? '　解答' : ''}</small><h2>${esc(lesson.title)}</h2></div><p>姓名 <u class="wide"></u>　日期 <u></u></p></header>
+      <section class="see"><div><h3>把牠畫下來，再圈出最特別的地方</h3><div class="canvas"></div></div>
+        <ul><li><b>牠的名字</b><hr style="margin-top:6mm"></li><li><b>數一數</b>牠有 <u></u> 隻腳</li><li><b>觸角</b>${ticks(['有', '沒有', '看不到'])}</li>
+        <li><b>${w.specimen ? '這件標本' : '牠現在'}</b>${ticks(w.specimen ? ['插著針', '泡在瓶子裡', '封在透明塊裡', '其他'] : ['走路', '吃東西', '躲起來', '不動'])}</li>
+        <li><b>${esc(w.look)}</b><hr><hr></li><li><b>我還想知道</b><hr></li></ul></section>
+      <section class="tasks${w.tasks.length > 1 ? ' two' : ''}">${w.tasks.map(t => `<div><h3>${esc(t.ask)}</h3>${draw[t.type](t, key)}</div>`).join('')}</section>
+      <footer><div><strong>回家任務</strong><p>${esc(c.home)}</p></div><div><strong>不會寫的字</strong><p>可以寫注音，也可以畫圖。</p></div><figure><svg viewBox="-2 -2 ${code.size + 4} ${code.size + 4}" role="img" aria-label="複習頁 QR code"><path d="${code.path}"/></svg>掃碼玩蟲蟲偵探</figure></footer>`;
+    document.title = '學習單｜第 ' + lesson.no + ' 堂 ' + lesson.title;
+    $('#tabs').scrollLeft = $('#tabs [aria-current]').offsetLeft - $('#tabs').offsetLeft - 60;
+    if (moved) $('#tabs [aria-current]').focus({preventScroll: true});
+  }
+  document.querySelectorAll('[name=version]').forEach(input => { input.onchange = () => { key = input.value === 'key'; show(); }; });
+  $('#print').onclick = () => print();
+  addEventListener('hashchange', () => show(true));
+  show();
+})();
+</script>
+</body>
+</html>
