@@ -105,5 +105,11 @@
     </section>
   </main>
   <footer class="footer"><div><span>國王才藝</span><span>昆蟲探險課</span></div><a href="#top">回到頁首</a></footer>
+  <script>
+    // 列印時展開八堂內容，印完還原。
+    let closed = [];
+    addEventListener('beforeprint', () => { closed = [...document.querySelectorAll('.school-course:not([open])')]; closed.forEach(x => { x.open = true; }); });
+    addEventListener('afterprint', () => closed.forEach(x => { x.open = false; }));
+  </script>
 </body>
 </html>

@@ -151,6 +151,15 @@ test('teacher home, lesson links, projection, 3D assembly and teaching timeline'
       assert.match(await page.locator('main').innerText(), /\S/, link);
     }
   });
+  await t.test('the school page prints all eight lessons on two pages', async () => {
+    await page.goto(home + 'schools.html');
+    await page.evaluate(() => { document.querySelector('.school-course').open = true; dispatchEvent(new Event('beforeprint')); });
+    assert.equal(await page.locator('.school-course[open]').count(), 8);
+    await page.evaluate(() => dispatchEvent(new Event('afterprint')));
+    assert.equal(await page.locator('.school-course[open]').count(), 1);
+    const pdf = await page.pdf({ preferCSSPageSize: true });
+    assert.ok((pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length === 2);
+  });
   await t.test('every knowledge slide in lessons 2 to 8 is illustrated and fits a classroom screen', async () => {
     await page.setViewportSize({ width: 1024, height: 576 });
     for (let number = 2; number <= 8; number++) {
