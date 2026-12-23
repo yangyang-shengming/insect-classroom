@@ -321,7 +321,7 @@ test('teacher home, lesson links, projection, 3D assembly and teaching timeline'
       await page.goto(home + link);
       await page.reload();
       if (link.includes('/project/')) {
-        const wanted = link.split('/').pop();
+        const wanted = link.match(/project\/(\d+)/)[1];
         await page.locator('.slide-count', { hasText: wanted + (number === 1 ? ' / 5' : ' / 6') }).waitFor();
         assert.equal(await page.locator('.slide-figure').count(), 1, 'lesson ' + number + ' ' + link);
       } else if (link.startsWith('review')) {
@@ -580,4 +580,32 @@ test('開課準備：依人數算材料和紙張，印成一張 A4', async t => 
   assert.equal((pdf.match(/\/Type\s*\/Page[^s]/g) || []).length, 1);
   await page.locator('#kids').fill('');
   assert.doesNotMatch(await page.locator('#main').innerText(), /NaN|undefined/);
+});
+
+test('先看圖的那一頁不洩漏答案，按看答案才出現', async t => {
+  const browser = await chromium.launch({executablePath: process.env.CHROME_PATH});
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.goto(new URL('../dist/materials.html#knowledge/c04/project/3/look', import.meta.url).href);
+  await page.locator('.project.look').waitFor();
+  assert.doesNotMatch(await page.locator('.project').innerText(), /大顎|不會夾|嘴巴/);
+  assert.equal(await page.locator('.slide-art text').first().evaluate(node => getComputedStyle(node).visibility), 'hidden');
+  await page.getByRole('button', {name: '看答案'}).click();
+  await page.locator('.project:not(.look)').waitFor();
+  assert.match(await page.locator('.project').innerText(), /大顎，會夾，是嘴巴的一部分/);
+  assert.match(page.url(), /project\/3$/);
+});
+
+test('動手做卡住時，看到的是積木的辦法', async t => {
+  const browser = await chromium.launch({executablePath: process.env.CHROME_PATH});
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  for (const lesson of ['c01', 'c03', 'c04', 'c07']) {
+    await page.goto('about:blank');
+    await page.goto(new URL('../dist/class.html#' + lesson, import.meta.url).href);
+    await page.locator('#begin').click();
+    await page.locator('#next').click();
+    await page.locator('.cl-help summary').click();
+    assert.match(await page.locator('.cl-help').innerText(), /裝不上去：回到圖解的上一步/, lesson);
+  }
 });

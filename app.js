@@ -132,7 +132,9 @@
   let slideDirection = '';
   function projection(title, base, slides, page, back = base, area = 'knowledge') {
     const index = Math.max(0, Math.min((parseInt(page,10) || 1)-1, slides.length-1));
-    const s = slides[index];
+    // 網址最後加 /look，先只看圖：標題、說明和圖上的字都不出現，按「看答案」才回到完整的那一頁。
+    const look = location.hash.endsWith('/look');
+    const s = look ? {...slides[index], label: '先看圖', title: '哪裡不一樣？', lead: '', note: '', act: '', alt: '先看圖，答案還沒公布'} : slides[index];
     const kitURL = s.kit === true ? 'snail.html?module=bricks&view=project' : s.kit && kitLink(s.kit);
     const figure = validImage(s.picture)
       ? `<figure class="specimen slide-figure"><img src="${escape(s.picture)}" alt="${escape(s.alt || s.title)}"></figure>`
@@ -140,8 +142,8 @@
     const last = index+1===slides.length;
     const progress = slides.map((_, i) => `<li class="${i<index?'done':i===index?'now':''}"></li>`).join('');
     const dir = slideDirection; slideDirection = '';
-    current = { index, slides, back, base };
-    return `<section class="project" data-area="${escape(s.area || area)}"${dir ? ' data-dir="'+dir+'"' : ''}>
+    current = { index, slides, back, base, look };
+    return `<section class="project${look ? ' look' : ''}" data-area="${escape(s.area || area)}"${dir ? ' data-dir="'+dir+'"' : ''}>
       <div class="project-top"><a href="${back}" data-exit>${window.backToClass ? '回到上課畫面' : '返回備課'}</a><span>${escape(title)}</span>
       <button type="button" data-action="full" ${document.documentElement.requestFullscreen ? '' : 'hidden'}>${document.fullscreenElement ? '離開全螢幕' : '全螢幕'}</button></div>
       <div class="project-stage">
@@ -156,11 +158,12 @@
       <button type="button" class="stage-zone next" data-action="next" tabindex="-1" aria-hidden="true" ${last?'disabled':''}></button></div>
       <nav class="slide-controls" aria-label="投影片控制"><button type="button" data-action="prev" ${index===0?'disabled':''}>上一頁</button>
       <div class="slide-center"><ol class="slide-progress" aria-hidden="true">${progress}</ol><span class="slide-count" aria-live="polite">${index+1} / ${slides.length}</span></div>
-      ${last ? button(back,window.backToClass ? '回到上課畫面' : '結束投影','light').replace('<a ', '<a data-exit ') : '<button type="button" data-action="next">下一頁</button>'}</nav></section>`;
+      ${look ? '<button type="button" data-action="next">看答案</button>' : last ? button(back,window.backToClass ? '回到上課畫面' : '結束投影','light').replace('<a ', '<a data-exit ') : '<button type="button" data-action="next">下一頁</button>'}</nav></section>`;
   }
 
   function goSlide(delta) {
     if (!current.slides) return;
+    if (current.look && delta > 0) { location.replace(current.base + '/project/' + (current.index + 1)); return; }
     const next = current.index + delta;
     if (next >= 0 && next < current.slides.length) {
       slideDirection = delta > 0 ? 'next' : 'prev';

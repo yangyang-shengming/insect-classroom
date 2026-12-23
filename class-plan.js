@@ -55,7 +55,7 @@ const classSizes = {
     label: '未滿 5 人', grouping: '共坐一桌。只有一位孩子時，老師當搭檔，讓孩子親手操作。',
     adjust: {60:{observe:-1,closing:-1,build:2},90:{observe:-2,closing:-1,build:3}},
     observe: '把盒子或圖卡放在桌中央，每個孩子輪流選一處給老師看。',
-    build: '零件放在手邊的小盤，老師逐一看接點，再讓孩子接下一件。',
+    build: '每人拼自己的一份。零件放在手邊的小盤，老師逐一看接點，再讓孩子接下一件。',
     closing: '老師先收好觀察盒，帶孩子洗手。'
   },
   medium: {

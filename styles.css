@@ -386,3 +386,5 @@ p, li { text-wrap: pretty; }
   .answer, .fold > p, .fold > .status, .fold > ul, .fold > ol { margin: 0 7pt 6pt; }
   .answer { padding-top: 3pt; }
 }
+
+.look .slide-art text { visibility: hidden; }

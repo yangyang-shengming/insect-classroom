@@ -99,8 +99,18 @@
       case 'build': return plan.make ? '<p>標本又乾又脆，輕輕放，不要捏腳。昆蟲針由老師來拿。</p>' : `<p>跟我唸一次：${esc(kitOf(lesson.id).chant)}。</p>`;
       case 'knowledge': return `<p>${plan.ask.match(/「([^」]+)」$/)[1]}</p><small>問完，心裡數三下，等孩子想</small><details><summary>看答案</summary><p>${plan.tell}</p></details>`;
       case 'observe': return lesson.no === 2 ? '<p>先安靜聽一分鐘。聽到什麼，用手比給我看。</p>' : '<p>先安靜看十秒。看到什麼，用「我看到」開頭告訴我。</p>';
-      case 'closing': return `<p>${esc(n.close)}</p>`;
+      case 'closing': return `<p>${esc(n.close)}</p>${n.closeAnswer ? `<details><summary>看答案</summary><p>${esc(n.closeAnswer)}</p></details>` : ''}`;
     }
+  }
+  // 每一段卡住的地方不同。小抄裡的那一句，只放在用得上的那一段。
+  const rescueAt = {c05: 'knowledge', c06: 'build', c07: 'knowledge'};
+  function rescue(id, lesson) {
+    if (id === (rescueAt[lesson.id] || 'observe')) return `<p>${esc(notes[lesson.id].rescue)}</p>`;
+    return `<p>${{
+      build: '裝不上去：回到圖解的上一步，對一次顏色和方向。少一塊：先找盤子和地上。跟不上：請旁邊的人指位置，讓孩子自己裝。</p><p>積木不夠一人一份，就兩人合拼一份，裝完一個部位換手。',
+      observe: '等太久：還沒輪到的桌子先看圖卡，找一個特徵。',
+      closing: '時間不夠：先洗手、拿作品，問題留給孩子回家說給家人聽。'
+    }[id] || '沒有人回答：請每個人先跟旁邊的人說一次，再點一組來說。'}</p>`;
   }
   function tasks(id, options) {
     const list = stepsFor(id, options).map(item => item.replace('target="_blank" rel="noopener"', 'target="insect-show"')), plan = window.LESSON_PLANS[options.lesson.id];
@@ -169,7 +179,7 @@
       <div class="cl-body"><div><section class="cl-say"><h2>照著唸</h2>${speech(id, lesson)}</section>
           ${links.length ? `<div class="cl-open">${links.map(([href, name]) => `<a href="${href}" target="insect-show">${name}</a>`).join('')}</div>` : ''}</div>
         <section class="cl-do"><h2>你要做的事</h2><ul>${tasks(id, options).map(item => `<li>${item}</li>`).join('')}</ul></section></div>
-      <details class="cl-help"><summary>卡住了，或有孩子先做完</summary><p>${esc(n.rescue)}</p>${id === 'build' && !plan.make ? '<p>積木不夠一人一份，就兩人合拼一份，裝完一個部位換手。</p>' : ''}<p>先做完的孩子，兩人一台平板玩<a href="review.html#${lesson.id}" target="insect-show">蟲蟲偵探</a>，或畫<a href="worksheet.html#${lesson.id}" target="insect-show">學習單</a>。</p><p>孩子哭了、怕了、動物跑出來，看<a href="moments.html" target="insect-show">臨場怎麼說</a>。</p></details>
+      <details class="cl-help"><summary>卡住了，或有孩子先做完</summary>${rescue(id, lesson)}<p>先做完的孩子，兩人一台平板玩<a href="review.html#${lesson.id}" target="insect-show">蟲蟲偵探</a>，或畫<a href="worksheet.html#${lesson.id}" target="insect-show">學習單</a>。</p><p>孩子哭了、怕了、動物跑出來，看<a href="moments.html" target="insect-show">臨場怎麼說</a>。</p></details>
       <div class="cl-foot"><button type="button" class="back" id="back"${run.step ? '' : ' disabled'}>上一段</button><button type="button" class="cl-big" id="next">${next ? `下一段：${titleOf(next, lesson)}　${minutes[run.step + 1]} 分` : '下課'}</button></div>`;
     view.querySelector('#next').onclick = () => goTo(run.step + 1);
     view.querySelector('#back').onclick = () => goTo(run.step - 1);

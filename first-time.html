@@ -104,7 +104,7 @@
         <section class="ft-box wide"><h2>上課前，先拿這三樣</h2><ul class="ft-bring">${window.bringList(lesson)}</ul></section>
         <section class="ft-box wide"><h2>你先懂這三件事</h2><ol class="ft-know">${n.know.map(([t, d]) => `<li><strong>${esc(t)}</strong><span>${esc(d)}</span></li>`).join('')}</ol></section>
         <section class="ft-box ft-say"><h2>開場，照著唸就好</h2><p>${esc(n.open).replaceAll('……', '<br><span class="label">等孩子回答</span>')}</p>${n.without ? `<p class="ft-without">${esc(n.without)}</p>` : ''}</section>
-        <section class="ft-box ft-say"><h2>收尾，確認有學會</h2><p>${esc(n.close)}</p></section>
+        <section class="ft-box ft-say"><h2>收尾，確認有學會</h2><p>${esc(n.close)}</p>${n.closeAnswer ? `<p class="ft-without">答案：${esc(n.closeAnswer)}</p>` : ''}</section>
         <section class="ft-box ft-ask"><header><h2>孩子很可能會問</h2><button type="button" class="ft-quiz" aria-pressed="${quiz}">先考考自己</button></header><p class="ft-hint">答案先蓋起來了。自己說一次，再打開來對。</p>
           <dl>${n.ask.map(([q, a]) => `<div><dt>${esc(q)}</dt><dd class="hide">${esc(a)}</dd>${peek}</div>`).join('')}</dl>
           <p class="ft-unsure">不知道答案時就說：「好問題，我也想知道。你覺得要觀察哪裡，才找得到答案？」記下來，下次上課再回答。</p>

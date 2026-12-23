@@ -531,6 +531,7 @@ body[data-view="workshop"] .kit .board::after{background:linear-gradient(#9a6332
 .kbtn.brass{background:linear-gradient(var(--brass1),var(--brass2));color:#2b1a08;box-shadow:0 3px 0 var(--brassEdge)}
 .kbtn:disabled{opacity:.35;cursor:default}
 .kclose{width:42px;height:42px;border-radius:50%;padding:0;font-size:22px;line-height:1}
+.kclose.to-class{width:auto;padding:0 16px;border-radius:99px;font-size:15px;white-space:nowrap}
 .klist{overflow:auto;background:#22150b;padding:10px;display:flex;flex-direction:column;gap:3px}
 .kstep{border:0;text-align:left;background:transparent;color:#d9c4a0;border-radius:10px;padding:8px 10px;font-size:14px;display:flex;gap:10px;align-items:center;min-height:42px}
 .kstep:hover{background:rgba(255,255,255,.05)}
@@ -1832,7 +1833,7 @@ function openKit(id){
       <div class="meta">${stepsN?`<span class="m">${stepsN} 個小步驟</span>`:''}${k.mode==='3d'?`<span class="m">${Object.keys(k.b3d.parts).length} 個零件</span>`:''}</div>
       <span class="sp"></span>
       <button class="kbtn" id="kProj" ${stepsN?'':'disabled'}>投影模式</button>
-      <button class="kbtn brass kclose" id="kClose" aria-label="${window.backToClass?'回到上課畫面':'關閉'}">${window.backToClass?'回到上課':'×'}</button></div>
+      <button class="kbtn brass kclose${window.backToClass?' to-class':''}" id="kClose" aria-label="${window.backToClass?'回到上課畫面':'關閉'}">${window.backToClass?'回到上課':'×'}</button></div>
     <nav class="klist" id="kList" aria-label="步驟清單"></nav>
     <div class="kstage" id="kStage"></div>`;
   $('#kClose').onclick=closeKit;
