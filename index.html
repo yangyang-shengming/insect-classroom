@@ -1921,8 +1921,8 @@ function renderKitStage(){
 document.addEventListener('keydown',e=>{
   if(!$('#kitModal').classList.contains('open')) return;
   if(e.key==='Escape'&&!document.fullscreenElement){closeKit();}
-  if(e.key==='ArrowRight'){e.preventDefault();goKit(kIdx+1);}
-  if(e.key==='ArrowLeft'){e.preventDefault();goKit(kIdx-1);}
+  if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();goKit(kIdx+1);}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();goKit(kIdx-1);}
 });
 $('#kitModal').addEventListener('click',e=>{if(e.target.id==='kitModal')closeKit();});
 

@@ -159,7 +159,7 @@
       <h1>第 ${lesson.no} 堂　${esc(lesson.title)}</h1>
       <form class="cl-set">${pick('duration', '課長', [[60, '60 分鐘'], [90, '90 分鐘']])}${pick('level', '年級', Object.entries(grades).map(([k, v]) => [k, v.label]))}${pick('group', '人數', Object.entries(classSizes).map(([k, v]) => [k, v.label]))}</form>
       <div class="cl-start"><button type="button" class="cl-big" id="begin">開始上課</button><a href="first-time.html#${lesson.id}">第一次教？先看五分鐘小抄</a></div>
-      <p class="cl-two-screens"><strong>這一頁給老師自己看。</strong>手機放講桌看這一頁，接投影的電腦開<a href="${linksFor(lesson.id).knowledge[0]}" target="_blank" rel="noopener">課堂投影</a>。只有一台時，走到要投影的那一段再接上，講完按「回到上課畫面」。</p>${lastTime(lesson.id)}
+      <p class="cl-two-screens"><strong>這一頁給老師自己看。</strong>手機放講桌看這一頁，接投影的電腦開<a href="${linksFor(lesson.id).knowledge[0]}" target="_blank" rel="noopener">課堂投影</a>，翻頁可以用簡報筆。只有一台時，走到要投影的那一段再接上，講完按「回到上課畫面」。</p>${lastTime(lesson.id)}
       <div class="cl-two"><section><h2>今天的順序</h2><ol class="cl-plan">${ids.map((id, i) => `<li><strong>${titleOf(id, lesson)}</strong><span>${minutes[i]} 分</span></li>`).join('')}</ol></section>
       <section><h2>先放在手邊</h2><ul>${window.bringList(lesson)}<li><strong>先印好</strong><span><a href="worksheet.html#${lesson.id}" target="_blank" rel="noopener">學習單</a>一人一張，<a href="cards.html" target="_blank" rel="noopener">動物圖卡</a>兩組一份。</span></li></ul></section></div>`;
     view.querySelector('.cl-set').onchange = event => {

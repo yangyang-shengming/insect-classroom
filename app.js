@@ -319,8 +319,10 @@
   });
   document.addEventListener('keydown',event=>{
     if (!current.slides || event.altKey || event.ctrlKey || event.metaKey) return;
-    if (event.key==='ArrowLeft' || event.key==='ArrowRight') {
-      event.preventDefault(); goSlide(event.key==='ArrowRight'?1:-1);
+    // 簡報筆送出的是 PageDown 和 PageUp。
+    const turn = {ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1}[event.key];
+    if (turn) {
+      event.preventDefault(); goSlide(turn);
     } else if (event.key==='Escape' && !document.fullscreenElement) {
       if (window.backToClass) window.backToClass(); else location.hash = current.back;
     }

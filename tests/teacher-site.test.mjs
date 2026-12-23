@@ -789,3 +789,24 @@ test('手機打橫上課，照著唸的第一段看得到，不會被下面的�
     await page.goto('about:blank');
   }
 });
+
+test('簡報筆的上一頁、下一頁可以翻投影片和組裝圖解', async t => {
+  const browser = await chromium.launch({executablePath: process.env.CHROME_PATH});
+  t.after(() => browser.close());
+  const page = await browser.newPage({viewport: {width: 1280, height: 720}});
+  await page.goto(new URL('../dist/materials.html#knowledge/c02/project/1', import.meta.url).href);
+  await page.locator('.slide-page').waitFor();
+  await page.keyboard.press('PageDown');
+  await page.waitForURL(/project\/2/);
+  await page.keyboard.press('PageUp');
+  await page.waitForURL(/project(\/1)?$/);
+  await page.goto('about:blank');
+  await page.goto(new URL('../dist/index.html#workshop/c03', import.meta.url).href);
+  await page.locator('#kitModal.open').waitFor();
+  const step = () => page.evaluate(() => kIdx);
+  const first = await step();
+  await page.keyboard.press('PageDown');
+  assert.equal(await step(), first + 1);
+  await page.keyboard.press('PageUp');
+  assert.equal(await step(), first);
+});
