@@ -216,6 +216,7 @@ test('teacher home, lesson links, projection, 3D assembly and teaching timeline'
       await page.locator('#tabs [aria-current]', { hasText: String(number) }).waitFor();
       assert.equal(await page.locator('.ft-know li').count(), 3);
       assert.equal(await page.locator('.ft-ask dt').count(), 3);
+      assert.match(await page.locator('.ft-ask').innerText(), /可以摸嗎.*隔著盒子看/);
       assert.doesNotMatch(await page.locator('#sheet').innerText(), /undefined/);
       assert.equal(await pdfPages(), 1, 'lesson ' + number);
     }

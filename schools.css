@@ -218,7 +218,7 @@
   .school-kit h3, .sample-steps h3 { font-size: 12pt; margin: 0; } .school-kit p { font-size: 9.5pt; } .school-kit img + p { margin-top: 1.5mm; font-size: 9pt; }
   .sample-band { background: none; border: 0; break-inside: avoid; }
   .sample-grid { grid-template-columns: minmax(0, 1fr) 52mm; gap: 8mm; margin-top: 3mm; }
-  .sample-steps li + li { margin-top: 2mm; } .room-note { margin-block: 3mm 0; padding-top: 2mm; }
+  .sample-steps li + li { margin-top: 2mm; } .room-note { margin-block: 2mm 0; padding-top: 1.5mm; } .room-note strong { display: inline; margin-right: 1em; }
   .sample-images { gap: 2mm; } .sample-images figure { padding: 1.5mm 3mm 1mm; } .sample-images img { height: 20mm; }
   .school-inquiry { border-top: 1px solid var(--rule); gap: 8mm; padding-block: 3mm 0; } .school-inquiry h2 { font-size: 14pt; }
   .inquiry-action .button { display: inline; padding: 0; border: 0; background: none; color: var(--deep); font-weight: 700; } .inquiry-action .button::after { content: "\A" attr(href); white-space: pre; font-weight: 400; } .inquiry-action span { display: none; }

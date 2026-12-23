@@ -672,9 +672,9 @@ body[data-view="workshop"] .kit .board::after{background:linear-gradient(#9a6332
       <button class="uvbtn" id="uvbtn" aria-pressed="false">關燈・打開紫外燈</button>
       <button class="helpbtn" id="helpbtn"><span class="q">?</span>使用說明</button>
       <div class="legend">
-        <span><i class="dot" style="background:var(--ok)"></i>可在老師協助下上手</span>
-        <span><i class="dot" style="background:var(--warn)"></i>老師拿，學生看</span>
-        <span><i class="dot" style="background:var(--stop)"></i>只做盒內觀察</span>
+        <span><i class="dot" style="background:var(--ok)"></i>隔著盒子看，老師確認後才上手</span>
+        <span><i class="dot" style="background:var(--warn)"></i>隔著盒子看，或老師拿給學生看</span>
+        <span><i class="dot" style="background:var(--stop)"></i>只隔著盒子看</span>
       </div>
     </div>
     <div class="uvtip"><div>紫外燈模式：兩隻蠍子會發出藍綠色螢光，這是課堂上很棒的驚喜時刻。實際操作時只短時間照射，紫外燈不要照人的眼睛。再按一次按鈕就能開燈。</div></div>
@@ -709,8 +709,8 @@ body[data-view="workshop"] .kit .board::after{background:linear-gradient(#9a6332
     <h3>活體課堂五守則</h3>
     <p><a href="insect-observation.html">孩子說「我怕蟲」，老師怎麼接？看圖文備課手冊</a></p>
     <ol class="flow">
-      <li><div><b>老師拿，學生看</b>：這是所有活體最安全的展示方式</div></li>
-      <li><div><b>手放低</b>：真的要上手，只在桌面高度進行，避免摔落</div></li>
+      <li><div><b>隔著盒子看</b>：每一堂都先這樣看，不輪流摸</div></li>
+      <li><div><b>手放低</b>：只有綠點的動物，老師確認後才上手，而且只在桌面高度，避免摔落</div></li>
       <li><div><b>不捏、不拉、不戳</b>：不抓角、不拉腳、不敲盒子、不大叫嚇牠</div></li>
       <li><div><b>一次一隻</b>：一次只拿出一隻，看完就放回盒中蓋好</div></li>
       <li><div><b>觀察完一定洗手</b>：洗手前不揉眼睛、不摸嘴巴</div></li>
@@ -978,7 +978,7 @@ const SPECIES = [
     {t:'腳與鉤爪', d:['腳端有鉤爪，能牢牢抓住樹皮','力氣很大，放在手上會抓緊']},
     {t:'完全變態', d:['幼蟲期很長，大約要一年多以上','幼蟲是又白又胖的大型雞母蟲']}
   ],
-  safety:['最安全：老師拿，學生看','要上手時讓牠站在手掌上，手放低、不要捏身體','不要抓角、不要硬拉腳；抓太緊時用木片引導牠移動','觀察完要洗手，不揉眼睛、不摸嘴巴'],
+  safety:['最安全：隔著盒子看','要上手時讓牠站在手掌上，手放低、不要捏身體','不要抓角、不要硬拉腳；抓太緊時用木片引導牠移動','觀察完要洗手，不揉眼睛、不摸嘴巴'],
   prep:'確認盒子夠大，角沒有卡住或撞傷',
   quiz:[
    {q:'長戟大兜蟲是世界上最長的甲蟲之一？',a:true,e:'雄蟲連角可以長到約 17 公分，大概是一支鉛筆的長度！'},
@@ -1078,7 +1078,7 @@ const SPECIES = [
     {t:'甲蟲也會飛', d:['外面硬硬的是鞘翅','真正飛行的翅膀藏在下面']},
     {t:'完全變態', d:['會經過卵、幼蟲、蛹、成蟲','幼蟲就是白白胖胖的雞母蟲']}
   ],
-  safety:['最安全：老師拿，學生看','上手方式：讓牠站在手掌上，不要捏身體，手放低避免摔落','不要抓角、不要硬拉腳；若牠抓很緊，用木片引導牠移動','接觸後要洗手，不要揉眼睛、摸嘴巴'],
+  safety:['最安全：隔著盒子看','上手方式：讓牠站在手掌上，不要捏身體，手放低避免摔落','不要抓角、不要硬拉腳；若牠抓很緊，用木片引導牠移動','接觸後要洗手，不要揉眼睛、摸嘴巴'],
   prep:'雄蟲一盒一隻',
   quiz:[
    {q:'獨角仙的雌蟲也有大大的角？',a:false,e:'只有雄蟲才有大角，雌蟲沒有。'},
@@ -1266,7 +1266,7 @@ const SPECIES = [
     {t:'喜歡潮濕陰暗', d:['在乾濕兩區之間，看看牠選哪一邊','常躲在石頭、樹皮、落葉下']},
     {t:'生態角色', d:['鼠婦是分解者、清道夫','吃落葉和腐木，幫助養分回到土壤']}
   ],
-  safety:['最安全：老師拿，學生看','若要觸摸：手要放低，輕輕平放，不要捏','不要用手指戳牠，也不要強迫牠捲成球','接觸後要洗手，避免摸眼睛和嘴巴'],
+  safety:['最安全：隔著盒子看','若要觸摸：手要放低，輕輕平放，不要捏','不要用手指戳牠，也不要強迫牠捲成球','接觸後要洗手，避免摸眼睛和嘴巴'],
   prep:'確認底材一邊乾、一邊濕',
   quiz:[
    {q:'鼠婦是昆蟲？',a:false,e:'鼠婦是甲殼動物，有 14 隻腳，和蝦子、螃蟹是親戚！'},
@@ -1319,7 +1319,7 @@ const SPECIES = [
     {t:'觀察習性', d:['喜歡陰暗，常躲在樹皮、蛋盒下方','可以觀察牠比較喜歡哪一邊']},
     {t:'生態角色', d:['是分解者、森林回收員','吃腐爛植物與有機物，幫助養分回到土壤']}
   ],
-  safety:['最安全：老師拿，學生看','若要觸摸，手放低，讓牠自己爬過手掌','不要硬抓、不要拉腳、不要故意刺激牠發聲','接觸後要洗手，避免摸眼睛和嘴巴'],
+  safety:['最安全：隔著盒子看','若要觸摸，手放低，讓牠自己爬過手掌','不要硬抓、不要拉腳、不要故意刺激牠發聲','接觸後要洗手，避免摸眼睛和嘴巴'],
   prep:'今天噴水了嗎？',
   quiz:[
    {q:'馬島蟑螂會飛？',a:false,e:'牠沒有翅膀，不會飛，只會慢慢爬。'},
@@ -1335,12 +1335,12 @@ const SHELVES = [
 ];
 const FILTERS = [
   {k:'all',t:'全部'},{k:'insect',t:'是昆蟲'},{k:'notinsect',t:'不是昆蟲'},{k:'native',t:'台灣本土'},
-  {k:'camo',t:'隱身高手'},{k:'water',t:'水生'},{k:'lv1',t:'可上手'}
+  {k:'camo',t:'隱身高手'},{k:'water',t:'水生'},{k:'lv1',t:'老師確認後可上手'}
 ];
 const LEVEL = {
-  1:{t:'可在老師協助下上手',d:'手放低、讓牠自己爬過手掌；不捏、不拉腳。',c:'lv1',e:'<span style="color:var(--ok)">●</span>'},
+  1:{t:'先隔著盒子看',d:'上課都隔著盒子看。老師確認牠和孩子都穩定，才讓孩子上手：手放低，讓牠自己爬過手掌，不捏、不拉腳。',c:'lv1',e:'<span style="color:var(--ok)">●</span>'},
   2:{t:'老師拿，學生看',d:'不讓學生上手。老師握住身體兩側展示，避開角、大顎或大螯。',c:'lv2',e:'<span style="color:var(--warn)">●</span>'},
-  3:{t:'只做盒內觀察',d:'有夾力、刺、毒針或容易受傷，牠留在盒中，學生隔著盒子看。',c:'lv3',e:'<span style="color:var(--stop)">●</span>'}
+  3:{t:'只隔著盒子看',d:'有夾力、刺、毒針或容易受傷，牠留在盒中，學生隔著盒子看。',c:'lv3',e:'<span style="color:var(--stop)">●</span>'}
 };
 const SRC = {
   guide:{c:'g',t:'內容依公司的「飼養與觀察指南」整理。'},
@@ -1932,13 +1932,13 @@ const TOUR=[
    text:'「第一次教這堂」五分鐘看完重點和開場白；「本堂教案」有老師的帶課內容；「投影知識簡報」直接從第一張開始；「蟲蟲偵探複習」給孩子課後玩。臨時多出三到五分鐘，清道夫知識補給站還有一題「觀察還是猜想？」。',
    before:()=>{ensureHome(); curLesson='04'; curFilter='all'; applyHighlight();}},
   {sel:'#filters', title:'也可以快速篩選',
-   text:'想找「不是昆蟲」「台灣本土」或「可以上手」的？點這一排就能一次篩出來。',
+   text:'想找「不是昆蟲」「台灣本土」或「老師確認後可上手」的？點這一排就能一次篩出來。',
    before:()=>{ensureHome(); curLesson='04'; applyHighlight();}},
   {sel:'.card[data-id="rhino"] .tankWrap', title:'點一下飼養盒',
    text:'每個玻璃缸裡住著一位活體小老師。點一下，就會打開牠的「備課圖鑑」。',
    before:()=>{ensureHome(); curLesson='04'; applyHighlight();}},
   {sel:'.card[data-id="rhino"] .plaque', title:'名牌上的小圓點＝上手等級',
-   text:`${dot('ok')}綠色：老師協助下可以上手<br>${dot('warn')}黃色：老師拿，學生看<br>${dot('stop')}紅色：只做盒內觀察`,
+   text:`${dot('ok')}綠色：隔著盒子看，老師確認後才上手<br>${dot('warn')}黃色：隔著盒子看，或老師拿給學生看<br>${dot('stop')}紅色：只隔著盒子看`,
    before:()=>{ensureHome(); curLesson='04'; applyHighlight();}},
   {sel:'#uvbtn', title:'課堂驚喜：紫外燈',
    text:'按下去整個架子會關燈，兩隻蠍子會發出藍綠色螢光，可以先預習課堂上的效果。',

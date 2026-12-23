@@ -104,7 +104,8 @@
         <section class="ft-box ft-say"><h2>收尾，確認有學會</h2><p>${esc(n.close)}</p></section>
         <section class="ft-box ft-ask"><header><h2>孩子很可能會問</h2><button type="button" class="ft-quiz" aria-pressed="${quiz}">先考考自己</button></header><p class="ft-hint">答案先蓋起來了。自己說一次，再打開來對。</p>
           <dl>${n.ask.map(([q, a]) => `<div><dt>${esc(q)}</dt><dd class="hide">${esc(a)}</dd>${peek}</div>`).join('')}</dl>
-          <p class="ft-unsure">不知道答案時就說：「好問題，我也想知道。你覺得要觀察哪裡，才找得到答案？」記下來，下次上課再回答。</p></section>
+          <p class="ft-unsure">不知道答案時就說：「好問題，我也想知道。你覺得要觀察哪裡，才找得到答案？」記下來，下次上課再回答。</p>
+          <p class="ft-unsure">孩子問「可以摸嗎？」就說：「${lesson.no === 6 ? '標本又乾又脆，一碰腳就會斷。我們隔著盒子看。' : '牠會怕手抓。我們隔著盒子看，牠才會自己動。'}」</p></section>
         <section class="ft-box"><h2>這句最容易講錯</h2><dl class="ft-slip"><dt>別這樣說</dt><dd class="bad">${esc(n.slip[0])}</dd><div><dt>這樣說</dt><dd class="hide">${esc(n.slip[1])}</dd>${peek}</div></dl>
           <h2 style="margin-top:20px">現場卡住了</h2><p>${esc(n.rescue)}</p>
           <h2 style="margin-top:20px">讓孩子帶一個任務回家</h2><p>${esc(n.home)}</p><p class="ft-play"><a href="review.html#${lesson.id}" target="_blank" rel="noopener">打開「蟲蟲偵探」複習</a>　三個小任務，約兩分鐘</p><p class="ft-play"><a href="worksheet.html#${lesson.id}">印學習單</a>　一人一張 A4，看昆蟲時邊看邊畫</p><p class="ft-play"><a href="take-home.html#${lesson.id}">印聯絡簿小卡</a>　一張 A4 剪成八張，給家長看</p></section>
