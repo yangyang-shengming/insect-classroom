@@ -35,7 +35,7 @@
 .cl-body{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:22px 40px;margin-top:20px;align-items:start}
 .cl-say{padding:20px 26px 24px;border-radius:var(--radius);background:var(--deep);color:#fff}.cl-say h2{font-size:1rem;color:#d9e6c8}.cl-say p{margin-top:8px;font-size:clamp(1.25rem,2.7vw,1.6rem);line-height:1.7;font-weight:700}
 .cl-done .link{min-height:44px;padding:0;border:0;background:none;color:var(--leaf);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.cl-done #note{min-height:0}.cl-last{max-width:62ch;margin-top:20px;padding:14px 20px;border-radius:var(--radius-s);background:var(--amber-tint);line-height:1.7}.cl-last p{white-space:pre-line}.cl-say summary{min-height:44px;display:flex;align-items:center;margin-top:6px;color:#f5d98a;font-weight:700;cursor:pointer}.cl-two-screens{margin-top:14px;color:var(--quiet);line-height:1.7}.cl-say small{display:block;margin-top:10px;color:#d9e6c8;font-size:.98rem}.cl .cl-say a{color:#fff}
-.cl-do ul{margin:8px 0 0;padding:0;list-style:none}.cl-do li{padding:11px 0 11px 28px;position:relative;border-top:1px solid var(--rule);line-height:1.7}.cl-do li::before{content:"";position:absolute;left:2px;top:19px;width:11px;height:11px;border-radius:50%;background:var(--leaf)}
+.cl-key{border-top:1px solid var(--rule);padding-left:28px}.cl-key summary{min-height:46px;padding:11px 0;color:var(--leaf);font-weight:700;cursor:pointer}.cl-key p{margin:0 0 12px;line-height:1.7}.cl-do ul{margin:8px 0 0;padding:0;list-style:none}.cl-do li{padding:11px 0 11px 28px;position:relative;border-top:1px solid var(--rule);line-height:1.7}.cl-do li::before{content:"";position:absolute;left:2px;top:19px;width:11px;height:11px;border-radius:50%;background:var(--leaf)}
 .cl-open{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}.cl .cl-open a{display:inline-flex;align-items:center;min-height:52px;padding:9px 24px;border:2px solid var(--leaf);border-radius:99px;background:var(--card);text-decoration:none}
 .cl-help{margin-top:22px;border-top:1px solid var(--rule);padding-top:6px}.cl-help summary{min-height:46px;display:flex;align-items:center;font-weight:700;cursor:pointer}.cl-help summary::after{content:"";width:9px;height:9px;margin:-4px 0 0 12px;border:solid var(--leaf);border-width:0 2px 2px 0;transform:rotate(45deg)}.cl-help[open] summary::after{margin-top:4px;transform:rotate(225deg)}.cl-help p{margin-top:6px;line-height:1.75}
 .cl-foot{position:fixed;inset:auto 0 0;z-index:5;background:var(--paper);border-top:1px solid var(--rule);padding:10px max(var(--gutter),calc((100vw - 1120px)/2)) calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;gap:12px}
@@ -119,6 +119,12 @@
     return options.lesson.no === 2 && id === 'observe' ? list.map(item => item.replace('先安靜聽一分鐘。', '')) : list;
   }
 
+  // 分齡追問的參考答案，只給老師看。低年級是帶動作，不必對答案。
+  function answerKey({lesson, level}) {
+    const answer = window.LESSON_PLANS[lesson.id].answers[level];
+    return answer ? `<details class="cl-key"><summary>參考答案</summary><p>${esc(answer)}</p></details>` : '';
+  }
+
   // 給下次的自己：下課寫一句，下次開同一堂課就看得到。只存在這台裝置。
   const jot = (id, change) => {
     const all = read(localStorage, 'insect-notes') || {};
@@ -178,7 +184,7 @@
       <p class="cl-tip" role="status"></p>
       <div class="cl-body"><div><section class="cl-say"><h2>照著唸</h2>${speech(id, lesson)}</section>
           ${links.length ? `<div class="cl-open">${links.map(([href, name]) => `<a href="${href}" target="insect-show">${name}</a>`).join('')}</div>` : ''}</div>
-        <section class="cl-do"><h2>你要做的事</h2><ul>${tasks(id, options).map(item => `<li>${item}</li>`).join('')}</ul></section></div>
+        <section class="cl-do"><h2>你要做的事</h2><ul>${tasks(id, options).map(item => `<li>${item}</li>`).join('')}</ul>${id === 'knowledge' ? answerKey(options) : ''}</section></div>
       <details class="cl-help"><summary>卡住了，或有孩子先做完</summary>${rescue(id, lesson)}<p>先做完的孩子，兩人一台平板玩<a href="review.html#${lesson.id}" target="insect-show">蟲蟲偵探</a>，或畫<a href="worksheet.html#${lesson.id}" target="insect-show">學習單</a>。</p><p>孩子哭了、怕了、動物跑出來，看<a href="moments.html" target="insect-show">臨場怎麼說</a>。</p></details>
       <div class="cl-foot"><button type="button" class="back" id="back"${run.step ? '' : ' disabled'}>上一段</button><button type="button" class="cl-big" id="next">${next ? `下一段：${titleOf(next, lesson)}　${minutes[run.step + 1]} 分` : '下課'}</button></div>`;
     view.querySelector('#next').onclick = () => goTo(run.step + 1);

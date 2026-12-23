@@ -609,3 +609,22 @@ test('動手做卡住時，看到的是積木的辦法', async t => {
     assert.match(await page.locator('.cl-help').innerText(), /裝不上去：回到圖解的上一步/, lesson);
   }
 });
+
+test('分齡追問都附參考答案，低年級帶動作不必對答案', async t => {
+  const browser = await chromium.launch({executablePath: process.env.CHROME_PATH});
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.goto(new URL('../dist/class.html#c08', import.meta.url).href);
+  const plans = await page.evaluate(() => window.LESSON_PLANS);
+  for (const [id, {answers}] of Object.entries(plans)) {
+    assert.ok(answers.high && answers.mixed, id);
+    assert.ok(id === 'c06' || answers.middle, id);
+    assert.equal(answers.low, undefined, id);
+  }
+  await page.locator('[name=level][value=high]').check({force: true});
+  await page.locator('#begin').click();
+  await page.locator('#next').click();
+  await page.locator('#next').click();
+  await page.locator('.cl-key summary').click();
+  assert.match(await page.locator('.cl-key').innerText(), /不一定，有的只是在學有毒的樣子/);
+});
