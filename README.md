@@ -23,7 +23,7 @@ node build.mjs
 | 八堂教案與知識投影 | `lessons.js`、`app.js`、`library.js` |
 | 《大自然的清道夫》示範教案與補給站 | `sample.js`、`hub.js` |
 | 八堂新手帶課時間表（課長、年級、人數） | `lesson-timeline.html`、`lesson-plans.js` |
-| 八堂「第一次教」小抄（給沒有昆蟲背景的老師） | `first-time.html`、`first-time.js` |
+| 八堂「第一次教」小抄（給沒有昆蟲背景的老師），下方有可以改、一鍵複製的家長訊息 | `first-time.html`、`first-time.js`，家長訊息取自 `review.js` 的 `parent` 和 `home` |
 | 學生課後複習「蟲蟲偵探」（題目、難字注音、音效、偵探章、集滿八章的證書） | `review.js`（題目）、`review-play.js`、`recheck.js`（舊案重查和蟲蟲祕密）、`review.html`，選項小圖在 `slide-art.js` 的 `cards`，名字要和選項一樣 |
 | 八堂投影的圖解和「動一動」 | `slide-art.js` |
 | 孩子的學習單（每堂一張 A4，附解答版） | `worksheets.js`（題目）、`worksheet.html` |

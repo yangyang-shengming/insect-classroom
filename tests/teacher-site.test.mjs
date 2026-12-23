@@ -378,3 +378,26 @@ test('teacher home, lesson links, projection, 3D assembly and teaching timeline'
   });
   assert.deepEqual(errors, []);
 });
+
+test('每堂都有能直接傳給家長的訊息，改過再複製也帶得走，不會印在小抄上', async t => {
+  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH, channel: process.env.CHROME_PATH ? undefined : 'chrome', headless: true });
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', { value: { writeText: async words => { window.copied = words; } } }));
+  for (let no = 1; no <= 8; no++) {
+    await page.goto('about:blank'); await page.goto(new URL('../dist/first-time.html', import.meta.url).href + '#c0' + no);
+    const words = await page.locator('#message').inputValue();
+    assert.match(words, new RegExp('第 ' + no + ' 堂「' + await page.locator('h1').innerText() + '」'));
+    assert.match(words, new RegExp('review\\.html#c0' + no + '$'));
+    assert.match(words, /今天學的是[\s\S]+回家可以問：「[^」]+」\n參考答案：/);
+    assert.doesNotMatch(words, /undefined|。。|這堂的重點是|的材料/);
+    assert.ok(words.length < 420, no + '：' + words.length);
+  }
+  const words = '今天大家都找到螳螂了！\n' + await page.locator('#message').inputValue();
+  await page.locator('#message').fill(words);
+  await page.locator('#copy').click();
+  await page.locator('.ft-copy span').filter({ hasText: '複製好了' }).waitFor();
+  assert.equal(await page.evaluate(() => window.copied), words);
+  await page.emulateMedia({ media: 'print' });
+  assert.equal(await page.locator('#tell').isVisible(), false);
+});

@@ -198,3 +198,15 @@ window.bringList = lesson => {
     return `<li><strong>${esc(thing)}</strong><span>${esc(how)}</span>${without ? `<span class="ft-without">${esc(without)}${go}</span>` : ''}</li>`;
   }).join('');
 };
+
+// 下課後傳給家長的訊息。內容取自那一堂的複習資料，老師可以再改。
+window.parentMessage = (lesson, link) => {
+  const { parent, home, homeAnswer } = window.DETECTIVE[lesson.id], made = window.FIRST_TIME[lesson.id].bring[2][0].replace('的材料', '');
+  return [
+    `各位家長好，今天上了昆蟲課第 ${lesson.no} 堂「${lesson.title}」。`,
+    `今天學的是${parent[0].replace('這堂的重點是', '')}孩子也動手做了${made}。`,
+    `回家可以問：「${parent[1]}」\n參考答案：${parent[2]}`,
+    `有空一起做：${home}${homeAnswer ? '\n參考答案：' + homeAnswer.join('') : ''}`,
+    `三個小任務，兩分鐘複習：\n${link}`,
+  ].join('\n\n');
+};
