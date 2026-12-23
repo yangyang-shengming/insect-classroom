@@ -685,7 +685,7 @@ body[data-view="workshop"] .kit .board::after{background:linear-gradient(#9a6332
   </div>
 </header>
 <div class="lessonbar">
-  <div class="lesson-heading"><h2>這堂要上哪一課？</h2><nav class="lesson-links" aria-label="備課教材"><a href="first-time.html">第一次教</a><a href="lesson-timeline.html">帶課時間表</a><a href="moments.html">臨場怎麼說</a><a href="materials.html#knowledge">八堂知識簡報</a><a href="materials.html#c01/station">清道夫知識補給站</a></nav></div>
+  <div class="lesson-heading"><h2>這堂要上哪一課？</h2><nav class="lesson-links" aria-label="備課教材"><a href="class.html">一鍵上課</a><a href="first-time.html">第一次教</a><a href="lesson-timeline.html">帶課時間表</a><a href="moments.html">臨場怎麼說</a><a href="materials.html#knowledge">八堂知識簡報</a><a href="materials.html#c01/station">清道夫知識補給站</a></nav></div>
   <div class="chips" id="lessonChips"></div>
   <div class="lessoninfo" id="lessonInfo"></div>
   <div class="filters" id="filters"><span class="lab">快速篩選：</span></div>
@@ -1436,7 +1436,7 @@ function applyHighlight(){
     ok=sp=>L.ids.includes(sp.id);
     info.classList.add('show');
     info.innerHTML=`<p><strong>${L.no}｜${L.t}</strong>　${L.theme}</p>
-      <div class="lesson-actions"><a href="first-time.html#${course}">第一次教這堂</a><a href="materials.html#${course==='c01' ? 'c01/reference' : course}">本堂教案</a><a class="project" href="materials.html#${slides}/project/1">投影知識簡報</a><a href="review.html#${course}">蟲蟲偵探複習</a><a href="worksheet.html#${course}">印學習單</a><a href="take-home.html#${course}">聯絡簿小卡</a></div>
+      <div class="lesson-actions"><a class="project" href="class.html#${course}">一鍵上課</a><a href="first-time.html#${course}">第一次教這堂</a><a href="materials.html#${course==='c01' ? 'c01/reference' : course}">本堂教案</a><a href="materials.html#${slides}/project/1">投影知識簡報</a><a href="review.html#${course}">蟲蟲偵探複習</a><a href="worksheet.html#${course}">印學習單</a><a href="take-home.html#${course}">聯絡簿小卡</a></div>
       <p>可搭配觀察的生物有${L.ids.map(id=>byId(id).name).join('、')}。點選今天拿到的生物。架上找不到時，可用<a href="materials.html#animals">其他活體與圖卡教材</a>。</p>
       ${L.note?`<p>${L.note}</p>`:''}`;
   } else {

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f3ea">
+<meta name="description" content="昆蟲課的上課畫面。選好堂次、課長和年級，按開始，就會一段一段告訴老師現在說什麼、做什麼、打開哪一頁，還剩幾分鐘。">
+<title>一鍵上課｜備課昆蟲架</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.cl{padding:24px 0 60px}.cl h1{font-size:clamp(1.8rem,4.6vw,2.7rem);line-height:1.3}.cl h2{font-size:1.25rem;line-height:1.5}
+.cl a{color:var(--leaf);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.cl-tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:thin}
+.cl .cl-tabs a{flex:none;display:grid;place-items:center;min-width:46px;height:46px;border:1px solid var(--rule-strong);border-radius:12px;background:var(--card);color:inherit;text-decoration:none}
+.cl .cl-tabs a[aria-current]{background:var(--deep);border-color:var(--deep);color:#fff}
+.cl-set{display:flex;flex-wrap:wrap;gap:14px 28px;margin:18px 0 6px}.cl-set fieldset{border:0;margin:0;padding:0}.cl-set legend{padding:0;font-weight:700;margin-bottom:6px}
+.cl-set div{display:flex;flex-wrap:wrap;gap:8px}.cl-set label{position:relative}.cl-set input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.cl-set span{display:grid;place-items:center;min-height:46px;padding:6px 16px;border:1px solid var(--rule-strong);border-radius:99px;background:var(--card);font-weight:700}
+.cl-set input:checked+span{background:var(--leaf);border-color:var(--leaf);color:#fff}.cl-set input:focus-visible+span{outline:3px solid var(--amber);outline-offset:2px}
+.cl-big{min-height:58px;padding:12px 34px;border:0;border-radius:99px;background:var(--leaf);color:#fff;font:700 1.2rem/1.3 var(--read)}
+.cl-start{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:24px}
+.cl-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 44px;margin-top:30px}
+.cl-two ol,.cl-two ul{margin:10px 0 0;padding:0;list-style:none}.cl-two li{padding:10px 0;border-top:1px solid var(--rule);line-height:1.6}
+.cl-plan li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px}.cl-plan span{color:var(--quiet);font-variant-numeric:tabular-nums}
+.cl-two li strong{display:block}.cl-two li span{color:var(--quiet)}
+.on .top,.on .footer{display:none}.on .cl{padding:14px 0 120px}
+.cl-bar{display:flex;align-items:center;justify-content:space-between;gap:12px}.cl-bar p{font-weight:700}.cl-bar button{min-height:44px;padding:6px 18px;border:1px solid var(--rule-strong);border-radius:99px;background:var(--card);font-weight:700}
+.cl-steps{display:flex;gap:5px;margin:10px 0 22px}.cl-steps button{flex:1 1 0;min-width:0;min-height:44px;padding:0;border:0;background:none;color:var(--quiet);font-weight:700;text-align:left}
+.cl-steps i{display:block;height:8px;border-radius:9px;background:var(--rule);margin-bottom:5px}.cl-steps .past i{background:#a9c3a0}.cl-steps [aria-current] i{background:var(--leaf)}.cl-steps [aria-current]{color:var(--ink)}
+.cl-now{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 28px}
+.cl-clock{display:flex;align-items:center;gap:14px}.cl-clock b{font:700 clamp(2.6rem,8vw,4rem)/1 var(--read);font-variant-numeric:tabular-nums}.cl-clock small{display:block;color:var(--quiet);font-size:.95rem}
+.cl-clock button{min-width:84px;min-height:46px;border:1px solid var(--leaf);border-radius:99px;background:var(--card);color:var(--leaf);font-weight:700}
+.over .cl-clock b,.over .cl-clock small{color:var(--amber)}
+.cl-tip{margin-top:14px;padding:12px 18px;border-radius:var(--radius-s);background:var(--amber-tint);font-weight:700;line-height:1.6}.cl-tip:empty{display:none}
+.cl-body{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:22px 40px;margin-top:20px;align-items:start}
+.cl-say{padding:20px 26px 24px;border-radius:var(--radius);background:var(--deep);color:#fff}.cl-say h2{font-size:1rem;color:#d9e6c8}.cl-say p{margin-top:8px;font-size:clamp(1.25rem,2.7vw,1.6rem);line-height:1.7;font-weight:700}
+.cl-say small{display:block;margin-top:10px;color:#d9e6c8;font-size:.98rem}.cl .cl-say a{color:#fff}
+.cl-do ul{margin:8px 0 0;padding:0;list-style:none}.cl-do li{padding:11px 0 11px 28px;position:relative;border-top:1px solid var(--rule);line-height:1.7}.cl-do li::before{content:"";position:absolute;left:2px;top:19px;width:11px;height:11px;border-radius:50%;background:var(--leaf)}
+.cl-open{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}.cl .cl-open a{display:inline-flex;align-items:center;min-height:52px;padding:9px 24px;border:2px solid var(--leaf);border-radius:99px;background:var(--card);text-decoration:none}
+.cl-help{margin-top:22px;border-top:1px solid var(--rule);padding-top:6px}.cl-help summary{min-height:46px;display:flex;align-items:center;font-weight:700;cursor:pointer}.cl-help summary::after{content:"";width:9px;height:9px;margin:-4px 0 0 12px;border:solid var(--leaf);border-width:0 2px 2px 0;transform:rotate(45deg)}.cl-help[open] summary::after{margin-top:4px;transform:rotate(225deg)}.cl-help p{margin-top:6px;line-height:1.75}
+.cl-foot{position:fixed;inset:auto 0 0;z-index:5;background:var(--paper);border-top:1px solid var(--rule);padding:10px max(var(--gutter),calc((100vw - 1120px)/2)) calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;gap:12px}
+.cl-foot button{min-height:56px;border-radius:99px;font-weight:700;font-size:1.08rem;padding:8px 22px}.cl-foot .back{border:1px solid var(--rule-strong);background:var(--card)}.cl-foot .back:disabled{visibility:hidden}.cl-foot .cl-big{flex:0 1 460px}
+.cl-done textarea{display:block;width:100%;margin-top:12px;padding:14px 16px;border:1px solid var(--rule-strong);border-radius:var(--radius-s);background:#fff;color:inherit;font:inherit;line-height:1.7;resize:vertical;field-sizing:content;min-height:12em}
+.cl-done .cl-start{margin-top:14px}.cl-done section{margin-top:26px}.cl-done li{padding:11px 0;border-top:1px solid var(--rule)}.cl-done ul{margin:8px 0 0;padding:0;list-style:none}
+@media (max-width:760px){.cl-two,.cl-body{grid-template-columns:minmax(0,1fr)}.cl-steps button{font-size:.82rem;line-height:1.3}.cl-say{padding:16px 20px 20px}.cl-foot button{padding:8px 16px}.cl-foot .cl-big{flex:1}.cl-body{gap:18px}.cl-steps{margin-bottom:14px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="top"><div class="top-inner">
+  <a class="brand" href="./index.html" aria-label="備課昆蟲架首頁"><span class="brand-mark" aria-hidden="true"><i></i></span><span>國王才藝<span class="brand-sub">備課昆蟲架</span></span></a>
+  <nav class="main-nav" aria-label="主要選單"><a href="materials.html#courses">八堂教案</a><a href="first-time.html">第一次教</a><a href="materials.html#guide">教師通識</a></nav>
+</div></header>
+<main class="page cl" id="main" tabindex="-1"><div id="view"></div>
+  <noscript>請開啟 JavaScript，以使用上課畫面。</noscript>
+</main>
+<footer class="footer"><div><span>國王才藝</span><span>昆蟲教學手冊</span></div><a href="materials.html#courses">回到課程總覽</a></footer>
+<script src="lessons.js"></script>
+<script src="review.js"></script>
+<script src="first-time.js"></script>
+<script src="lesson-plans.js"></script>
+<script src="class-plan.js"></script>
+<script>
+(() => {
+  const {phases, grades, classSizes, kitOf, linksFor, stepsFor, minutesFor} = window.CLASS_PLAN;
+  const lessons = window.TEACHER_DATA.lessons, notes = window.FIRST_TIME, ids = Object.keys(phases);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+  const view = document.querySelector('#view'), titles = {opening: '開場', build: '動手做', knowledge: '投影講解', observe: '看昆蟲', closing: '洗手收尾'};
+  const read = (box, key) => { try { return JSON.parse(box.getItem(key)); } catch { return null; } };
+  const keep = (box, key, value) => { try { value ? box.setItem(key, JSON.stringify(value)) : box.removeItem(key); } catch { /* 無痕視窗存不了，這堂課照樣能上 */ } };
+  const saved = read(localStorage, 'insect-class-choice') || {};
+  const choice = {
+    duration: [60, 90].includes(saved.duration) ? saved.duration : 60,
+    level: Object.hasOwn(grades, saved.level) ? saved.level : 'middle',
+    group: Object.hasOwn(classSizes, saved.group) ? saved.group : 'medium'
+  };
+  // run：哪一堂、第幾段、每段在第幾毫秒開始、暫停前累積多久、這次從什麼時候開始跑
+  let run = read(sessionStorage, 'insect-class');
+  if (!run || !lessons.some(l => l.id === run.id) || Date.now() - run.touched > 6 * 36e5) run = null;
+  const lessonNow = () => lessons.find(l => '#' + l.id === location.hash) || lessons[0];
+  const titleOf = (id, lesson) => id === 'observe' && lesson.no === 6 ? '看標本' : titles[id];
+  const total = () => run.spent + (run.since ? Date.now() - run.since : 0);
+  const clock = ms => { const s = Math.floor(Math.abs(ms) / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  const store = () => { if (run) run.touched = Date.now(); keep(sessionStorage, 'insect-class', run); };
+  const setup = () => ({...run.choice, lesson: lessons.find(l => l.id === run.id)});
+  let awake;
+  async function stayAwake() { try { awake = await navigator.wakeLock?.request('screen'); } catch { /* 省電模式不給，照樣計時 */ } }
+
+  function speech(id, lesson) {
+    const n = notes[lesson.id], plan = window.LESSON_PLANS[lesson.id];
+    switch (id) {
+      case 'opening': return esc(n.open).split('……').map(part => `<p>${part}</p>`).join('<small>等孩子回答</small>') + (n.without ? `<small>${esc(n.without)}</small>` : '');
+      case 'build': return plan.make ? '<p>標本又乾又脆，輕輕放，不要捏腳。昆蟲針由老師來拿。</p>' : `<p>跟我唸一次：${esc(kitOf(lesson.id).chant)}。</p>`;
+      case 'knowledge': return `<p>${plan.ask.match(/「([^」]+)」$/)[1]}</p><small>問完，心裡數三下，等孩子想</small>`;
+      case 'observe': return lesson.no === 2 ? '<p>先安靜聽一分鐘。聽到什麼，用手比給我看。</p>' : '<p>先安靜看十秒。看到什麼，用「我看到」開頭告訴我。</p>';
+      case 'closing': return `<p>${esc(n.close)}</p>`;
+    }
+  }
+  function tasks(id, options) {
+    const list = stepsFor(id, options), plan = window.LESSON_PLANS[options.lesson.id];
+    if (id === 'build' && !plan.make) return list.slice(1);
+    if (id === 'knowledge') return list.map(item => item === plan.ask ? item.replace(/：「[^」]+」$/, '上面這一句。').replace('問上面', '，問上面').replace('再，問', '再問') : item);
+    return options.lesson.no === 2 && id === 'observe' ? list.map(item => item.replace('先安靜聽一分鐘。', '')) : list;
+  }
+
+  function showSetup(focus) {
+    document.body.classList.remove('on');
+    const lesson = lessonNow(), options = {...choice, lesson}, minutes = minutesFor(options);
+    const pick = (name, label, list) => `<fieldset><legend>${label}</legend><div>${list.map(([value, text]) => `<label><input type="radio" name="${name}" value="${value}"${String(choice[name]) === String(value) ? ' checked' : ''}><span>${text}</span></label>`).join('')}</div></fieldset>`;
+    view.innerHTML = `<nav class="cl-tabs" aria-label="選一堂課">${lessons.map(l => `<a href="#${l.id}" title="${esc(l.title)}" aria-label="第 ${l.no} 堂 ${esc(l.title)}"${l === lesson ? ' aria-current="page"' : ''}>${l.no}</a>`).join('')}</nav>
+      <h1>第 ${lesson.no} 堂　${esc(lesson.title)}</h1>
+      <form class="cl-set">${pick('duration', '課長', [[60, '60 分鐘'], [90, '90 分鐘']])}${pick('level', '年級', Object.entries(grades).map(([k, v]) => [k, v.label]))}${pick('group', '人數', Object.entries(classSizes).map(([k, v]) => [k, v.label]))}</form>
+      <div class="cl-start"><button type="button" class="cl-big" id="begin">開始上課</button><a href="first-time.html#${lesson.id}">第一次教？先看五分鐘小抄</a></div>
+      <div class="cl-two"><section><h2>今天的順序</h2><ol class="cl-plan">${ids.map((id, i) => `<li><strong>${titleOf(id, lesson)}</strong><span>${minutes[i]} 分</span></li>`).join('')}</ol></section>
+      <section><h2>先放在手邊</h2><ul>${window.bringList(lesson)}</ul></section></div>`;
+    view.querySelector('.cl-set').onchange = event => {
+      const {name, value} = event.target;
+      choice[name] = name === 'duration' ? Number(value) : value;
+      keep(localStorage, 'insect-class-choice', choice); showSetup();
+      view.querySelector(`[name="${name}"][value="${value}"]`).focus();
+    };
+    view.querySelector('#begin').onclick = () => {
+      run = {id: lesson.id, choice: {...choice}, step: 0, starts: [0], spent: 0, since: Date.now(), done: false};
+      store(); stayAwake(); showStep(true);
+    };
+    document.title = '一鍵上課｜第 ' + lesson.no + ' 堂 ' + lesson.title;
+    if (focus) { scrollTo(0, 0); document.querySelector('#main').focus({preventScroll: true}); }
+  }
+
+  function goTo(step) {
+    if (step >= ids.length) { run.spent = total(); run.since = 0; run.done = true; store(); awake?.release?.(); return showDone(); }
+    run.step = step; run.done = false;
+    run.starts[step] ??= total();
+    store(); showStep(true);
+  }
+
+  function showStep(focus) {
+    document.body.classList.add('on');
+    const options = setup(), {lesson} = options, id = ids[run.step], n = notes[lesson.id], next = ids[run.step + 1], minutes = minutesFor(options);
+    const link = {...linksFor(lesson.id), opening: null}[id];
+    view.innerHTML = `<div class="cl-bar"><p>第 ${lesson.no} 堂　${esc(lesson.title)}</p><button type="button" id="end">下課</button></div>
+      <nav class="cl-steps" aria-label="整堂課的五段">${ids.map((x, i) => `<button type="button" data-step="${i}" class="${i < run.step ? 'past' : ''}"${i === run.step ? ' aria-current="step"' : ''}><i></i>${titleOf(x, lesson)}</button>`).join('')}</nav>
+      <div class="cl-now"><h1 tabindex="-1">${titleOf(id, lesson)}</h1><div class="cl-clock"><div role="timer"><b></b><small></small></div><button type="button" id="pause"></button></div></div>
+      <p class="cl-tip" role="status"></p>
+      <div class="cl-body"><div><section class="cl-say"><h2>照著唸</h2>${speech(id, lesson)}</section>
+          ${link ? `<div class="cl-open"><a href="${link[0]}" target="insect-show">${link[1]}</a></div>` : ''}</div>
+        <section class="cl-do"><h2>你要做的事</h2><ul>${tasks(id, options).map(item => `<li>${item}</li>`).join('')}</ul></section></div>
+      <details class="cl-help"><summary>卡住了，或有孩子先做完</summary><p>${esc(n.rescue)}</p><p>先做完的孩子，兩人一台平板玩<a href="review.html#${lesson.id}" target="insect-show">蟲蟲偵探</a>，或畫<a href="worksheet.html#${lesson.id}" target="insect-show">學習單</a>。</p><p>孩子哭了、怕了、動物跑出來，看<a href="moments.html" target="insect-show">臨場怎麼說</a>。</p></details>
+      <div class="cl-foot"><button type="button" class="back" id="back"${run.step ? '' : ' disabled'}>上一段</button><button type="button" class="cl-big" id="next">${next ? `下一段：${titleOf(next, lesson)}　${minutes[run.step + 1]} 分` : '下課'}</button></div>`;
+    view.querySelector('#next').onclick = () => goTo(run.step + 1);
+    view.querySelector('#back').onclick = () => goTo(run.step - 1);
+    view.querySelector('#end').onclick = () => goTo(ids.length);
+    view.querySelectorAll('[data-step]').forEach(x => { x.onclick = () => goTo(+x.dataset.step); });
+    view.querySelector('#pause').onclick = () => {
+      if (run.since) { run.spent = total(); run.since = 0; } else { run.since = Date.now(); stayAwake(); }
+      store(); tick();
+    };
+    document.title = titleOf(id, lesson) + '｜第 ' + lesson.no + ' 堂';
+    tick();
+    if (focus) { scrollTo(0, 0); view.querySelector('h1').focus({preventScroll: true}); }
+  }
+
+  // 每段剩幾分鐘。進這一段時已經比預定晚三分鐘以上，就說這段可以省什麼。
+  function tick() {
+    if (!run || run.done || !document.body.classList.contains('on')) return;
+    const minutes = minutesFor(setup()), id = ids[run.step], left = minutes[run.step] * 6e4 - (total() - run.starts[run.step]);
+    const planned = minutes.slice(0, run.step).reduce((a, b) => a + b, 0), late = Math.floor(run.starts[run.step] / 6e4 - planned);
+    const over = left < 0;
+    view.classList.toggle('over', over);
+    view.querySelector('.cl-clock b').textContent = clock(over ? left : left + 999);
+    view.querySelector('.cl-clock small').textContent = over ? '超過的時間' : run.since ? '這一段還剩' : '暫停中';
+    view.querySelector('#pause').textContent = run.since ? '暫停' : '繼續';
+    const save = {knowledge: '這段只講一張圖，留時間看昆蟲和洗手。', observe: '每人找到一個地方就換手，留時間洗手。', closing: '先洗手，收尾的問題排隊時再問。'}[id];
+    const tip = late >= 3 && save ? `比預定慢了 ${late} 分鐘。${save}`
+      : over ? '時間到了，手上的事收一下，就換下一段。'
+      : id === 'build' && left <= 3e5 ? '剩五分鐘。先巡桌，幫進度卡住的孩子。' : '';
+    const box = view.querySelector('.cl-tip');
+    if (box.textContent !== tip) box.textContent = tip;
+  }
+
+  function showDone() {
+    document.body.classList.remove('on'); view.classList.remove('over');
+    const {lesson} = setup(), next = lessons.find(l => l.no === lesson.no + 1);
+    view.innerHTML = `<div class="cl-done"><h1 tabindex="-1">第 ${lesson.no} 堂上完了</h1><p>總共 ${Math.max(1, Math.round(run.spent / 6e4))} 分鐘。辛苦了！</p>
+      <section><h2>趁還記得，傳給家長</h2><p>加一句今天看到的事，家長會更有感覺。傳到群組時，不寫個別孩子的名字。</p>
+        <textarea id="message" rows="13" aria-label="傳給家長的訊息">${esc(window.parentMessage(lesson, new URL('review.html#' + lesson.id, location.href).href))}</textarea>
+        <div class="cl-start"><button type="button" class="cl-big" id="copy">複製訊息</button><span role="status"></span></div></section>
+      <section><h2>接下來</h2><ul><li><a href="take-home.html#${lesson.id}">印聯絡簿小卡</a>　給沒有用 LINE 的家長</li>${next ? `<li><a href="first-time.html#${next.id}">看第 ${next.no} 堂的小抄</a>　${esc(next.title)}</li>` : ''}<li><button type="button" class="link" id="again">回到課堂</button>　按錯了，課還沒上完</li></ul></section></div>`;
+    view.querySelector('#copy').onclick = async () => {
+      const box = view.querySelector('#message'), status = view.querySelector('.cl-done .cl-start span');
+      try { await navigator.clipboard.writeText(box.value); status.textContent = '複製好了，到 LINE 或聯絡簿貼上。'; }
+      catch { box.focus(); box.select(); status.textContent = '文字已經選好，長按或按 Ctrl+C 複製。'; }
+    };
+    view.querySelector('#again').onclick = () => { run.since = Date.now(); stayAwake(); goTo(run.step); };
+    document.title = '第 ' + lesson.no + ' 堂上完了｜一鍵上課';
+    scrollTo(0, 0); view.querySelector('h1').focus({preventScroll: true});
+  }
+
+  const show = focus => {
+    if (run && run.id === lessonNow().id) return run.done ? showDone() : showStep(focus);
+    showSetup(focus);
+  };
+  addEventListener('hashchange', () => show(true));
+  addEventListener('visibilitychange', () => { if (!document.hidden && run?.since) { stayAwake(); tick(); } });
+  document.querySelector('.skip').onclick = event => { event.preventDefault(); document.querySelector('#main').focus(); };
+  setInterval(tick, 500);
+  show(false);
+})();
+</script>
+</body>
+</html>

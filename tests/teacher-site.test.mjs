@@ -76,6 +76,7 @@ test('teacher home, lesson links, projection, 3D assembly and teaching timeline'
     const links = await page.locator('#lessonInfo .lesson-actions a').evaluateAll(items => items.map(a => a.href));
     const material = home + 'materials.html#';
     assert.deepEqual(links, [
+      home + 'class.html#c' + id,
       home + 'first-time.html#c' + id,
       material + (number === 1 ? 'c01/reference' : 'c' + id),
       material + (number === 1 ? 'c01/knowledge' : 'knowledge/c' + id) + '/project/1',
@@ -419,4 +420,55 @@ test('臨場怎麼說：十種狀況各有一句短話和一件事，連結都�
   assert.match(page, /馬上打 119/);
   for (const [, link] of page.matchAll(/href="(?!https?:|#|styles)(?:\.\/)?([^"#?]+)/g)) await read(link);
   for (const name of ['index.html', 'first-time.html', 'app.js']) assert.match(await read(name), /moments\.html/);
+});
+
+test('一鍵上課：八堂都能從開場走到下課，分鐘數和時間表一致，關掉再開還在原來那一段', async t => {
+  const browser = await chromium.launch({executablePath: process.env.CHROME_PATH});
+  t.after(() => browser.close());
+  const context = await browser.newContext({viewport: {width: 390, height: 844}}), page = await context.newPage(), errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.clock.install({time: new Date('2026-01-05T10:00:00')});
+  const url = new URL('../dist/class.html', import.meta.url).href;
+  await page.goto(url + '#c01');
+  const sums = await page.evaluate(() => { const {grades, classSizes, minutesFor} = window.CLASS_PLAN; return [60, 90].flatMap(duration => Object.keys(grades).flatMap(level => Object.keys(classSizes).map(group => [duration, minutesFor({level, group, duration}).reduce((a, b) => a + b), Math.min(...minutesFor({level, group, duration}))]))); });
+  assert.equal(sums.length, 24);
+  for (const [duration, sum, least] of sums) { assert.equal(sum, duration); assert.ok(least >= 3); }
+  for (let no = 1; no < 9; no++) {
+    await page.goto('about:blank'); await page.goto(url + '#c0' + no);
+    await page.click('#begin');
+    for (let step = 0; step < 5; step++) {
+      const text = await page.locator('#view').innerText();
+      assert.doesNotMatch(text, /undefined|null|NaN/, `第 ${no} 堂第 ${step + 1} 段`);
+      assert.ok((await page.locator('.cl-say p').first().innerText()).length > 5);
+      assert.ok(await page.locator('.cl-do li').count() >= 1);
+      if (step > 0 && step < 4) {
+        const box = await page.locator('.cl-open a').boundingBox();
+        assert.ok(box.y + box.height < 844 - 77, `第 ${no} 堂第 ${step + 1} 段要打開的頁面，手機第一個畫面就要看得到`);
+      }
+      await page.click('#next');
+    }
+    assert.match(await page.locator('#message').inputValue(), new RegExp('第 ' + no + ' 堂'));
+  }
+  // 上到一半關掉再打開：段落和時間都還在。慢了三分鐘以上，才說這段可以省什麼。
+  await page.goto('about:blank'); await page.goto(url + '#c03');
+  await page.evaluate(() => { sessionStorage.clear(); localStorage.clear(); });
+  await page.goto('about:blank'); await page.goto(url + '#c03');
+  await page.click('#begin'); await page.clock.runFor(9 * 6e4);
+  assert.match(await page.locator('.cl-tip').innerText(), /時間到了/);
+  await page.click('#next'); await page.clock.runFor(26 * 6e4);
+  assert.match(await page.locator('.cl-tip').innerText(), /剩五分鐘/);
+  await page.click('#next'); await page.clock.runFor(1000);
+  assert.equal(await page.locator('.cl-tip').innerText(), '');
+  await page.click('#back'); await page.clock.runFor(10 * 6e4); await page.click('[data-step="3"]');
+  await page.clock.runFor(1000);
+  assert.equal(await page.locator('.cl-tip').innerText(), '', '45 分鐘準時進到看昆蟲');
+  await page.click('#pause'); const held = await page.locator('.cl-clock b').innerText();
+  await page.clock.runFor(5 * 6e4);
+  assert.equal(await page.locator('.cl-clock b').innerText(), held);
+  await page.click('#pause'); await page.clock.runFor(14 * 6e4); await page.click('#next'); await page.clock.runFor(1000);
+  assert.match(await page.locator('.cl-tip').innerText(), /慢了 4 分鐘/);
+  await page.goto('about:blank'); await page.goto(url + '#c03');
+  assert.equal(await page.locator('h1').innerText(), '洗手收尾');
+  assert.deepEqual(errors, []);
+  await context.close();
 });

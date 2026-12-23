@@ -99,7 +99,7 @@
       <header class="ft-head"><p>第 ${lesson.no} 堂　上課前五分鐘看這一頁</p><h1>${esc(lesson.title)}</h1></header>
       <section class="ft-line"><b>整堂課只要記住這一句</b><p>${esc(n.line)}</p></section>
       <ol class="ft-order" aria-label="60 分鐘的順序">${order.map(([m, t, d]) => `<li><span>${m} 分</span><strong>${t}</strong>${esc(d)}</li>`).join('')}</ol>
-      <p class="ft-order-note">這是 60 分鐘、中年級、5–14 人的排法。<a href="lesson-timeline.html#${lesson.id}">換 90 分鐘、年級或人數</a></p>
+      <p class="ft-order-note">這是 60 分鐘、中年級、5–14 人的排法。<a href="lesson-timeline.html#${lesson.id}">換 90 分鐘、年級或人數</a>。上課時打開<a href="class.html#${lesson.id}">一鍵上課</a>，會照這個順序帶著你走。</p>
       <div class="ft-grid">
         <section class="ft-box wide"><h2>上課前，先拿這三樣</h2><ul class="ft-bring">${window.bringList(lesson)}</ul></section>
         <section class="ft-box wide"><h2>你先懂這三件事</h2><ol class="ft-know">${n.know.map(([t, d]) => `<li><strong>${esc(t)}</strong><span>${esc(d)}</span></li>`).join('')}</ol></section>
@@ -116,7 +116,7 @@
           <textarea id="message" rows="13" aria-label="傳給家長的訊息">${esc(window.parentMessage(lesson, new URL('review.html#' + lesson.id, location.href).href))}</textarea>
           <div class="ft-copy"><button type="button" id="copy">複製訊息</button><span role="status"></span></div></section>
       </div>
-      <nav class="ft-next" aria-label="接著準備"><a class="main" href="${slides}">開課堂投影</a><a href="materials.html#${lesson.id}">看完整教案</a><a href="moments.html">臨場怎麼說</a><button type="button" id="print">印成一張 A4</button></nav>`;
+      <nav class="ft-next" aria-label="接著準備"><a class="main" href="class.html#${lesson.id}">一鍵上課</a><a href="${slides}">開課堂投影</a><a href="materials.html#${lesson.id}">看完整教案</a><a href="moments.html">臨場怎麼說</a><button type="button" id="print">印成一張 A4</button></nav>`;
     document.title = '第一次教｜第 ' + lesson.no + ' 堂 ' + lesson.title;
     sheet.querySelector('#print').onclick = () => print();
     sheet.querySelector('#copy').onclick = async () => {

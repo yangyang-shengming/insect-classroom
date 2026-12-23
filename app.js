@@ -97,7 +97,7 @@
       ${lesson.sources?.length ? '<details class="fold"><summary>教材來源</summary>' + list(lesson.sources) + '</details>' : ''}`;
     return `<div class="page course-page motion"><a href="#courses" class="back">課程總覽</a>
       <header class="course-head"><div><span class="lesson-no">第 ${num(lesson.no)} 堂</span><h1>${escape(lesson.title)}</h1>
-      <p>${escape(lesson.summary)}</p><div class="buttons">${button('first-time.html#'+lesson.id,'第一次教這堂？看小抄','solid')}${button('lesson-timeline.html#'+lesson.id,'看帶課時間表','light')}${button(knowledgeSlides,'開啟課堂投影','light')}<button type="button" class="button light" data-action="print">列印備課講義</button></div></div>
+      <p>${escape(lesson.summary)}</p><div class="buttons">${button('first-time.html#'+lesson.id,'第一次教這堂？看小抄','solid')}${button('class.html#'+lesson.id,'一鍵上課','light')}${button('lesson-timeline.html#'+lesson.id,'看帶課時間表','light')}${button(knowledgeSlides,'開啟課堂投影','light')}<button type="button" class="button light" data-action="print">列印備課講義</button></div></div>
       ${image(lesson.image, lesson.title + '課程封面', 'cover')}</header>
       <div class="lesson-layout"><nav class="lesson-nav" aria-label="課堂內容"><b>本堂內容</b>${menu}</nav>
       <div class="lesson-main"><div class="goal"><h2>上完這堂</h2><p>${escape(lesson.goal)}</p></div>
