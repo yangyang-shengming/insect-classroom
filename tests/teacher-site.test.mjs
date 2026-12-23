@@ -68,6 +68,7 @@ test('teacher home, lesson links, projection, 3D assembly and teaching timeline'
 
   await page.goto(home);
   assert.equal(await page.locator('h1').innerText(), '備課昆蟲架');
+  assert.equal(await page.locator('.lesson-links a[href="review.html"]').innerText(), '給孩子玩：蟲蟲偵探');
   const choices = page.locator('#lessonChips button[data-l]');
   assert.equal(await choices.count(), 8);
   for (let number = 1; number <= 8; number++) {
