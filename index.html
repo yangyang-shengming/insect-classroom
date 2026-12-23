@@ -486,10 +486,8 @@ body[data-view="workshop"] #workshop{display:block}
 .ws-intro{margin-top:26px;background:linear-gradient(#2e1d10,#22150b);border-radius:16px;padding:18px 20px;box-shadow:inset 0 0 0 2px #3a2614,0 10px 24px rgba(0,0,0,.35)}
 .ws-intro h2{margin:0 0 6px;font-size:28px;color:var(--cream)}
 .ws-intro p{margin:0;color:var(--sand);font-size:15px;line-height:1.75}
-.ws-legend{display:flex;gap:10px 16px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--sand);align-items:center}
-.ws-src{margin-top:10px;font-size:12px;color:var(--muted);line-height:1.6}
 .stat{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap}
-.stat.ready{background:#3f8f4e;color:#fff}.stat.partial{background:#c98612;color:#fff}.stat.todo{background:#5a4a3a;color:#ecdcbc}
+.stat.ready{background:#3f8f4e;color:#fff}.stat.extra{background:#5a4a3a;color:#ecdcbc}
 .ws-group{margin-top:46px}
 .bench{border-radius:14px 14px 4px 4px;padding-top:6px;
   background:radial-gradient(circle,rgba(40,22,8,.35) 2px,transparent 2.6px) 0 0/22px 22px,linear-gradient(#9c7448,#835c35);
@@ -508,7 +506,6 @@ body[data-view="workshop"] #workshop{display:block}
 .kitbox .art img{width:100%;height:100%;object-fit:cover;display:block}
 .kitbox .lbl{padding:6px 6px 8px;font-weight:900;font-size:14px;color:#3a220e;line-height:1.25}
 .kitbox .tape{position:absolute;left:50%;top:6px;width:64px;height:14px;margin-left:-38px;background:rgba(240,226,190,.75);transform:rotate(-3deg);z-index:2}
-.kit.todo .art{filter:saturate(.35) opacity(.8)}
 .kit .board{margin:0 -10px}
 .kit .plaque{gap:6px}
 body[data-view="workshop"] .kit .board::before{background:linear-gradient(#e2b47a,#c08a50)}
@@ -563,6 +560,7 @@ body[data-view="workshop"] .kit .board::after{background:linear-gradient(#9a6332
 .kover .sec{margin-top:22px}
 .kover .sec h4{margin:0 0 8px;font-size:13px;letter-spacing:.16em;color:#9a7d52}
 .kover ul{margin:0;padding-left:20px;font-size:15px;line-height:1.85}
+.kover a.lessonchip{color:inherit}
 .kover .lessonchip{display:inline-block;background:#fffaf0;border:1px solid #d8c39a;border-radius:999px;padding:5px 12px;font-size:14px;font-weight:700;margin:0 6px 6px 0}
 .kover .note{font-size:12px;color:#8a7458;font-style:italic;margin-top:6px}
 .kover .start{margin-top:24px}
@@ -1345,9 +1343,9 @@ const LEVEL = {
   3:{t:'只做盒內觀察',d:'有夾力、刺、毒針或容易受傷，牠留在盒中，學生隔著盒子看。',c:'lv3',e:'<span style="color:var(--stop)">●</span>'}
 };
 const SRC = {
-  guide:{c:'g',t:'內容來自公司既有的「飼養與觀察指南」。'},
-  adapted:{c:'g',t:'依公司既有的同類指南改寫，並補上這個物種的特色。'},
-  draft:{c:'d',t:'新撰草稿：公司還沒有這個物種的指南。飼養數字與餌料請依公司實際提供的為準，上線前請審閱。'}
+  guide:{c:'g',t:'內容依公司的「飼養與觀察指南」整理。'},
+  adapted:{c:'g',t:'依公司同類動物的「飼養與觀察指南」整理，再加上牠的特色。'},
+  draft:{c:'d',t:'餵什麼、溫度和濕度多少，請以領到牠時附的飼養說明為準。'}
 };
 
 /* =========================================================
@@ -1616,25 +1614,26 @@ const KIT_GROUPS=[
   {k:'specimen', t:'標本手作', s:'封埋、展足、星空瓶等標本類手作'},
   {k:'tool', t:'觀察工具', s:'帶孩子近距離觀察用的配件'}
 ];
-const KIT_SRC='手作清單與「這個手作用在哪堂課」都來自 Drive 上的《羊羊昆蟲教案_活體對照清單》（配件教材欄）。';
+// course：現在八堂課裡用到它的那一堂；null 是八堂沒有安排、可以加做的。
+// 還沒有組裝說明的（status:'todo'）先不在工坊列出，補齊步驟後拿掉 status 就會出現。
 const KITS=[
-  {id:'snail', name:'蝸牛積木', group:'brick', icon:'snail', lessons:['1｜大自然的清道夫']},
-  {id:'mosquito', name:'蚊子積木', group:'brick', icon:'mosquito', lessons:['13｜第4堂課：國外的訪客'], photos:[['insect-shelf/craft/mosquito/p-02.jpg','完成品長這樣'],['insect-shelf/craft/mosquito/p-03.jpg','零件一覽'],['insect-shelf/craft/mosquito/p-04.jpg','步驟 1'],['insect-shelf/craft/mosquito/p-05.jpg','步驟 2'],['insect-shelf/craft/mosquito/p-06.jpg','步驟 3'],['insect-shelf/craft/mosquito/p-07.jpg','步驟 4'],['insect-shelf/craft/mosquito/p-08.jpg','步驟 5'],['insect-shelf/craft/mosquito/p-09.jpg','步驟 6'],['insect-shelf/craft/mosquito/p-10.jpg','步驟 7'],['insect-shelf/craft/mosquito/p-11.jpg','步驟 8'],['insect-shelf/craft/mosquito/p-12.jpg','完成！']]},
-  {id:'butterfly', name:'蝴蝶積木', group:'brick', icon:'butterfly', lessons:['3｜昆蟲口器大揭秘']},
-  {id:'moth', name:'飛蛾積木', group:'brick', icon:'moth', status:'todo', lessons:['4｜昆蟲音樂家']},
-  {id:'mantis', name:'螳螂積木', group:'brick', icon:'mantis', lessons:['6｜昆蟲寫生命記']},
-  {id:'ladybug', name:'瓢蟲積木', group:'brick', icon:'ladybug', lessons:['9｜野外求生大不易']},
-  {id:'scorpion', name:'蠍子積木', group:'brick', icon:'scorpion', lessons:['11｜第2堂課：節肢動物大家族']},
-  {id:'spider', name:'蜘蛛積木', group:'brick', icon:'spider', lessons:['還沒對應到課程（建議：11｜節肢動物大家族，待確認）']},
-  {id:'grasshopper', name:'蚱蜢積木', group:'brick', icon:'grasshopper', lessons:['12｜第3堂課：小昆蟲大未來']},
-  {id:'rhino', name:'獨角仙積木', group:'brick', icon:'rhino', lessons:['15｜第6堂課：小小昆蟲飼養員']},
-  {id:'dragonfly', name:'蜻蜓積木', group:'brick', icon:'dragonfly', lessons:['16｜第7堂課：水中高手']},
-  {id:'bee', name:'蜜蜂積木', group:'brick', icon:'bee', lessons:['17｜第8堂課：社會性昆蟲']},
-  {id:'eco', name:'昆蟲生態標本', group:'specimen', icon:'diorama', status:'todo', lessons:['5｜昆蟲與牠們的產地']},
-  {id:'resin', name:'蝴蝶封埋標本', group:'specimen', icon:'resin', status:'todo', lessons:['7｜翅膀的秘密']},
-  {id:'jar', name:'昆蟲星空瓶', group:'specimen', icon:'jar', status:'todo', lessons:['8｜第1堂課：標本告訴我的事（星空瓶）']},
-  {id:'pinned', name:'甲蟲展足標本', group:'specimen', icon:'pinned', status:'todo', lessons:['10｜第1堂課：標本告訴我的事']},
-  {id:'observe', name:'昆蟲觀察組', group:'tool', icon:'magnifier', status:'todo', lessons:['14｜第5堂課：隱身高手']}
+  {id:'snail', name:'蝸牛積木', group:'brick', icon:'snail', course:'c01'},
+  {id:'mosquito', name:'蚊子積木', group:'brick', icon:'mosquito', course:'c02', photos:[['insect-shelf/craft/mosquito/p-02.jpg','完成品長這樣'],['insect-shelf/craft/mosquito/p-03.jpg','零件一覽'],['insect-shelf/craft/mosquito/p-04.jpg','步驟 1'],['insect-shelf/craft/mosquito/p-05.jpg','步驟 2'],['insect-shelf/craft/mosquito/p-06.jpg','步驟 3'],['insect-shelf/craft/mosquito/p-07.jpg','步驟 4'],['insect-shelf/craft/mosquito/p-08.jpg','步驟 5'],['insect-shelf/craft/mosquito/p-09.jpg','步驟 6'],['insect-shelf/craft/mosquito/p-10.jpg','步驟 7'],['insect-shelf/craft/mosquito/p-11.jpg','步驟 8'],['insect-shelf/craft/mosquito/p-12.jpg','完成！']]},
+  {id:'butterfly', name:'蝴蝶積木', group:'brick', icon:'butterfly', course:null},
+  {id:'moth', name:'飛蛾積木', group:'brick', icon:'moth', status:'todo', course:null},
+  {id:'mantis', name:'螳螂積木', group:'brick', icon:'mantis', course:'c08'},
+  {id:'ladybug', name:'瓢蟲積木', group:'brick', icon:'ladybug', course:null},
+  {id:'scorpion', name:'蠍子積木', group:'brick', icon:'scorpion', course:'c05'},
+  {id:'spider', name:'蜘蛛積木', group:'brick', icon:'spider', course:null},
+  {id:'grasshopper', name:'蚱蜢積木', group:'brick', icon:'grasshopper', course:'c07'},
+  {id:'rhino', name:'獨角仙積木', group:'brick', icon:'rhino', course:'c04'},
+  {id:'dragonfly', name:'蜻蜓積木', group:'brick', icon:'dragonfly', course:null},
+  {id:'bee', name:'蜜蜂積木', group:'brick', icon:'bee', course:'c03'},
+  {id:'eco', name:'昆蟲生態標本', group:'specimen', icon:'diorama', status:'todo', course:null},
+  {id:'resin', name:'蝴蝶封埋標本', group:'specimen', icon:'resin', status:'todo', course:null},
+  {id:'jar', name:'昆蟲星空瓶', group:'specimen', icon:'jar', status:'todo', course:'c06'},
+  {id:'pinned', name:'甲蟲展足標本', group:'specimen', icon:'pinned', status:'todo', course:'c06'},
+  {id:'observe', name:'昆蟲觀察組', group:'tool', icon:'magnifier', status:'todo', course:null}
 ];
 /* ---- 3D 積木：顏色、零件、步驟（依 JIE STAR 原廠說明書整理成小步驟） ---- */
 const KC={y:['黃色','#f2c230'],o:['深橘色','#c0612b'],b:['咖啡色','#6e3f22'],k:['黑色','#2a2522'],e:['眼睛','eye'],
@@ -1767,20 +1766,20 @@ const B3D={
 };
 
 KITS.forEach(k=>{ if(B3D[k.id]){ k.b3d=B3D[k.id]; k.mode='3d'; k.status='ready'; k.manual=[1,2].map(i=>`insect-shelf/craft/${k.id}/manual-${i}.jpg`); } });
-const KSTAT={ready:{c:'ready',t:'3D 教學完成'},partial:{c:'partial',t:'步驟圖待補'},todo:{c:'todo',t:'教學待補'}};
+const kitLesson=k=>{ const l=k.course&&LESSONS.find(x=>'c'+x.no===k.course);
+  return l?`<a class="lessonchip" href="materials.html#${k.course}">第 ${Number(l.no)} 堂　${l.t}</a>`:'<span class="lessonchip">加做的手作</span><div class="note">八堂課沒有安排這一個，想多做一個時可以用。</div>'; };
+const kitTag=k=>k.course?`第 ${Number(k.course.slice(1))} 堂`:'加做';
 const kitArt=k=>k.icon==='photo'?`<img src="${k.cover}" alt="${k.name}完成品">`:IC[k.icon]();
 
 function renderWorkshop(){
   const w=$('#workshop');
-  const ready=KITS.filter(k=>k.status!=='todo').length;
+  const shown=KITS.filter(k=>k.status!=='todo');
   w.innerHTML=`<div class="ws-intro"><h2>手作工坊</h2>
-    <p>選今天手上的材料包。點開標有「3D」的盒子，就能一塊一塊看怎麼組。上課時按「投影模式」，讓孩子跟著組。</p>
-    <div class="ws-legend"><span class="stat ready">3D 教學完成</span>可以一步一步 3D 組裝 <span class="stat todo">教學待補</span>還沒有組裝說明　｜　目前 ${ready} / ${KITS.length} 個有教學</div>
-    <div class="ws-src">${KIT_SRC}</div></div>
-    ${KIT_GROUPS.map(g=>{const ks=KITS.filter(k=>k.group===g.k);return `<section class="ws-group"><div class="shelf-title"><h3>${g.t}</h3><span>${g.s}・${ks.length} 個</span></div>
-      <div class="bench"><div class="kits">${ks.map(k=>`<button class="kit ${k.status}" data-kit="${k.id}" aria-label="${k.name}，${KSTAT[k.status].t}，打開組裝教學">
+    <p>選今天手上的材料包。點開盒子，就能一塊一塊轉著看怎麼組。上課時按「投影模式」，讓孩子跟著組。盒子下面寫著用在第幾堂。</p></div>
+    ${KIT_GROUPS.map(g=>{const ks=shown.filter(k=>k.group===g.k).sort((a,b)=>(a.course||'z').localeCompare(b.course||'z'));return !ks.length?'':`<section class="ws-group"><div class="shelf-title"><h3>${g.t}</h3><span>${g.s}・${ks.length} 個</span></div>
+      <div class="bench"><div class="kits">${ks.map(k=>`<button class="kit ${k.status}" data-kit="${k.id}" aria-label="${k.name}，${kitTag(k)}，打開組裝教學">
         <div class="kitbox"><div class="top"></div><div class="side"></div><div class="front"><span class="tape"></span>${k.mode==='3d'?'<span class="b3">3D</span>':''}<div class="art">${kitArt(k)}</div><div class="lbl">${k.name}</div></div></div>
-        <div class="board"><div class="plaque"><span class="stat ${KSTAT[k.status].c}">${KSTAT[k.status].t}</span></div></div></button>`).join('')}</div></div></section>`;}).join('')}`;
+        <div class="board"><div class="plaque"><span class="stat ${k.course?'ready':'extra'}">${kitTag(k)}</span></div></div></button>`).join('')}</div></div></section>`;}).join('')}`;
   w.querySelectorAll('.kit').forEach(b=>b.onclick=()=>openKit(b.dataset.kit));
 }
 
@@ -1802,10 +1801,10 @@ function kPiles(k){ const n={}; Object.values(k.b3d.parts).forEach(([,c])=>n[c]=
 function kChip(k,id){ const [nm,c]=k.b3d.parts[id]; return `<span class="kpart"><b>${id}</b>${kDot(c)}${c==='e'?'':KC[c][0]+' '}${nm}</span>`; }
 function openKit(id){
   v3Dispose(); curKit=KITS.find(k=>k.id===id); kIdx=0;
-  const k=curKit, S=KSTAT[k.status];
+  const k=curKit;
   const stepsN = k.mode==='3d' ? k.b3d.steps.length : (k.steps||[]).filter(s=>!s.sp).length;
   $('#kSheet').innerHTML=`<div class="khead"><h2 id="kName">${k.name}</h2>
-      <div class="meta"><span class="stat ${S.c}">${S.t}</span>${stepsN?`<span class="m">${stepsN} 個小步驟</span>`:''}${k.mode==='3d'?`<span class="m">${Object.keys(k.b3d.parts).length} 個零件</span>`:''}</div>
+      <div class="meta">${stepsN?`<span class="m">${stepsN} 個小步驟</span>`:''}${k.mode==='3d'?`<span class="m">${Object.keys(k.b3d.parts).length} 個零件</span>`:''}</div>
       <span class="sp"></span>
       <button class="kbtn" id="kProj" ${stepsN?'':'disabled'}>投影模式</button>
       <button class="kbtn brass kclose" id="kClose" aria-label="關閉">×</button></div>
@@ -1834,18 +1833,17 @@ function kSwipe(el){ let x0=null,y0=null;
   el.addEventListener('touchend',e=>{if(x0===null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dy)<50)goKit(kIdx+(dx<0?1:-1));},{passive:true}); }
 function kOverview3D(k){
   const D=k.b3d, nP=Object.keys(D.parts).length;
-  const lessonHTML=(k.lessons||[]).map(l=>`<span class="lessonchip">${l}</span>`).join('');
-  const photos=k.photos?`<div class="sec"><h4>公司實拍步驟照片（舊版教學）</h4><div class="kmanual sm">${k.photos.map(([src,t])=>`<a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${k.name}：${t}" loading="lazy"><span>${t}</span></a>`).join('')}</div></div>`:'';
+  const photos=k.photos?`<div class="sec"><h4>實拍步驟照片</h4><div class="kmanual sm">${k.photos.map(([src,t])=>`<a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${k.name}：${t}" loading="lazy"><span>${t}</span></a>`).join('')}</div></div>`:'';
   return `<div class="kover"><div class="hero"><div class="pic">${kitArt(k)}</div><div><h3>${k.name}</h3>
       <p class="lead">用 3D 一步一步看怎麼組：每一步會告訴你「拿哪幾塊」，零件會自己飛到要裝的位置。手指拖曳可以轉著看。</p>
       <div class="kmeta2"><span>JIE STAR ${D.code}</span><span>${nP} 個零件</span><span>${D.steps.length} 個小步驟</span></div></div></div>
     <div class="sec"><h4>組裝口訣（可以先唸給孩子聽）</h4><p class="chant">${D.chant}</p></div>
     <div class="sec"><h4>課前準備：零件依顏色分堆</h4>${kPiles(k)}</div>
     <div class="sec"><h4>帶課建議</h4><ul><li>課前先開「零件點名」那一頁，照顏色把零件分堆、數數看有沒有少。</li>${D.tips.map(t=>`<li>${t}</li>`).join('')}<li>投影給孩子看時，「老師」的小提醒會自動藏起來。</li></ul></div>
-    <div class="sec"><h4>用在哪堂課</h4>${lessonHTML}<div class="note">依《羊羊昆蟲教案_活體對照清單》；每堂課跟手作的對應之後會再一起整理。</div></div>
+    <div class="sec"><h4>用在哪堂課</h4>${kitLesson(k)}</div>
     <div class="sec"><h4>原廠說明書（點圖片可放大）</h4><div class="kmanual">${k.manual.map((src,i)=>`<a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${k.name}原廠說明書第 ${i+1} 張" loading="lazy"><span>第 ${i+1} 張</span></a>`).join('')}</div></div>
     ${photos}
-    <div class="sec"><h4>關於這個 3D</h4><ul class="small"><li>3D 積木是 Claude 依說明書照片推測的「近似造型」，形狀、位置可能跟實體有一點不同，請以實體零件為準。</li><li>零件編號 1～${nP} 是這個網頁自己的編號，方便對照「這一步拿哪幾塊」，跟盒子上的編號無關。</li><li>步驟是依原廠的 ${D.steps[D.steps.length-1].s.split('-')[0]} 大步，再拆成小動作，比較適合孩子一次做一件事。</li><li>如果發現哪一步跟實體不一樣，告訴 Claude「第幾步、哪裡不同」就能修正。</li></ul></div>
+    <div class="sec"><h4>關於這個 3D</h4><ul class="small"><li>3D 積木是依說明書照片做的示意，形狀和位置可能跟實體有一點不同，請以手上的零件為準。</li><li>零件編號 1～${nP} 只用來對照「這一步拿哪幾塊」，跟盒子上的編號無關。</li><li>步驟是依原廠的 ${D.steps[D.steps.length-1].s.split('-')[0]} 大步，再拆成小動作，比較適合孩子一次做一件事。</li></ul></div>
     <button class="kbtn brass start" id="kStart">開始組裝 →</button></div>`;
 }
 function kCaption3D(k,p,pages){
@@ -1889,17 +1887,8 @@ function renderKitStage3D(k,pages,p,st){
   $('#kNext').onclick=()=>goKit(kIdx===pages.length-1?0:kIdx+1);
 }
 function renderKitStage(){
-  const k=curKit, pages=kitPages(k), p=pages[kIdx], st=$('#kStage');
-  if(k.mode==='3d') return renderKitStage3D(k,pages,p,st);
-  if(p.ov){
-    const lessonHTML=(k.lessons||[]).map(l=>`<span class="lessonchip">${l}</span>`).join('');
-    const body=`<div class="sec"><h4>教學狀態</h4><ul><li>這個手作還沒有組裝說明，所以還做不出一步一步的教學。</li><li>需要的素材：組裝說明書的照片、PDF，或組裝影片（任一種都可以）。</li><li>拍照傳給 Claude，就能做成跟其他積木一樣的 3D 一步一步教學。</li></ul></div>`;
-    st.innerHTML=`<div class="kover"><div class="hero"><div class="pic">${kitArt(k)}</div><div><h3>${k.name}</h3>
-        <p class="lead">這個手作的教學還在準備中。</p></div></div>
-      <div class="sec"><h4>用在哪堂課</h4>${lessonHTML}<div class="note">依《羊羊昆蟲教案_活體對照清單》；每堂課跟手作的對應之後會再一起整理。</div></div>
-      ${body}</div>`;
-    return;
-  }
+  const pages=kitPages(curKit);
+  renderKitStage3D(curKit,pages,pages[kIdx],$('#kStage'));
 }
 document.addEventListener('keydown',e=>{
   if(!$('#kitModal').classList.contains('open')) return;
@@ -1955,7 +1944,7 @@ const TOUR=[
    text:'按下去整個架子會關燈，兩隻蠍子會發出藍綠色螢光，可以先預習課堂上的效果。',
    before:()=>{ensureHome();}},
   {sel:'#mSide', title:'這是牠的備課圖鑑',
-   text:'插圖、名字和上手等級都在這一頁。最下面的「註」會說明這份資料是公司原本的指南，還是待審閱的新草稿。',
+   text:'插圖、名字和上手等級都在這一頁。最下面的「註」會告訴你飼養方式以哪一份說明為準。',
    before:()=>ensureModal('profile')},
   {sel:'#mTabs', title:'六條書籤＝六章內容',
    text:'小檔案、飼養重點、觀察重點、安全提醒、知識大挑戰、搭配課程。點書籤就翻到那一章；用手機時，在內容上左右滑也能換。',

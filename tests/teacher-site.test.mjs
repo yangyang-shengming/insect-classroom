@@ -90,7 +90,17 @@ test('teacher home, lesson links, projection, 3D assembly and teaching timeline'
 
   await page.goto(home + 'insect-shelf/index.html#workshop');
   await page.waitForURL(home + 'index.html#workshop');
-  assert.equal(await page.locator('.kit.ready').count(), 11);
+  assert.equal(await page.locator('.kit').count(), 11, '只列出有組裝步驟的手作');
+  // 每個手作標的堂次，要和那一堂教案的手作一致。
+  const crafts = await page.locator('.kit').evaluateAll(kits => kits.map(kit => [kit.querySelector('.lbl').textContent, kit.querySelector('.stat').textContent]));
+  const { readFileSync } = await import('node:fs');
+  const plans = {};
+  new Function('window', readFileSync(new URL('../lessons.js', import.meta.url), 'utf8'))(plans);
+  for (const [craft, tag] of crafts) {
+    const used = plans.TEACHER_DATA.lessons.filter(lesson => lesson.flow.includes('動手做：' + craft)).map(lesson => '第 ' + lesson.no + ' 堂');
+    assert.deepEqual([tag], used.length ? used : ['加做'], craft);
+  }
+  assert.doesNotMatch(await page.content(), /新撰草稿|教學待補|請審閱|待確認|Claude|Drive/);
   await page.locator('[data-kit="mosquito"]').click();
   assert.match(await page.locator('#kSheet .khead').innerText(), /22 個零件/);
   await page.locator('#kStart').click();
