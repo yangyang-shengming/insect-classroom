@@ -135,7 +135,24 @@
 .school-course dd { margin: 0; }
 .catalog-note { color: var(--quiet); font-size: .94rem; border-top: 1px solid var(--rule); padding-top: 16px; }
 
-#kit { padding-top: 0; }
+#kit, #record { padding-top: 0; }
+.school-facts { margin-top: 10px; font-weight: 700; }
+#hour { padding-top: 0; }
+.school-hour { display: grid; grid-template-columns: 1.3fr 2.4fr 1.45fr 1.45fr 1.1fr; gap: 6px; margin: 24px 0 0; padding: 0; list-style: none; }
+.school-hour li { padding: 14px 16px 16px; border-top: 8px solid var(--green); background: #eef0e5; }
+.school-hour li:nth-child(2) { background: var(--deep); border-color: var(--leaf); color: #fff; }
+.school-hour b { font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.school-hour h3 { font: 700 1.28rem/1.45 var(--book); }
+.school-hour p { margin-top: 2px; font-size: 1rem; text-wrap: pretty; }
+.school-record { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(24px, 5vw, 64px); align-items: center; }
+.school-record .button { margin-top: 18px; }
+.school-record table { width: 100%; border-collapse: collapse; background: #fff; table-layout: fixed; }
+.school-record caption { padding-bottom: 6px; color: var(--quiet); font-size: .9rem; text-align: right; }
+.school-record :is(th, td) { padding: 10px 12px; border: 1px solid #c6cebd; text-align: center; font-size: 1rem; line-height: 1.45; }
+.school-record tbody td { font-size: 1.4rem; font-weight: 700; color: var(--deep); }
+.school-record thead :is(td, th) { font-weight: 600; vertical-align: top; text-align: left; }
+.school-record thead td, .school-record tbody th { width: 22%; }
+.school-record tfoot td { color: #425547; text-align: left; }
 .school-kit { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; margin: 26px 0 0; padding: 0; list-style: none; }
 .school-kit img { display: block; width: 100%; height: auto; border: 1px solid #c6cebd; border-radius: 8px; background: #fff; }
 .school-kit p { color: #425547; font-size: 1rem; text-wrap: pretty; }
@@ -179,7 +196,11 @@
   .school-plate { display: flex; gap: 18px; align-items: center; padding: 10px 18px; }
   .school-plate img { width: 42%; max-width: 145px; height: 114px; margin: 0; }
   .school-plate figcaption { display: grid; justify-content: start; border: 0; border-left: 1px solid #bdc6ad; margin: 0; padding: 6px 0 6px 15px; }
-  .school-courses, .sample-grid { grid-template-columns: 1fr; }
+  .school-courses, .sample-grid, .school-record { grid-template-columns: minmax(0, 1fr); }
+  .school-hour { grid-template-columns: minmax(0, 1fr); }
+  .school-hour li { display: grid; grid-template-columns: 3.6em minmax(0, 1fr); column-gap: 10px; padding: 10px 14px; border-top: 0; border-left: 8px solid var(--green); min-height: calc(64px + var(--m) * 2px); align-content: center; }
+  .school-hour li p { grid-column: 2; }
+  .school-record :is(th, td) { padding: 8px; font-size: .94rem; }
   .school-courses > li:nth-child(2) { border-top: 1px solid var(--rule); }
   .school-course > summary { gap: 10px; padding-block: 16px; }
   .school-intro, .section-lead, .school-course dd, .catalog-note,
@@ -192,30 +213,34 @@
 
 /* 選課頁常被印成紙本或存成 PDF。八堂內容全部展開，深色底改成白底省墨。 */
 @media print {
-  @page { size: A4; margin: 12mm 13mm; }
+  @page { size: A4; margin: 10mm 13mm; }
   .school-page { font-size: 10pt; line-height: 1.6; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .school-course > summary::after { content: none !important; }
   .school-page :is(.top, .skip, .buttons, .sample-shortcut, .footer, .school-kit a, .sample-grid .button), #courses .section-lead { display: none; }
   .school-page .page { width: auto; max-width: none; margin: 0; padding-inline: 0; }
-  .school-page h2 { font-size: 17pt; break-after: avoid; }
+  .school-page h2 { font-size: 15pt; line-height: 1.35; break-after: avoid; }
   .school-hero { background: none; color: var(--ink); border-bottom: 2px solid var(--deep); }
-  .school-hero h1 { font-size: 26pt; color: var(--deep); }
+  .school-hero h1 { font-size: 23pt; line-height: 1.2; color: var(--deep); }
   .school-hero .school-kicker { color: var(--ochre); }
   .school-hero-inner { grid-template-columns: minmax(0, 1fr) 44mm; gap: 10mm; padding-block: 0 3mm; } .school-hero .school-kicker { margin-bottom: 0; }
   .school-intro { color: var(--ink); font-size: 11pt; margin-top: 2mm; }
   .school-plate { display: block; padding: 0; background: none; }
   .school-plate img { width: 100%; max-width: none; height: 23mm; }
   .school-plate figcaption { display: flex; border: 0; margin: 0; padding: 0; font-size: 9pt; }
-  .school-section, .school-inquiry { padding-block: 5mm 2mm; } #kit { break-before: page; }
+  .school-section, .school-inquiry { padding-block: 2.5mm 1mm; } #sample .school-kicker { margin: 0; } .school-page .section-lead, .sample-steps p, .room-note { font-size: 9.5pt; line-height: 1.5; }
   .section-lead { max-width: none; margin-top: 1mm; }
   .school-courses { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 8mm; margin-top: 3mm; }
   .school-courses > li, .school-kit > li, .sample-steps li, .sample-images figure, .school-inquiry { break-inside: avoid; }
-  .school-course > summary { padding-block: 2.5mm 1.5mm; grid-template-columns: auto minmax(0, 1fr); gap: 3mm; }
-  .course-text strong { font-size: 13pt; } .course-text > span, .school-course dl, .school-course dd { font-size: 9.5pt; }
-  .school-course dl { gap: .5mm 3mm; padding: 1.5mm 3mm; margin-bottom: 2mm; line-height: 1.5; }
-  .catalog-note { padding-top: 2mm; }
-  .school-kit { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3mm 6mm; margin-top: 2mm; } .school-kit img { aspect-ratio: 2.1; object-fit: cover; object-position: top; }
+  .school-course > summary { min-height: 0; line-height: 1.4; padding-block: 1.6mm 1mm; grid-template-columns: auto minmax(0, 1fr); gap: 3mm; }
+  .course-text strong { font-size: 13pt; } .course-text > span, .school-course dl, .school-course dd { font-size: 9pt; }
+  .school-course dl { gap: .5mm 3mm; padding: 1.5mm 3mm; margin-bottom: 2mm; line-height: 1.4; }
+  .catalog-note { padding-top: 1mm; font-size: 9pt; }
+  .school-kit { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3mm 6mm; margin-top: 2mm; } .school-kit img { aspect-ratio: 3.3; object-fit: cover; object-position: top; }
   .school-kit h3, .sample-steps h3 { font-size: 12pt; margin: 0; } .school-kit p { font-size: 9.5pt; } .school-kit img + p { margin-top: 1.5mm; font-size: 9pt; }
+  .school-facts { margin-top: 1mm; font-size: 10.5pt; }
+  .school-page #hour { padding-block: 1.5mm 0; break-inside: avoid; } #hour .section-lead { margin: 0; font-size: 9.5pt; } #kit { break-before: page; } .school-hour { gap: 1.2mm; margin-top: 2mm; } .school-hour li { padding: 1.5mm 2mm; border-top-width: 1.2mm; } .school-hour li:nth-child(2) { background: #e3ead8; color: var(--ink); border-color: var(--deep); }
+  .school-hour b { font-size: 10pt; } .school-hour h3 { font-size: 11.5pt; } .school-hour p { margin: 0; font-size: 9pt; line-height: 1.45; }
+  .school-record { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 6mm; } .school-record .button { display: none; } .school-record :is(th, td) { padding: .6mm 1.5mm; font-size: 8.6pt; } .school-record tbody td { font-size: 10pt; } .school-record caption { padding: 0; font-size: 8pt; }
   .sample-band { background: none; border: 0; break-inside: avoid; }
   .sample-grid { grid-template-columns: minmax(0, 1fr) 52mm; gap: 8mm; margin-top: 3mm; }
   .sample-steps li + li { margin-top: 2mm; } .room-note { margin-block: 2mm 0; padding-top: 1.5mm; } .room-note strong { display: inline; margin-right: 1em; }

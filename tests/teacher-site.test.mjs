@@ -162,6 +162,21 @@ test('teacher home, lesson links, projection, 3D assembly and teaching timeline'
       assert.match(await page.locator('main').innerText(), /\S/, link);
     }
   });
+  await t.test('the school page tells the length, the grades and the real order of one class', async () => {
+    await page.goto(home + 'schools.html');
+    assert.match(await page.locator('.school-facts').innerText(), /國小一到六年級[\s\S]*60 或 90 分鐘/);
+    const minutes = (await page.locator('.school-hour b').allInnerTexts()).map(text => parseInt(text));
+    await page.goto(home + 'class.html');
+    const plan = await page.evaluate(() => [60, 90].map(duration => window.CLASS_PLAN.minutesFor({ level: 'middle', group: 'medium', duration })));
+    assert.deepEqual(minutes, plan[0]);
+    assert.ok(plan[1][1] > plan[0][1] && plan[1][3] > plan[0][3], '90 分鐘的動手和觀察都拉長');
+    await page.goto(home + 'schools.html');
+    assert.deepEqual(await page.locator('.sample-steps h3').allInnerTexts(), ['拼出蝸牛的模樣', '追一片落葉的去向', '看鼠婦怎麼走']);
+    assert.match(await page.locator('.school-record caption').innerText(), /示範/);
+    const cans = await page.locator('.school-record thead th').allInnerTexts();
+    await page.goto(home + 'record.html');
+    assert.deepEqual(await page.evaluate(() => Object.values(window.LESSON_PLANS).slice(0, 3).map(plan => plan.can)), cans);
+  });
   await t.test('the school page prints all eight lessons on two pages', async () => {
     await page.goto(home + 'schools.html');
     await page.evaluate(() => { document.querySelector('.school-course').open = true; dispatchEvent(new Event('beforeprint')); });
