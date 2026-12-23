@@ -34,7 +34,7 @@
 .cl-tip{margin-top:14px;padding:12px 18px;border-radius:var(--radius-s);background:var(--amber-tint);font-weight:700;line-height:1.6}.cl-tip:empty{display:none}
 .cl-body{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:22px 40px;margin-top:20px;align-items:start}
 .cl-say{padding:20px 26px 24px;border-radius:var(--radius);background:var(--deep);color:#fff}.cl-say h2{font-size:1rem;color:#d9e6c8}.cl-say p{margin-top:8px;font-size:clamp(1.25rem,2.7vw,1.6rem);line-height:1.7;font-weight:700}
-.cl-say summary{min-height:44px;display:flex;align-items:center;margin-top:6px;color:#f5d98a;font-weight:700;cursor:pointer}.cl-two-screens{margin-top:14px;color:var(--quiet);line-height:1.7}.cl-say small{display:block;margin-top:10px;color:#d9e6c8;font-size:.98rem}.cl .cl-say a{color:#fff}
+.cl-done .link{min-height:44px;padding:0;border:0;background:none;color:var(--leaf);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.cl-done #note{min-height:0}.cl-last{max-width:62ch;margin-top:20px;padding:14px 20px;border-radius:var(--radius-s);background:var(--amber-tint);line-height:1.7}.cl-last p{white-space:pre-line}.cl-say summary{min-height:44px;display:flex;align-items:center;margin-top:6px;color:#f5d98a;font-weight:700;cursor:pointer}.cl-two-screens{margin-top:14px;color:var(--quiet);line-height:1.7}.cl-say small{display:block;margin-top:10px;color:#d9e6c8;font-size:.98rem}.cl .cl-say a{color:#fff}
 .cl-do ul{margin:8px 0 0;padding:0;list-style:none}.cl-do li{padding:11px 0 11px 28px;position:relative;border-top:1px solid var(--rule);line-height:1.7}.cl-do li::before{content:"";position:absolute;left:2px;top:19px;width:11px;height:11px;border-radius:50%;background:var(--leaf)}
 .cl-open{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}.cl .cl-open a{display:inline-flex;align-items:center;min-height:52px;padding:9px 24px;border:2px solid var(--leaf);border-radius:99px;background:var(--card);text-decoration:none}
 .cl-help{margin-top:22px;border-top:1px solid var(--rule);padding-top:6px}.cl-help summary{min-height:46px;display:flex;align-items:center;font-weight:700;cursor:pointer}.cl-help summary::after{content:"";width:9px;height:9px;margin:-4px 0 0 12px;border:solid var(--leaf);border-width:0 2px 2px 0;transform:rotate(45deg)}.cl-help[open] summary::after{margin-top:4px;transform:rotate(225deg)}.cl-help p{margin-top:6px;line-height:1.75}
@@ -109,6 +109,24 @@
     return options.lesson.no === 2 && id === 'observe' ? list.map(item => item.replace('先安靜聽一分鐘。', '')) : list;
   }
 
+  // 給下次的自己：下課寫一句，下次開同一堂課就看得到。只存在這台裝置。
+  const jot = (id, change) => {
+    const all = read(localStorage, 'insect-notes') || {};
+    if (change) { all[id] = {...all[id], ...change, at: Date.now()}; keep(localStorage, 'insect-notes', all); }
+    return all[id] || {};
+  };
+  // 哪一段比預定多用或少用三分鐘以上。跳著上或試開的不算。
+  function drift() {
+    const ends = [...run.starts.slice(1), run.spent], plan = minutesFor(setup());
+    if (run.spent < 12e5 || run.starts.length < ids.length || ends.some((end, i) => !(end >= run.starts[i]))) return '';
+    return ends.map((end, i) => [titleOf(ids[i], setup().lesson), Math.round((end - run.starts[i]) / 6e4) - plan[i]])
+      .filter(([, gap]) => Math.abs(gap) >= 3).map(([name, gap]) => `${name}${gap > 0 ? '多' : '少'}用了 ${Math.abs(gap)} 分鐘`).join('，');
+  }
+  function lastTime(id) {
+    const {text, pace, at} = jot(id), lines = [pace, text?.trim()].filter(Boolean);
+    return lines.length ? `<div class="cl-last"><strong>上次上完課（${new Date(at).getMonth() + 1} 月 ${new Date(at).getDate()} 日）</strong>${lines.map(line => `<p>${esc(line)}</p>`).join('')}</div>` : '';
+  }
+
   function showSetup(focus) {
     document.body.classList.remove('on');
     const lesson = lessonNow(), options = {...choice, lesson}, minutes = minutesFor(options);
@@ -116,7 +134,7 @@
     view.innerHTML = `<nav class="cl-tabs" aria-label="選一堂課">${lessons.map(l => `<a href="#${l.id}" title="${esc(l.title)}" aria-label="第 ${l.no} 堂 ${esc(l.title)}"${l === lesson ? ' aria-current="page"' : ''}>${l.no}</a>`).join('')}</nav>
       <h1>第 ${lesson.no} 堂　${esc(lesson.title)}</h1>
       <form class="cl-set">${pick('duration', '課長', [[60, '60 分鐘'], [90, '90 分鐘']])}${pick('level', '年級', Object.entries(grades).map(([k, v]) => [k, v.label]))}${pick('group', '人數', Object.entries(classSizes).map(([k, v]) => [k, v.label]))}</form>
-      <div class="cl-start"><button type="button" class="cl-big" id="begin">開始上課</button><a href="first-time.html#${lesson.id}">第一次教？先看五分鐘小抄</a></div>
+      <div class="cl-start"><button type="button" class="cl-big" id="begin">開始上課</button><a href="first-time.html#${lesson.id}">第一次教？先看五分鐘小抄</a></div>${lastTime(lesson.id)}
       <div class="cl-two"><section><h2>今天的順序</h2><ol class="cl-plan">${ids.map((id, i) => `<li><strong>${titleOf(id, lesson)}</strong><span>${minutes[i]} 分</span></li>`).join('')}</ol></section>
       <section><h2>先放在手邊</h2><ul>${window.bringList(lesson)}<li><strong>先印好</strong><span><a href="worksheet.html#${lesson.id}" target="_blank" rel="noopener">學習單</a>一人一張，<a href="cards.html" target="_blank" rel="noopener">動物圖卡</a>兩組一份。</span></li></ul><p class="cl-two-screens">有兩台裝置時，手機看這一頁，接投影的電腦開<a href="${linksFor(lesson.id).knowledge[0]}" target="_blank" rel="noopener">課堂投影</a>。</p></section></div>`;
     view.querySelector('.cl-set').onchange = event => {
@@ -134,7 +152,7 @@
   }
 
   function goTo(step) {
-    if (step >= ids.length) { run.spent = total(); run.since = 0; run.done = true; store(); awake?.release?.(); return showDone(); }
+    if (step >= ids.length) { run.spent = total(); run.since = 0; run.done = true; store(); awake?.release?.(); jot(run.id, {pace: drift()}); return showDone(); }
     run.step = step; run.done = false;
     run.starts[step] ??= total();
     store(); showStep(true);
@@ -191,12 +209,15 @@
       <section><h2>趁還記得，傳給家長</h2><p>加一句今天看到的事，家長會更有感覺。傳到群組時，不寫個別孩子的名字。</p>
         <textarea id="message" rows="13" aria-label="傳給家長的訊息">${esc(window.parentMessage(lesson, new URL('review.html#' + lesson.id, location.href).href))}</textarea>
         <div class="cl-start"><button type="button" class="cl-big" id="copy">複製訊息</button><span role="status"></span></div></section>
+      <section><h2>給下次的自己</h2><p>${jot(lesson.id).pace ? '這堂課' + esc(jot(lesson.id).pace) + '。' : ''}寫一句就好：哪一段要多留時間？哪句話孩子最有反應？下次開這一堂就看得到。</p>
+        <textarea id="note" rows="3" aria-label="給下次的自己" placeholder="例如：組腳那一步先示範兩次">${esc(jot(lesson.id).text || '')}</textarea></section>
       <section><h2>接下來</h2><ul><li><a href="take-home.html#${lesson.id}">印聯絡簿小卡</a>　給沒有用 LINE 的家長</li>${next ? `<li><a href="first-time.html#${next.id}">看第 ${next.no} 堂的小抄</a>　${esc(next.title)}</li>` : ''}<li><button type="button" class="link" id="fresh">再上一次這一堂</button>　換下一班，從開場重新計時</li><li><button type="button" class="link" id="again">回到課堂</button>　按錯了，課還沒上完</li></ul></section></div>`;
     view.querySelector('#copy').onclick = async () => {
       const box = view.querySelector('#message'), status = view.querySelector('.cl-done .cl-start span');
       try { await navigator.clipboard.writeText(box.value); status.textContent = '複製好了，到 LINE 或聯絡簿貼上。'; }
       catch { box.focus(); box.select(); status.textContent = '文字已經選好，長按或按 Ctrl+C 複製。'; }
     };
+    view.querySelector('#note').oninput = event => jot(lesson.id, {text: event.target.value});
     view.querySelector('#fresh').onclick = () => { run = null; store(); showSetup(true); };
     view.querySelector('#again').onclick = () => { run.since = Date.now(); stayAwake(); goTo(run.step); };
     document.title = '第 ' + lesson.no + ' 堂上完了｜一鍵上課';

@@ -545,6 +545,12 @@ test('一鍵上課：每段打開對的頁面、按一下回得來，第二班�
   await Promise.all([slide.waitForEvent('close'), slide.locator('.project-top [data-exit]').click()]);
   assert.equal(await page.locator('h1').innerText(), '投影講解');
   await page.locator('#end').click();
+  await page.locator('#note').fill('聲音 <b>先</b>試播');
   await page.locator('#fresh').click();
   assert.equal(await page.locator('#begin').count(), 1);
+  // 給下次的自己：原樣顯示，只出現在同一堂。
+  assert.match(await page.locator('.cl-last').innerText(), /聲音 <b>先<\/b>試播/);
+  await page.locator('.cl-tabs a').nth(2).click();
+  await page.locator('h1', {hasText: '第 3 堂'}).waitFor();
+  assert.equal(await page.locator('.cl-last').count(), 0);
 });
