@@ -467,6 +467,8 @@ body.uv .uvtip{display:block}
 .tt-dots i{width:6px;height:6px;border-radius:50%;background:#d9c49c}
 .tt-dots i.on{width:18px;border-radius:3px;background:#c39443}
 .tt-dots i.done{background:#b99a66}
+.tour-tip .tt-start{display:block;margin:18px 0 4px;padding:14px;border-radius:12px;background:linear-gradient(var(--brass1),var(--brass2));color:#2b1a08;box-shadow:0 3px 0 var(--brassEdge);font-size:17px;font-weight:900;text-align:center;text-decoration:none}
+.tt-start + .tt-actions .tt-next{background:transparent;border:1px solid #c9ad78;box-shadow:none;font-weight:700}
 .tour-hero{width:76px;height:76px;margin:0 auto 4px}
 .tour-hero svg{width:100%;height:100%;overflow:visible}
 @media (max-width:640px){
@@ -1956,13 +1958,13 @@ function ensureModal(tab){
 }
 const TOUR=[
   {center:true, hero:true, title:'歡迎來到備課昆蟲架',
-   text:'沒教過昆蟲也沒關係，先看「第一次教」小抄。「帶課時間表」可以選課長、年級和人數。這裡帶你認識手作工坊、知識簡報和活體圖鑑。',
+   text:'沒教過昆蟲也沒關係。照「從零開始」的六步準備，大約一小時。上課時打開「一鍵上課」，畫面會告訴你現在做什麼、說哪一句。',
    before:()=>{ensureHome();}},
   {sel:'#lessonChips', title:'先選這堂要上的課',
    text:'點一個課名，就能開啟教案或直接投影。木櫃會照亮能搭配的生物，今天拿到其他生物也可以點。',
    before:()=>{ensureHome(); curLesson='04'; curFilter='all'; applyHighlight();}},
   {sel:'#lessonInfo .lesson-actions', title:'備課看教案，上課開投影',
-   text:'「第一次教這堂」五分鐘看完重點和開場白；「本堂教案」有老師的帶課內容；「投影知識簡報」直接從第一張開始；「蟲蟲偵探複習」給孩子課後玩。臨時多出三到五分鐘，清道夫知識補給站還有一題「觀察還是猜想？」。',
+   text:'「第一次教這堂」五分鐘看完重點和開場白；「一鍵上課」帶你一段一段上完；「本堂教案」有老師的帶課內容；「投影知識簡報」直接從第一張開始；「蟲蟲偵探複習」給孩子課後玩。臨時多出三到五分鐘，清道夫知識補給站還有一題「觀察還是猜想？」。',
    before:()=>{ensureHome(); curLesson='04'; curFilter='all'; applyHighlight();}},
   {sel:'#filters', title:'也可以快速篩選',
    text:'想找「不是昆蟲」「台灣本土」或「老師確認後可上手」的？點這一排就能一次篩出來。',
@@ -2030,6 +2032,7 @@ function endTour(){
 function tourKeys(e){
   if(tourI<0) return;
   if(e.key==='Escape'){e.preventDefault();e.stopPropagation();endTour();}
+  else if(e.key==='Enter'&&e.target.closest?.('.tour-tip a,.tour-tip button')) return;
   else if(e.key==='ArrowRight'||e.key==='Enter'){e.preventDefault();e.stopPropagation();nextTour();}
   else if(e.key==='ArrowLeft'){e.preventDefault();e.stopPropagation();if(tourI>0)goTour(tourI-1);}
 }
@@ -2042,13 +2045,15 @@ function goTour(i){
   tip.innerHTML=`${st.hero?`<div class="tour-hero">${beetle({horn:'rhino',ely:'#5a2e1b',pro:'#4a2516',head:'#4a2516',hornC:'#3a1c10',edge:'#2a140a'})}</div>`:''}
     ${!st.center?`<div class="tt-step">${i} / ${n-2}</div>`:''}
     <h4>${st.title}</h4><p>${st.text}</p>
+    ${st.hero?'<a class="tt-start" href="start.html">我沒教過，從零開始</a>':''}
     <div class="tt-actions">
       ${!last?`<button class="tt-skip">${i===0?'先不用':'略過導覽'}</button>`:''}<span class="sp"></span>
       ${i>0&&!st.center?'<button class="tt-prev">上一步</button>':''}
-      <button class="tt-next">${i===0?'開始導覽':last?'開始備課':'下一步'}</button>
+      <button class="tt-next">${i===0?'認識這個網站':last?'開始備課':'下一步'}</button>
     </div>
     <div class="tt-dots">${TOUR.map((_,k)=>`<i class="${k===i?'on':k<i?'done':''}"></i>`).join('')}</div>`;
   tip.querySelector('.tt-next').onclick=nextTour;
+  const zero=tip.querySelector('.tt-start'); if(zero) zero.onclick=()=>{try{localStorage.setItem(TOUR_KEY,'1');}catch(e){}};
   const sk=tip.querySelector('.tt-skip'); if(sk) sk.onclick=endTour;
   const pv=tip.querySelector('.tt-prev'); if(pv) pv.onclick=()=>goTour(i-1);
   spot.classList.toggle('center',!!st.center);
@@ -2060,7 +2065,7 @@ function goTour(i){
       if(!inModal || t.closest('.content')) t.scrollIntoView({block:'center',behavior:'smooth'});
     }
   }
-  setTimeout(()=>{placeTour(); tip.style.opacity='1'; tip.querySelector('.tt-next').focus({preventScroll:true});}, st.center?60:480);
+  setTimeout(()=>{placeTour(); tip.style.opacity='1'; tip.querySelector('.tt-start,.tt-next').focus({preventScroll:true});}, st.center?60:480);
 }
 function placeTour(){
   if(tourI<0||!tourEls) return;

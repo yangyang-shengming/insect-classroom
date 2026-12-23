@@ -712,3 +712,21 @@ test('教室網路很慢或連不到字型主機：每一頁都先出現內容',
     await page.waitForFunction(() => performance.getEntriesByName('first-contentful-paint').length, null, {timeout: 5000});
   }
 });
+
+test('第一次打開首頁：先帶沒教過的老師去從零開始，用鍵盤也按得到，回來不再跳出來', async t => {
+  const browser = await chromium.launch({executablePath: process.env.CHROME_PATH});
+  t.after(() => browser.close());
+  const page = await (await browser.newContext()).newPage(), home = new URL('../dist/index.html', import.meta.url).href;
+  await page.goto(home);
+  const zero = page.locator('.tt-start');
+  await zero.waitFor();
+  await page.waitForFunction(() => document.activeElement?.matches('.tt-start'));
+  await page.keyboard.press('Enter');
+  await page.waitForURL(/start\.html/);
+  await page.goto(home);
+  await page.waitForTimeout(1200);
+  assert.equal(await page.locator('.tour-tip').count(), 0);
+  await page.click('#helpbtn');
+  await page.locator('.tt-next').click();
+  assert.match(await page.locator('.tour-tip h4').innerText(), /先選這堂/);
+});
