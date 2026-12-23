@@ -1438,7 +1438,7 @@ function applyHighlight(){
     ok=sp=>L.ids.includes(sp.id);
     info.classList.add('show');
     info.innerHTML=`<p><strong>${L.no}｜${L.t}</strong>　${L.theme}</p>
-      <div class="lesson-actions"><a href="first-time.html#${course}">第一次教這堂</a><a href="materials.html#${course==='c01' ? 'c01/reference' : course}">本堂教案</a><a class="project" href="materials.html#${slides}/project/1">投影知識簡報</a><a href="review.html#${course}">蟲蟲偵探複習</a></div>
+      <div class="lesson-actions"><a href="first-time.html#${course}">第一次教這堂</a><a href="materials.html#${course==='c01' ? 'c01/reference' : course}">本堂教案</a><a class="project" href="materials.html#${slides}/project/1">投影知識簡報</a><a href="review.html#${course}">蟲蟲偵探複習</a><a href="take-home.html#${course}">聯絡簿小卡</a></div>
       <p>可搭配觀察的生物有${L.ids.map(id=>byId(id).name).join('、')}。點選今天拿到的生物。架上找不到時，可用<a href="materials.html#animals">其他活體與圖卡教材</a>。</p>
       ${L.note?`<p>${L.note}</p>`:''}`;
   } else {

@@ -25,6 +25,7 @@ node build.mjs
 | 《大自然的清道夫》新手帶課時間表（課長、年級、人數） | `lesson-timeline.html` |
 | 八堂「第一次教」小抄（給沒有昆蟲背景的老師） | `first-time.html`、`first-time.js` |
 | 學生課後複習「蟲蟲偵探」（題目、音效、偵探章） | `review.js`（題目）、`review-play.js`、`review.html` |
+| 給家長的聯絡簿小卡（一張 A4 八張，含複習頁 QR code） | `take-home.html`、`review-codes.js`，文字來自 `review.js` |
 | 陪孩子觀察昆蟲的教師手冊（網頁與列印版） | `insect-observation.html`、`insect-observation.pdf` |
 | 蝸牛與蚊子的另一套課堂圖解 | `kits/` 內的模型資料、照片，以及 `brick-geometry.js`、`brick-guide.js`、`brick-orbit.js`、`brick-workshop.*` |
 | 補習班選課與課程洽詢入口 | `schools.template.html` |

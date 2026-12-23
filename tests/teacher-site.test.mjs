@@ -79,7 +79,8 @@ test('teacher home, lesson links, projection, 3D assembly and teaching timeline'
       home + 'first-time.html#c' + id,
       material + (number === 1 ? 'c01/reference' : 'c' + id),
       material + (number === 1 ? 'c01/knowledge' : 'knowledge/c' + id) + '/project/1',
-      home + 'review.html#c' + id
+      home + 'review.html#c' + id,
+      home + 'take-home.html#c' + id
     ]);
   }
   await page.getByRole('link', { name: '投影知識簡報' }).click();
@@ -147,6 +148,22 @@ test('teacher home, lesson links, projection, 3D assembly and teaching timeline'
     await page.goto(home + 'materials.html#c03');
     await page.locator('a[href="first-time.html#c03"]').click();
     assert.match(await page.locator('h1').innerText(), /社會性昆蟲/);
+  });
+  await t.test('eight take-home cards fit one A4 page and carry the lesson\'s review link', async () => {
+    for (let number = 1; number <= 8; number++) {
+      const id = 'c0' + number;
+      await page.goto(home + 'take-home.html#' + id);
+      await page.locator('#tabs [aria-current]', { hasText: String(number) }).waitFor();
+      const card = await page.evaluate(key => {
+        const box = document.querySelector('.th-card').getBoundingClientRect();
+        const text = document.querySelector('.th-card dd:last-child').getBoundingClientRect();
+        const note = document.querySelector('.th-note').getBoundingClientRect();
+        return { cards: document.querySelectorAll('.th-card').length, clear: text.bottom <= note.top && note.bottom <= box.bottom, url: window.REVIEW_CODES[key].url };
+      }, id);
+      assert.deepEqual(card, { cards: 8, clear: true, url: 'https://yangyang-shengming.github.io/insect-classroom/review.html#' + id });
+      const pdf = await page.pdf({ preferCSSPageSize: true });
+      assert.equal((pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length, 1, id);
+    }
   });
   await t.test('observation guide and its printable PDF are available with the classroom materials', async () => {
     for (const entry of [home, home + 'materials.html#animals', home + 'materials.html#c01/animals']) {
