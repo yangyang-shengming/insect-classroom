@@ -11,7 +11,8 @@ const mount = '/insect-classroom/';
 const dist = resolve(fileURLToPath(new URL('../dist/', import.meta.url)));
 const mime = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript',
-  '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.pdf': 'application/pdf'
+  '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.pdf': 'application/pdf',
+  '.svg': 'image/svg+xml'
 };
 
 // Mount like GitHub Pages so a link accidentally rooted at "/" fails the test.
@@ -70,6 +71,45 @@ test('teacher home, lesson links, projection, 3D assembly and teaching timeline'
   assert.equal(await page.locator('h1').innerText(), '備課昆蟲架');
   const choices = page.locator('#lessonChips button[data-l]');
   assert.equal(await choices.count(), 8);
+  await t.test('classroom games keep the selected lesson and offer a QR for each student link', async () => {
+    await choices.nth(3).click();
+    const lesson = await page.locator('#lessonInfo').innerText();
+    assert.ok(lesson.trim());
+    const tab = page.getByRole('button', { name: '課堂遊戲' });
+    await tab.click();
+    assert.equal(page.url(), home + '#games');
+    assert.equal(await tab.getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.locator('#lessonChips').isVisible(), false);
+    const dialog = page.locator('#gameQr');
+    const cards = page.locator('#gamePanel article');
+    assert.equal(await cards.count(), 4);
+    for (const [route, title] of Object.entries({ home: '昆蟲鬥技場', observe: '觀察挑戰', hunt: '尋找昆蟲', sim: '昆蟲模擬器' })) {
+      const card = cards.filter({ hasText: title });
+      const link = card.getByRole('link');
+      assert.equal(await link.getAttribute('href'), 'https://yangyang-shengming.github.io/insect/#' + route);
+      assert.equal(await link.getAttribute('target'), '_blank');
+      await card.locator('img').evaluate(img => img.decode());
+      await card.getByRole('button').click();
+      assert.equal(await dialog.locator('h2').innerText(), title);
+      assert.equal(await dialog.locator('img').getAttribute('src'), 'games/' + route + '.svg');
+      await dialog.locator('img').evaluate(img => img.decode());
+      if (route === 'home') await page.keyboard.press('Escape');
+      else await dialog.getByRole('button').click();
+      await dialog.waitFor({ state: 'hidden' });
+    }
+    await page.locator('.vtab[data-view="shelf"]').click();
+    assert.equal(await page.locator('#lessonInfo').innerText(), lesson);
+    await page.setViewportSize({ width: 360, height: 720 });
+    await page.goto(home + '#games');
+    await page.reload();
+    assert.equal(await cards.first().isVisible(), true);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await page.goto(home + '#workshop');
+    assert.equal(await page.locator('#gamePanel').isVisible(), false);
+    await page.goto(home);
+    await page.reload();
+  });
   for (let number = 1; number <= 8; number++) {
     const id = String(number).padStart(2, '0');
     await page.locator('#lessonChips [data-l="' + id + '"]').click();

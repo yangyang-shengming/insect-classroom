@@ -15,6 +15,7 @@ const covers = Array.from({ length: 8 }, (_, index) =>
   'course-' + String(index + 1).padStart(2, '0') + '.png');
 const illustrations = ['a01', 'a02', 'a03', 'a04', 'a05', 'a06', 'a09', 'a10'].map(id => id + '.webp');
 const imageNames = [...covers, ...illustrations, ...builds.map(model => model.name + '-finished.jpg')];
+const gameFiles = ['home', 'observe', 'hunt', 'sim'].flatMap(id => [id + '.webp', id + '.svg']);
 
 // Only these files are ever published. Fail if an old or manually added file
 // would otherwise ride along in the static hosting directory.
@@ -27,8 +28,12 @@ async function checkDirectory(directory, allowed) {
 
 await mkdir(join(output, 'images'), { recursive: true });
 await rm(join(output,'sample.css'), {force:true});
-await checkDirectory(output, [...assets, 'schools.html', 'images', 'insect-shelf', ...builds.map(model => model.name + '.html')]);
+await checkDirectory(output, [...assets, 'schools.html', 'images', 'games', 'insect-shelf', ...builds.map(model => model.name + '.html')]);
 await checkDirectory(join(output, 'images'), imageNames);
+await mkdir(join(output, 'games'), { recursive: true });
+await checkDirectory(join(root, 'games'), gameFiles);
+await checkDirectory(join(output, 'games'), gameFiles);
+for (const file of gameFiles) await copyFile(join(root, 'games', file), join(output, 'games', file));
 
 for (const asset of assets) await copyFile(join(root, asset), join(output, asset));
 await buildInsectShelf();
